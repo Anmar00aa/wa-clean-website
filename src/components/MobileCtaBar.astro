@@ -12,6 +12,10 @@ interface Props {
 
 const { lang = "de" } = Astro.props;
 const whatsappHref = getWhatsappHref(lang);
+const isEn = lang === "en";
+const t = isEn
+  ? { call: "Call", dialog: "Choose a phone number by location", landline: "Landline", mobile: "Mobile", request: "Enquiry", requestHref: "/en/contact/" }
+  : { call: "Anrufen", dialog: "Telefonnummer nach Standort wählen", landline: "Festnetz", mobile: "Mobil", request: "Anfrage", requestHref: site.requestPath };
 ---
 
 <div
@@ -27,13 +31,13 @@ const whatsappHref = getWhatsappHref(lang);
       data-call-trigger
     >
       <Icon name="phone" class="h-5 w-5" />
-      Anrufen
+      {t.call}
     </button>
 
     <div
       class="absolute bottom-full left-0 z-50 mb-2 w-64 rounded-lg bg-white p-4 text-brand-950 shadow-xl ring-1 ring-brand-950/10"
       role="dialog"
-      aria-label="Telefonnummer nach Standort wählen"
+      aria-label={t.dialog}
       data-call-panel
       hidden
     >
@@ -42,11 +46,11 @@ const whatsappHref = getWhatsappHref(lang);
           <p class="text-xs font-semibold uppercase tracking-wide text-brand-600">{loc.isMain ? "Wiesbaden" : "Rheingau"}</p>
           <a href={loc.phoneHref} class="mt-1.5 flex items-center gap-2 text-sm text-brand-950 hover:text-accent-600">
             <Icon name="phone" class="h-3.5 w-3.5 shrink-0" />
-            Festnetz: {loc.phoneDisplay}
+            {t.landline}: {loc.phoneDisplay}
           </a>
           <a href={loc.mobileHref} class="mt-1 flex items-center gap-2 text-sm text-brand-700 hover:text-accent-600">
             <Icon name="phone" class="h-3.5 w-3.5 shrink-0" />
-            Mobil: {loc.mobileDisplay}
+            {t.mobile}: {loc.mobileDisplay}
           </a>
         </div>
       ))}
@@ -72,11 +76,11 @@ const whatsappHref = getWhatsappHref(lang);
   </a>
 
   <a
-    href={site.requestPath}
+    href={t.requestHref}
     class="flex flex-1 flex-col items-center justify-center gap-1 border-l border-white/10 bg-accent-600 py-3 text-[11px] font-medium"
   >
     <Icon name="send" class="h-5 w-5" />
-    Anfrage
+    {t.request}
   </a>
 </div>
 
