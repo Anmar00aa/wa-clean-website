@@ -1,0 +1,126 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Icon from "../../components/Icon.astro";
+import { locations, getWhatsappHref } from "../../config/site";
+
+const whatsappHref = getWhatsappHref("en");
+
+const wiesbaden = locations[0];
+
+const keyServices = [
+  { title: "Office Cleaning", href: "/en/services/bueroreinigung/", text: "For offices, law firms and administrative buildings in Frankfurt." },
+  { title: "Routine Cleaning", href: "/en/services/unterhaltsreinigung/", text: "Regular cleaning for commercial properties and property managers." },
+  { title: "Moving Service", href: "/en/services/umzugsservice/", text: "Moves with our own van – within Frankfurt and across the region." },
+  { title: "Furniture Assembly", href: "/en/services/moebelmontage/", text: "Assembly and dismantling of wardrobes, beds, office and kitchen furniture." },
+];
+
+const faq = [
+  { question: "Is WA-Clean active in Frankfurt?", answer: "Yes. Frankfurt am Main is part of our service area. We serve businesses, property managers and private clients there from our head office in Wiesbaden." },
+  { question: "Do you have a location in Frankfurt?", answer: `No, we don't have our own branch in Frankfurt. We serve your properties from Wiesbaden (${wiesbaden.street}, ${wiesbaden.zip} ${wiesbaden.city}) – with a fixed point of contact and reliable scheduling.` },
+  { question: "Do you charge travel costs for Frankfurt?", answer: "That depends on the property and the scope of work. For recurring contracts, we clarify travel individually and show it transparently in your quote." },
+  { question: "Do you also offer moves and furniture assembly in Frankfurt?", answer: "Yes. With our own van, we handle moves, furniture transport and assembly – within Frankfurt and between Frankfurt, Wiesbaden and the Rheingau, with final cleaning on request." },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+---
+
+<Layout
+  lang="en"
+  title="Building Cleaning Frankfurt"
+  description="Building cleaning in Frankfurt am Main: WA-Clean serves offices, practices and commercial properties in Frankfurt – plus moving and furniture assembly. Free quote."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline />
+
+  <Breadcrumbs items={[{ label: "Home", href: "/en/" }, { label: "Building Cleaning Frankfurt", href: "/en/frankfurt/" }]} />
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="reveal">
+        <p class="flex flex-wrap items-center gap-3">
+          <span class="eyebrow">Service Area: Frankfurt</span>
+        </p>
+        <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Building Cleaning in the Frankfurt Area</h1>
+        <p class="mt-6 text-brand-700 leading-relaxed">
+          Frankfurt am Main is part of our service area. From our head office in Wiesbaden, we reach
+          properties in Frankfurt quickly via the A66 – for regular cleaning as well as moves and
+          furniture assembly.
+        </p>
+        <p class="mt-4 text-brand-700 leading-relaxed">
+          We serve offices, practices, property managers and commercial properties in Frankfurt – from
+          routine and deep cleaning to moving, furniture transport and furniture assembly.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/en/contact/" class="btn-primary">Request a Free Quote</a>
+          <a href={wiesbaden.phoneHref} class="btn-secondary">
+            <Icon name="phone" class="h-4 w-4" /> {wiesbaden.phoneDisplay}
+          </a>
+        </div>
+      </div>
+      <div class="reveal aspect-[4/3] w-full overflow-hidden rounded-lg">
+        <img src="/work/action-flur-wischen.jpg" alt="Routine cleaning of an office building in the Frankfurt area" class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Services in Frankfurt</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Particularly in Demand</h2>
+      </div>
+      <div class="reveal-group mt-10 grid gap-5 sm:grid-cols-2">
+        {keyServices.map((l) => (
+          <a href={l.href} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+            <h3 class="font-semibold text-brand-950">{l.title}</h3>
+            <p class="mt-2 text-sm text-brand-700">{l.text}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/en/services/" class="btn-secondary">View All Services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page max-w-2xl">
+      <h2 class="reveal text-2xl font-semibold sm:text-3xl">Frequently Asked Questions About Frankfurt</h2>
+      <div class="mt-6 space-y-4">
+        {faq.map((f) => (
+          <details class="group card p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-950 marker:content-none">
+              {f.question}
+              <Icon name="chevron-down" class="h-5 w-5 shrink-0 text-brand-500 transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-700">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+      <a href="/en/faq/" class="btn-secondary mt-8">All Questions &amp; Answers</a>
+    </div>
+  </section>
+
+  <section class="bg-brand-950 py-14 sm:py-16">
+    <div class="container-page flex flex-col items-center gap-5 text-center">
+      <h2 class="text-2xl font-semibold text-white sm:text-3xl">Looking for reliable building cleaning in Frankfurt?</h2>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="/en/contact/" class="btn-primary">Request a Free Quote</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
+          <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+        </a>
+        <a href={wiesbaden.phoneHref} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
+          <Icon name="phone" class="h-4 w-4" /> Call Now
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
