@@ -19,6 +19,13 @@ zielgruppen:
   - "Privathaushalte"
   - "Senioren und Familien"
   - "Büros und kleine Unternehmen"
+bilder:
+  - src: "/work/wa-clean-moebel-fotos/transport-bueromoebel-kartons.jpg"
+    alt: "Möbel und Kartons beim Büroumzug"
+  - src: "/work/wa-clean-moebel-fotos/transport-zimmer-aufbau.jpg"
+    alt: "Aufbau der Möbel in der neuen Wohnung"
+  - src: "/work/wa-clean-moebel-fotos/montage-kleiderschrank-spiegeltueren.jpg"
+    alt: "Wieder aufgebaute Kleiderschrankwand"
 ---
 
 Ein Umzug bringt viele Aufgaben auf einmal mit sich. Mit unserem Umzugsservice übernehmen wir den kompletten Ablauf: Wir bauen Ihre Möbel ab, verladen alles sicher in unser Fahrzeug und bauen im neuen Zuhause wieder auf.

@@ -19,6 +19,13 @@ zielgruppen:
   - "Privatpersonen"
   - "Käufer von Kleinanzeigen"
   - "Büros und Gewerbe"
+bilder:
+  - src: "/work/wa-clean-moebel-fotos/transport-bueromoebel-kartons.jpg"
+    alt: "Gelieferte Möbelkartons in einem Büro"
+  - src: "/work/wa-clean-moebel-fotos/transport-kuechenmontage-vorbereitung.jpg"
+    alt: "Gelieferte Küchenschränke vor der Montage"
+  - src: "/work/wa-clean-moebel-fotos/transport-zimmer-aufbau.jpg"
+    alt: "Angelieferte Möbel beim Aufbau im Zimmer"
 ---
 
 Nicht jeder Transport ist gleich ein ganzer Umzug. Ob neues Sofa aus dem Möbelhaus, ein Schrank aus Kleinanzeigen oder einige Möbel für die neue Wohnung: Wir holen ab, sichern alles im Fahrzeug und tragen es bis an den gewünschten Platz.
