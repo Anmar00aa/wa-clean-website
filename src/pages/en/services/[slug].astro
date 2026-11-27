@@ -93,6 +93,19 @@ const otherServices = allServices
           </div>
         </div>
 
+        {service.data.bilder && service.data.bilder.length > 0 && (
+          <div class="mt-10">
+            <h2 class="text-lg font-semibold text-brand-950">A look at our work</h2>
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {service.data.bilder.map((b: { src: string; alt: string }) => (
+                <div class="aspect-[3/4] overflow-hidden rounded-lg bg-brand-50">
+                  <img src={b.src} alt={b.alt} class="h-full w-full object-cover" loading="lazy" decoding="async" />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div class="mt-10 flex flex-col gap-3 sm:flex-row">
           <a href="#quote" class="btn-primary">Request a Free Quote</a>
           <a href={site.phoneHref} class="btn-secondary">
