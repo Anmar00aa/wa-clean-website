@@ -11,6 +11,7 @@ const leistungenSchema = z.object({
   vorteile: z.array(z.string()),
   leistungsumfang: z.array(z.string()),
   zielgruppen: z.array(z.string()),
+  bilder: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
 });
 
 const leistungen = defineCollection({
