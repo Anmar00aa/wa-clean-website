@@ -12,16 +12,20 @@ interface Props {
 
 const { before, after, alt, class: className = "" } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
+const isEn = Astro.url.pathname.startsWith("/en");
+const t = isEn
+  ? { dirty: "before cleaning", clean: "after cleaning", before: "Before", after: "After" }
+  : { dirty: "schmutzig", clean: "sauber", before: "Vorher", after: "Nachher" };
 ---
 
 <div
   class:list={["ba-slider relative select-none overflow-hidden rounded-lg", className]}
   data-ba-slider={uid}
 >
-  <img src={before} alt={`${alt} – schmutzig`} class="pointer-events-none absolute inset-0 h-full w-full object-cover" draggable="false" />
+  <img src={before} alt={`${alt} – ${t.dirty}`} class="pointer-events-none absolute inset-0 h-full w-full object-cover" draggable="false" />
   <img
     src={after}
-    alt={`${alt} – sauber`}
+    alt={`${alt} – ${t.clean}`}
     class="ba-after pointer-events-none absolute inset-0 h-full w-full object-cover"
     style="clip-path: inset(0 0 0 50%);"
     draggable="false"
@@ -37,10 +41,10 @@ const uid = Math.random().toString(36).slice(2, 8);
   </div>
 
   <span class="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-950/70 px-2.5 py-1 text-xs font-medium text-white">
-    Vorher
+    {t.before}
   </span>
   <span class="pointer-events-none absolute right-3 top-3 rounded-full bg-accent-600/90 px-2.5 py-1 text-xs font-medium text-white">
-    Nachher
+    {t.after}
   </span>
 </div>
 
