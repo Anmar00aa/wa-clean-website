@@ -7,7 +7,7 @@ export const site = {
   name: "WA-Clean Gebäudeservice",
 
   // Vollständiger rechtlicher Name inkl. Rechtsform (für Impressum & Schema.org)
-  legalName: "WA-Clean Gebäudeservice UG",
+  legalName: "WA-Clean Gebäudeservice UG (haftungsbeschränkt)",
 
   // Beide Geschäftsführer (für Impressum) – je einer pro Standort, siehe locations[].manager unten
   owner: "Wael Alsaad, Anmar Alemarah",
