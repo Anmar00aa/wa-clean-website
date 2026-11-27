@@ -1,0 +1,346 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Icon from "../components/Icon.astro";
+import { site, locations, partners, getWhatsappHref } from "../config/site";
+
+type Ort = {
+  slug: string;
+  name: string;
+  kurz: string;
+  entfernung: string;
+  stadtteile: string[];
+  description: string;
+  intro: string[];
+  objekte: { title: string; text: string }[];
+  leistungen: { title: string; href: string; text: string }[];
+  referenzen: string[];
+  faq: { question: string; answer: string }[];
+  nachbarn: string[];
+};
+
+const orte: Ort[] = [
+  {
+    slug: "oestrich-winkel",
+    name: "Oestrich-Winkel",
+    kurz: "Oestrich-Winkel",
+    entfernung: "Unser Standort liegt direkt in Oestrich-Winkel",
+    stadtteile: ["Oestrich", "Mittelheim", "Winkel", "Hallgarten"],
+    description:
+      "Gebäudereinigung in Oestrich-Winkel: WA-Clean hat seinen Rheingau-Standort direkt vor Ort. Reinigung für Weingüter, Gastronomie, Büros und Privathaushalte in Oestrich, Mittelheim, Winkel und Hallgarten.",
+    intro: [
+      "In Oestrich-Winkel sind wir zu Hause: Unser Rheingau-Standort liegt in der Johannisberger Straße. Von hier aus sind wir in wenigen Minuten in Oestrich, Mittelheim oder oben in Hallgarten – ohne lange Anfahrt und mit Terminen, die sich nach Ihrem Betrieb richten.",
+      "Die Stadt ist geprägt von Weingütern, Straußwirtschaften und Gastronomie entlang der Rheinuferstraße, dazu kommen Büros, Praxen und Privathaushalte. Genau für diese Mischung haben wir unsere Leistungen aufgestellt: von der regelmäßigen Unterhaltsreinigung bis zur Endreinigung nach einem Umzug.",
+    ],
+    objekte: [
+      { title: "Weingüter & Vinotheken", text: "Verkostungsräume, Verkaufsflächen und Büros – abgestimmt auf Saison und Öffnungszeiten." },
+      { title: "Gastronomie & Gästehäuser", text: "Gasträume, Küchenumfeld und Fenster, damit Ihre Gäste sich vom ersten Moment wohlfühlen." },
+      { title: "Büros, Praxen & Privathaushalte", text: "Regelmäßige Reinigung mit festem Team und festem Ansprechpartner aus dem Ort." },
+    ],
+    leistungen: [
+      { title: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung/", text: "Regelmäßige Reinigung für Betriebe, Büros und Hausverwaltungen in Oestrich-Winkel." },
+      { title: "Gastronomiereinigung", href: "/leistungen/gastronomiereinigung/", text: "Für Weingüter, Straußwirtschaften und Restaurants am Rhein." },
+      { title: "Fenster- & Glasreinigung", href: "/leistungen/fenster-glasreinigung/", text: "Klare Scheiben für Gasträume, Vinotheken und Wohnhäuser." },
+      { title: "Umzugsservice", href: "/leistungen/umzugsservice/", text: "Umzug, Möbelmontage und Endreinigung aus einer Hand." },
+    ],
+    referenzen: ["EBS Universität", "Weingut Prinz von Hessen", "Hochschule Geisenheim", "Campingplatz Hattenheim"],
+    faq: [
+      { question: "Haben Sie wirklich einen Standort in Oestrich-Winkel?", answer: "Ja. Unser Rheingau-Standort liegt in der Johannisberger Str. 9a, 65375 Oestrich-Winkel. Ihr Ansprechpartner vor Ort ist Anmar Alemarah." },
+      { question: "Reinigen Sie auch in Hallgarten?", answer: "Ja. Wir sind in allen Stadtteilen im Einsatz – in Oestrich, Mittelheim, Winkel und Hallgarten." },
+      { question: "Können Sie kurzfristig kommen?", answer: "Da wir direkt vor Ort sind, können wir oft schneller reagieren als Anbieter von außerhalb. Die tatsächliche Verfügbarkeit hängt von unserer Auslastung ab – rufen Sie uns einfach an." },
+      { question: "Bieten Sie neben der Reinigung auch Umzüge an?", answer: "Ja. Mit unserem eigenen Transporter übernehmen wir Umzüge, Möbeltransport, Möbelmontage und Entrümpelung – auf Wunsch mit anschließender Endreinigung." },
+    ],
+    nachbarn: ["eltville", "geisenheim", "ruedesheim"],
+  },
+  {
+    slug: "eltville",
+    name: "Eltville am Rhein",
+    kurz: "Eltville",
+    entfernung: "Rund 8 km von unserem Standort in Oestrich-Winkel",
+    stadtteile: ["Eltville", "Erbach", "Hattenheim", "Martinsthal", "Rauenthal"],
+    description:
+      "Gebäudereinigung in Eltville am Rhein: Reinigung für Weingüter, Hotels, Gastronomie, Büros und Privathaushalte in Eltville, Erbach, Hattenheim, Martinsthal und Rauenthal – vom WA-Clean Standort im Rheingau.",
+    intro: [
+      "Eltville ist die größte Stadt im Rheingau – mit historischer Altstadt, Kurfürstlicher Burg, vielen Weingütern und einer lebendigen Gastronomie. Von unserem Standort in Oestrich-Winkel sind wir in rund zehn Minuten bei Ihnen, egal ob in der Kernstadt, in Erbach, Hattenheim oder oben in Martinsthal und Rauenthal.",
+      "Viele Objekte in Eltville sind ältere Gebäude mit empfindlichen Oberflächen, andere sind moderne Büros und Wohnanlagen. Wir stellen Reinigungsmittel und Vorgehen auf das jeweilige Objekt ab und arbeiten mit festen Teams, damit Sie nicht jedes Mal neue Gesichter sehen.",
+    ],
+    objekte: [
+      { title: "Weingüter & Hotels", text: "Gästezimmer, Verkostungs- und Veranstaltungsräume – auch rund um Feste und Saisonspitzen." },
+      { title: "Altbau & Wohnanlagen", text: "Treppenhäuser und Gemeinschaftsflächen mit Rücksicht auf ältere Bausubstanz." },
+      { title: "Büros & Praxen", text: "Regelmäßige Unterhaltsreinigung außerhalb Ihrer Arbeitszeiten." },
+    ],
+    leistungen: [
+      { title: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung/", text: "Für Wohnanlagen, Büros und Gewerbeobjekte in Eltville." },
+      { title: "Gastronomiereinigung", href: "/leistungen/gastronomiereinigung/", text: "Für Hotels, Restaurants und Weingüter am Rheinufer." },
+      { title: "Fenster- & Glasreinigung", href: "/leistungen/fenster-glasreinigung/", text: "Streifenfreie Fenster – auch für Altbau und Sprossenfenster." },
+      { title: "Entrümpelung", href: "/leistungen/entruempelung/", text: "Keller, Dachböden und Wohnungen räumen – besenrein übergeben." },
+    ],
+    referenzen: ["Campingplatz Hattenheim", "Weingut Prinz von Hessen", "EBS Universität", "Hochschule Geisenheim"],
+    faq: [
+      { question: "Sind Sie in allen Stadtteilen von Eltville im Einsatz?", answer: "Ja. Wir reinigen in Eltville, Erbach, Hattenheim, Martinsthal und Rauenthal." },
+      { question: "Berechnen Sie Anfahrtskosten nach Eltville?", answer: "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Eltville liegt deutlich innerhalb dieses Radius." },
+      { question: "Reinigen Sie auch Ferienwohnungen zwischen Gästewechseln?", answer: "Ja. Für Vermieter in Eltville übernehmen wir die Endreinigung zwischen zwei Belegungen, damit die Wohnung pünktlich bereitsteht." },
+      { question: "Wie läuft die Angebotserstellung ab?", answer: "Sie schicken uns eine kurze Anfrage, bei Bedarf schauen wir uns das Objekt vor Ort an und Sie erhalten ein individuelles, unverbindliches Angebot." },
+    ],
+    nachbarn: ["oestrich-winkel", "geisenheim", "ruedesheim"],
+  },
+  {
+    slug: "geisenheim",
+    name: "Geisenheim",
+    kurz: "Geisenheim",
+    entfernung: "Rund 6 km von unserem Standort in Oestrich-Winkel",
+    stadtteile: ["Geisenheim", "Johannisberg", "Marienthal", "Stephanshausen"],
+    description:
+      "Gebäudereinigung in Geisenheim: Reinigung für Hochschule, Weingüter, Gewerbe und Privathaushalte in Geisenheim, Johannisberg, Marienthal und Stephanshausen – vom WA-Clean Standort im Rheingau.",
+    intro: [
+      "Geisenheim liegt nur wenige Minuten von unserem Standort in Oestrich-Winkel entfernt. Bekannt ist die Stadt für die Hochschule Geisenheim, Schloss Johannisberg und zahlreiche Weingüter – entsprechend vielfältig sind die Objekte, die wir hier betreuen.",
+      "Zu unseren Kunden in Geisenheim und Umgebung gehören unter anderem die Hochschule Geisenheim, Kloster Marienthal und mehrere Weingüter in Johannisberg. Wir kennen die Wege, die Betriebe und die Anforderungen vor Ort – und planen die Reinigung so, dass sie Ihren Alltag nicht stört.",
+    ],
+    objekte: [
+      { title: "Bildung & Forschung", text: "Seminarräume, Büros und Sanitärbereiche – zuverlässig nach festem Plan." },
+      { title: "Weingüter & Klosterbetriebe", text: "Verkostungs-, Verkaufs- und Gästebereiche, abgestimmt auf Saison und Veranstaltungen." },
+      { title: "Sport, Gewerbe & Privathaushalte", text: "Von Sport- und Freizeitanlagen bis zur Wohnung – flexibel und mit festem Team." },
+    ],
+    leistungen: [
+      { title: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung/", text: "Regelmäßige Reinigung für Einrichtungen und Gewerbe in Geisenheim." },
+      { title: "Büroreinigung", href: "/leistungen/bueroreinigung/", text: "Für Verwaltungen, Büros und Institute." },
+      { title: "Gastronomiereinigung", href: "/leistungen/gastronomiereinigung/", text: "Für Weingüter, Gutsausschänke und Restaurants." },
+      { title: "Möbelmontage", href: "/leistungen/moebelmontage/", text: "Auf- und Abbau von Büro-, Wohn- und Küchenmöbeln." },
+    ],
+    referenzen: ["Hochschule Geisenheim", "Kloster Marienthal", "Weingut Prinz von Hessen", "Weingut Goldatzel", "mowa – Padel Geisenheim"],
+    faq: [
+      { question: "Reinigen Sie auch in Johannisberg und Marienthal?", answer: "Ja. Wir sind in Geisenheim, Johannisberg, Marienthal und Stephanshausen im Einsatz." },
+      { question: "Betreuen Sie auch Bildungseinrichtungen?", answer: "Ja. Wir reinigen bereits für Einrichtungen aus dem Bildungs- und Forschungsumfeld in Geisenheim und kennen die Anforderungen an Seminar- und Büroräume." },
+      { question: "Berechnen Sie Anfahrtskosten nach Geisenheim?", answer: "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Geisenheim liegt nur wenige Kilometer von unserem Standort entfernt." },
+      { question: "Übernehmen Sie auch einmalige Grundreinigungen?", answer: "Ja. Neben der regelmäßigen Reinigung übernehmen wir auch einmalige Einsätze, etwa nach Renovierung, Umzug oder vor einer Veranstaltung." },
+    ],
+    nachbarn: ["ruedesheim", "oestrich-winkel", "eltville"],
+  },
+  {
+    slug: "ruedesheim",
+    name: "Rüdesheim am Rhein",
+    kurz: "Rüdesheim",
+    entfernung: "Rund 10 km von unserem Standort in Oestrich-Winkel",
+    stadtteile: ["Rüdesheim", "Assmannshausen", "Aulhausen", "Presberg"],
+    description:
+      "Gebäudereinigung in Rüdesheim am Rhein: Reinigung für Hotels, Gastronomie, Geschäfte, Ferienwohnungen und Privathaushalte in Rüdesheim, Assmannshausen, Aulhausen und Presberg – vom WA-Clean Standort im Rheingau.",
+    intro: [
+      "Rüdesheim ist einer der bekanntesten Touristenorte am Rhein – mit Drosselgasse, Niederwalddenkmal und Gästen aus aller Welt. Für Hotels, Restaurants, Weinstuben und Geschäfte zählt hier jeder erste Eindruck, besonders in der Hauptsaison.",
+      "Von unserem Standort in Oestrich-Winkel sind wir schnell in Rüdesheim und Assmannshausen. Wir unterstützen Betriebe mit regelmäßiger Reinigung, mit Fensterreinigung für Gasträume und Schaufenster und mit Endreinigungen zwischen Gästewechseln in Ferienwohnungen.",
+    ],
+    objekte: [
+      { title: "Hotels & Pensionen", text: "Zimmer, Flure und Frühstücksräume – auch in stark frequentierten Wochen." },
+      { title: "Gastronomie & Weinstuben", text: "Gasträume, Theken und Fenster, damit alles zum Saisonstart glänzt." },
+      { title: "Ferienwohnungen & Geschäfte", text: "Endreinigung zwischen Gästen und gepflegte Verkaufsflächen." },
+    ],
+    leistungen: [
+      { title: "Gastronomiereinigung", href: "/leistungen/gastronomiereinigung/", text: "Für Hotels, Restaurants und Weinstuben in Rüdesheim und Assmannshausen." },
+      { title: "Fenster- & Glasreinigung", href: "/leistungen/fenster-glasreinigung/", text: "Schaufenster, Gasträume und Wintergärten." },
+      { title: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung/", text: "Regelmäßige Reinigung für Betriebe und Wohnanlagen." },
+      { title: "Möbelentsorgung", href: "/leistungen/moebelentsorgung/", text: "Alte Möbel abholen lassen – etwa bei der Renovierung von Zimmern." },
+    ],
+    referenzen: ["Rüdesheim Assmannshausen am Rhein", "Kloster Marienthal", "Weingut Prinz von Hessen", "Hochschule Geisenheim"],
+    faq: [
+      { question: "Reinigen Sie auch in Assmannshausen?", answer: "Ja. Wir sind in Rüdesheim, Assmannshausen, Aulhausen und Presberg im Einsatz." },
+      { question: "Unterstützen Sie auch in der Hauptsaison?", answer: "Wir bemühen uns, gerade in touristisch starken Zeiten flexibel zu unterstützen. Die tatsächliche Verfügbarkeit hängt von unserer Auslastung ab – sprechen Sie uns am besten frühzeitig an." },
+      { question: "Reinigen Sie Ferienwohnungen zwischen Gästewechseln?", answer: "Ja. Wir übernehmen die Endreinigung zwischen zwei Belegungen, damit Ihre Ferienwohnung pünktlich für die nächsten Gäste bereitsteht." },
+      { question: "Berechnen Sie Anfahrtskosten nach Rüdesheim?", answer: "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Rüdesheim liegt innerhalb dieses Radius." },
+    ],
+    nachbarn: ["geisenheim", "oestrich-winkel", "eltville"],
+  },
+];
+
+export function getStaticPaths() {
+  return ["oestrich-winkel", "eltville", "geisenheim", "ruedesheim"].map((ort) => ({ params: { ort } }));
+}
+
+const { ort: slug } = Astro.params;
+const ort = orte.find((o) => o.slug === slug)!;
+const rheingau = locations[1];
+const whatsappHref = getWhatsappHref("de");
+const url = `/gebaeudereinigung-${ort.slug}/`;
+const referenzen = partners.filter((p) => ort.referenzen.includes(p.name));
+const nachbarn = ort.nachbarn.map((n) => orte.find((o) => o.slug === n)!).filter(Boolean);
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ort.faq.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: `${site.legalName} – Standort Rheingau`,
+  url: `${site.url}${url}`,
+  telephone: rheingau.phoneHref.replace("tel:", ""),
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: rheingau.street,
+    postalCode: rheingau.zip,
+    addressLocality: rheingau.city,
+    addressCountry: "DE",
+  },
+  areaServed: { "@type": "City", name: ort.name },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "09:00", closes: "14:00" },
+  ],
+};
+---
+
+<Layout title={`Gebäudereinigung ${ort.name}`} description={ort.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline />
+  <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} is:inline />
+
+  <Breadcrumbs items={[{ label: "Startseite", href: "/" }, { label: "Rheingau", href: "/gebaeudereinigung-rheingau/" }, { label: `Gebäudereinigung ${ort.kurz}`, href: url }]} />
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="reveal">
+        <p class="eyebrow">{ort.entfernung}</p>
+        <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Gebäudereinigung {ort.name}</h1>
+        {ort.intro.map((p, i) => (
+          <p class={`${i === 0 ? "mt-6" : "mt-4"} text-brand-700 leading-relaxed`}>{p}</p>
+        ))}
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/kontakt/" class="btn-primary">Kostenloses Angebot anfordern</a>
+          <a href={rheingau.phoneHref} class="btn-secondary">
+            <Icon name="phone" class="h-4 w-4" /> {rheingau.phoneDisplay}
+          </a>
+        </div>
+      </div>
+      <div class="reveal aspect-[4/3] w-full overflow-hidden rounded-lg">
+        <img src="/work/action-gardine-fenster.jpg" alt={`Reinigung eines Betriebs in ${ort.name}`} class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Einsatzgebiet</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">In allen Stadtteilen von {ort.kurz}</h2>
+      </div>
+      <div class="reveal-group mt-8 flex flex-wrap justify-center gap-2">
+        {ort.stadtteile.map((s) => (
+          <span class="reveal-item rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-950 ring-1 ring-inset ring-brand-100">{s}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Objekte in {ort.kurz}</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Wofür wir in {ort.kurz} gebucht werden</h2>
+      </div>
+      <div class="reveal-group mt-10 grid gap-6 sm:grid-cols-3">
+        {ort.objekte.map((o) => (
+          <div class="reveal-item card p-6">
+            <h3 class="font-semibold text-brand-950">{o.title}</h3>
+            <p class="mt-2 text-sm text-brand-700">{o.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Leistungen in {ort.kurz}</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Besonders gefragt</h2>
+      </div>
+      <div class="reveal-group mt-10 grid gap-5 sm:grid-cols-2">
+        {ort.leistungen.map((l) => (
+          <a href={l.href} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+            <h3 class="font-semibold text-brand-950">{l.title}</h3>
+            <p class="mt-2 text-sm text-brand-700">{l.text}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/leistungen/" class="btn-secondary">Alle Leistungen ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  {referenzen.length > 0 && (
+    <section class="py-14 sm:py-16">
+      <div class="container-page">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="eyebrow">Referenzen</p>
+          <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Kunden aus {ort.kurz} und dem Rheingau</h2>
+        </div>
+        <div class="reveal-group mt-10 grid grid-cols-2 items-center gap-8 sm:grid-cols-3">
+          {referenzen.map((r) => (
+            <div class="reveal-item flex items-center justify-center p-4">
+              <img src={r.logo} alt={r.name} class="max-h-14 w-full object-contain grayscale transition-all hover:grayscale-0" loading="lazy" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page max-w-2xl">
+      <h2 class="reveal text-2xl font-semibold sm:text-3xl">Häufige Fragen zu {ort.kurz}</h2>
+      <div class="mt-6 space-y-4">
+        {ort.faq.map((f) => (
+          <details class="group card p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-950 marker:content-none">
+              {f.question}
+              <Icon name="chevron-down" class="h-5 w-5 shrink-0 text-brand-500 transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-700">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">In der Nähe</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Auch in den Nachbarorten für Sie da</h2>
+      </div>
+      <div class="reveal-group mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {nachbarn.map((n) => (
+          <a href={`/gebaeudereinigung-${n.slug}/`} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+            <h3 class="font-semibold text-brand-950">Gebäudereinigung {n.kurz}</h3>
+            <p class="mt-2 text-sm text-brand-700">{n.entfernung}.</p>
+          </a>
+        ))}
+        <a href="/gebaeudereinigung-wiesbaden/" class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+          <h3 class="font-semibold text-brand-950">Gebäudereinigung Wiesbaden</h3>
+          <p class="mt-2 text-sm text-brand-700">Unsere Hauptniederlassung in der Landeshauptstadt.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-950 py-14 sm:py-16">
+    <div class="container-page flex flex-col items-center gap-5 text-center">
+      <h2 class="text-2xl font-semibold text-white sm:text-3xl">Gebäudereinigung in {ort.name} anfragen</h2>
+      <p class="text-white/80">Ihr Ansprechpartner im Rheingau: {rheingau.manager} · {rheingau.street}, {rheingau.zip} {rheingau.city}</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="/kontakt/" class="btn-primary">Kostenloses Angebot anfordern</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
+          <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+        </a>
+        <a href={rheingau.phoneHref} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
+          <Icon name="phone" class="h-4 w-4" /> Jetzt anrufen
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
