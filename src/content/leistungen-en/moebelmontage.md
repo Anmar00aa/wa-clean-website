@@ -19,6 +19,25 @@ zielgruppen:
   - "Private households"
   - "Landlords and property managers"
   - "Offices and practices"
+bilder:
+  - src: "/work/wa-clean-moebel-fotos/montage-kleiderschrank-spiegeltueren.jpg"
+    alt: "Assembled wardrobe wall with mirrored doors"
+  - src: "/work/wa-clean-moebel-fotos/montage-schrank-innenausstattung.jpg"
+    alt: "Wardrobe with assembled interior fittings"
+  - src: "/work/wa-clean-moebel-fotos/montage-regalsystem.jpg"
+    alt: "Assembled shelving and wardrobe system"
+  - src: "/work/wa-clean-moebel-fotos/montage-kleiderschrank-weiss.jpg"
+    alt: "Assembled white wardrobe"
+  - src: "/work/wa-clean-moebel-fotos/montage-kommoden.jpg"
+    alt: "Two assembled chests of drawers"
+  - src: "/work/wa-clean-moebel-fotos/montage-kommode-schubladen.jpg"
+    alt: "Chest of drawers with fitted drawers"
+  - src: "/work/wa-clean-moebel-fotos/montage-bett.jpg"
+    alt: "Assembled bed with slatted frame"
+  - src: "/work/wa-clean-moebel-fotos/montage-schreibtisch.jpg"
+    alt: "Assembled desk with drawer unit"
+  - src: "/work/wa-clean-moebel-fotos/montage-esstisch.jpg"
+    alt: "Assembled dining table with chairs"
 ---
 
 New furniture is quickly bought, but assembly often takes hours. Our assembly team puts together kitchens, wardrobes, beds and complete rooms professionally and aligns everything neatly.

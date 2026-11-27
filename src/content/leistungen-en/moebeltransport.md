@@ -19,6 +19,13 @@ zielgruppen:
   - "Private customers"
   - "Buyers from online classifieds"
   - "Offices and businesses"
+bilder:
+  - src: "/work/wa-clean-moebel-fotos/transport-bueromoebel-kartons.jpg"
+    alt: "Delivered furniture boxes in an office"
+  - src: "/work/wa-clean-moebel-fotos/transport-kuechenmontage-vorbereitung.jpg"
+    alt: "Delivered kitchen cabinets before assembly"
+  - src: "/work/wa-clean-moebel-fotos/transport-zimmer-aufbau.jpg"
+    alt: "Delivered furniture being assembled in a room"
 ---
 
 Not every transport is a full move. Whether it's a new sofa from the furniture store, a wardrobe from an online classified ad or a few pieces for your new apartment: we pick them up, secure everything in our vehicle and carry it to where you want it.

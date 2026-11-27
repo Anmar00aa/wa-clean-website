@@ -19,6 +19,13 @@ zielgruppen:
   - "Private households"
   - "Seniors and families"
   - "Offices and small businesses"
+bilder:
+  - src: "/work/wa-clean-moebel-fotos/transport-bueromoebel-kartons.jpg"
+    alt: "Furniture and boxes during an office move"
+  - src: "/work/wa-clean-moebel-fotos/transport-zimmer-aufbau.jpg"
+    alt: "Setting up furniture in the new apartment"
+  - src: "/work/wa-clean-moebel-fotos/montage-kleiderschrank-spiegeltueren.jpg"
+    alt: "Reassembled wardrobe wall"
 ---
 
 Moving involves a lot of tasks at once. With our moving service, we take care of the entire process: we dismantle your furniture, load everything safely into our vehicle and set it up again in your new home.
