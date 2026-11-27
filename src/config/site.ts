@@ -236,6 +236,15 @@ export const pageTranslationsDeToEn: Record<string, string> = {
   "/gebaeudereinigung-rheingau/": "/en/rheingau/",
   "/gebaeudereinigung-mainz/": "/en/mainz/",
   "/gebaeudereinigung-frankfurt/": "/en/frankfurt/",
+  "/gebaeudereinigung-oestrich-winkel/": "/en/oestrich-winkel/",
+  "/gebaeudereinigung-eltville/": "/en/eltville/",
+  "/gebaeudereinigung-geisenheim/": "/en/geisenheim/",
+  "/gebaeudereinigung-ruedesheim/": "/en/ruedesheim/",
+  "/gebaeudereinigung-taunusstein/": "/en/taunusstein/",
+  "/gebaeudereinigung-hochheim/": "/en/hochheim/",
+  "/gebaeudereinigung-floersheim/": "/en/floersheim/",
+  "/gebaeudereinigung-ruesselsheim/": "/en/ruesselsheim/",
+  "/gebaeudereinigung-niedernhausen/": "/en/niedernhausen/",
 };
 
 export const pageTranslationsEnToDe: Record<string, string> = Object.fromEntries(
