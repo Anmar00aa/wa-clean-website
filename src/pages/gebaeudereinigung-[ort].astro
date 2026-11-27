@@ -17,6 +17,7 @@ type Ort = {
   referenzen: string[];
   faq: { question: string; answer: string }[];
   nachbarn: string[];
+  region?: "wiesbaden";
 };
 
 const orte: Ort[] = [
@@ -148,15 +149,449 @@ const orte: Ort[] = [
     ],
     nachbarn: ["geisenheim", "oestrich-winkel", "eltville"],
   },
+  {
+    "slug": "taunusstein",
+    "name": "Taunusstein",
+    "kurz": "Taunusstein",
+    "region": "wiesbaden",
+    "entfernung": "Rund 20 km von unserer Hauptniederlassung in Wiesbaden",
+    "stadtteile": [
+      "Hahn",
+      "Wehen",
+      "Bleidenstadt",
+      "Neuhof",
+      "Orlen",
+      "Hambach",
+      "Niederlibbach",
+      "Seitzenhahn",
+      "Watzhahn",
+      "Wingsbach"
+    ],
+    "description": "Gebäudereinigung in Taunusstein: Reinigung für Büros, Praxen, Wohnanlagen und Privathaushalte in Hahn, Wehen, Bleidenstadt, Neuhof und allen Stadtteilen – von WA-Clean aus Wiesbaden.",
+    "intro": [
+      "Taunusstein ist die größte Stadt im Rheingau-Taunus-Kreis und liegt direkt hinter Wiesbaden auf der Taunushöhe. Viele Menschen wohnen hier und arbeiten in Wiesbaden – entsprechend viele Wohnanlagen, Praxen und kleinere Gewerbebetriebe gibt es in den zehn Stadtteilen.",
+      "Von unserer Hauptniederlassung in Wiesbaden sind wir über die B 54 und B 275 schnell in Hahn, Wehen oder Bleidenstadt. Wir übernehmen die regelmäßige Reinigung von Treppenhäusern und Büros genauso wie Umzüge innerhalb Taunussteins oder zwischen Taunusstein und Wiesbaden."
+    ],
+    "objekte": [
+      {
+        "title": "Wohnanlagen & Hausverwaltungen",
+        "text": "Treppenhäuser, Eingänge und Gemeinschaftsflächen nach festem Plan."
+      },
+      {
+        "title": "Praxen & Büros",
+        "text": "Hygienische Reinigung außerhalb Ihrer Sprechzeiten und Arbeitszeiten."
+      },
+      {
+        "title": "Privathaushalte & Umzüge",
+        "text": "Umzug, Möbelmontage und Endreinigung aus einer Hand."
+      }
+    ],
+    "leistungen": [
+      {
+        "title": "Unterhaltsreinigung",
+        "href": "/leistungen/unterhaltsreinigung/",
+        "text": "Für Wohnanlagen, Büros und Gewerbe in Taunusstein."
+      },
+      {
+        "title": "Praxisreinigung",
+        "href": "/leistungen/praxisreinigung/",
+        "text": "Für Arzt- und Therapiepraxen in allen Stadtteilen."
+      },
+      {
+        "title": "Umzugsservice",
+        "href": "/leistungen/umzugsservice/",
+        "text": "Umzüge mit eigenem Transporter – auch nach Wiesbaden."
+      },
+      {
+        "title": "Entrümpelung",
+        "href": "/leistungen/entruempelung/",
+        "text": "Keller, Dachböden und Wohnungen räumen."
+      }
+    ],
+    "referenzen": [
+      "United States Army Garrison Wiesbaden",
+      "Bernd Baumgärtner Hausmeisterservice GmbH",
+      "Deutsche Gold AG",
+      "Hautarztpraxis Dr. Hammer",
+      "Eiffage Infra-Bau",
+      "Change Your Home"
+    ],
+    "faq": [
+      {
+        "question": "Sind Sie in allen Stadtteilen von Taunusstein im Einsatz?",
+        "answer": "Ja. Wir reinigen in Hahn, Wehen, Bleidenstadt, Neuhof, Orlen, Hambach, Niederlibbach, Seitzenhahn, Watzhahn und Wingsbach."
+      },
+      {
+        "question": "Von wo aus betreuen Sie Taunusstein?",
+        "answer": "Von unserer Hauptniederlassung in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). Eine eigene Niederlassung in Taunusstein haben wir nicht."
+      },
+      {
+        "question": "Berechnen Sie Anfahrtskosten nach Taunusstein?",
+        "answer": "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Taunusstein liegt innerhalb dieses Radius."
+      },
+      {
+        "question": "Übernehmen Sie auch Umzüge von Taunusstein nach Wiesbaden?",
+        "answer": "Ja. Mit unserem eigenen Transporter übernehmen wir Umzüge und Möbeltransporte in der Region – auf Wunsch mit Möbelmontage und Endreinigung."
+      }
+    ],
+    "nachbarn": [
+      "niedernhausen",
+      "hochheim",
+      "floersheim"
+    ]
+  },
+  {
+    "slug": "hochheim",
+    "name": "Hochheim am Main",
+    "kurz": "Hochheim",
+    "region": "wiesbaden",
+    "entfernung": "Rund 8 km von unserer Hauptniederlassung in Wiesbaden",
+    "stadtteile": [
+      "Hochheim",
+      "Massenheim"
+    ],
+    "description": "Gebäudereinigung in Hochheim am Main: Reinigung für Weingüter, Gastronomie, Büros, Wohnanlagen und Privathaushalte in Hochheim und Massenheim – von WA-Clean aus Wiesbaden.",
+    "intro": [
+      "Hochheim am Main liegt nur wenige Minuten von unserer Hauptniederlassung in Wiesbaden entfernt. Die Weinstadt am Main verbindet historische Altstadt, Weingüter und Straußwirtschaften mit Gewerbe und neuen Wohngebieten.",
+      "Ob Weingut, Restaurant, Büro oder Wohnanlage: Wir passen die Reinigung an Ihren Betrieb an – mit festem Team und festen Terminen. Rund um den Hochheimer Markt und die Weinfeste unterstützen wir auch bei einmaligen Einsätzen."
+    ],
+    "objekte": [
+      {
+        "title": "Weingüter & Gastronomie",
+        "text": "Gasträume, Verkostungs- und Veranstaltungsflächen – auch rund um Feste."
+      },
+      {
+        "title": "Büros & Gewerbe",
+        "text": "Regelmäßige Unterhaltsreinigung für Büros und Betriebe."
+      },
+      {
+        "title": "Wohnanlagen",
+        "text": "Treppenhaus- und Gemeinschaftsflächen für Eigentümer und Verwalter."
+      }
+    ],
+    "leistungen": [
+      {
+        "title": "Gastronomiereinigung",
+        "href": "/leistungen/gastronomiereinigung/",
+        "text": "Für Weingüter, Straußwirtschaften und Restaurants in Hochheim."
+      },
+      {
+        "title": "Unterhaltsreinigung",
+        "href": "/leistungen/unterhaltsreinigung/",
+        "text": "Für Büros, Gewerbe und Wohnanlagen."
+      },
+      {
+        "title": "Fenster- & Glasreinigung",
+        "href": "/leistungen/fenster-glasreinigung/",
+        "text": "Klare Fenster für Gasträume, Büros und Häuser."
+      },
+      {
+        "title": "Möbelmontage",
+        "href": "/leistungen/moebelmontage/",
+        "text": "Auf- und Abbau von Möbeln – auch bei Umzügen."
+      }
+    ],
+    "referenzen": [
+      "United States Army Garrison Wiesbaden",
+      "Bernd Baumgärtner Hausmeisterservice GmbH",
+      "Deutsche Gold AG",
+      "Hautarztpraxis Dr. Hammer",
+      "Eiffage Infra-Bau",
+      "Change Your Home"
+    ],
+    "faq": [
+      {
+        "question": "Reinigen Sie auch in Massenheim?",
+        "answer": "Ja. Wir sind in Hochheim und Massenheim im Einsatz."
+      },
+      {
+        "question": "Von wo aus betreuen Sie Hochheim?",
+        "answer": "Von unserer Hauptniederlassung in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden) – nur wenige Minuten entfernt."
+      },
+      {
+        "question": "Übernehmen Sie auch einmalige Einsätze, etwa nach einem Fest?",
+        "answer": "Ja. Neben der regelmäßigen Reinigung übernehmen wir auch einmalige Grund- und Sonderreinigungen. Sprechen Sie uns frühzeitig an, damit wir den Termin einplanen können."
+      },
+      {
+        "question": "Berechnen Sie Anfahrtskosten nach Hochheim?",
+        "answer": "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Hochheim liegt deutlich innerhalb dieses Radius."
+      }
+    ],
+    "nachbarn": [
+      "floersheim",
+      "ruesselsheim",
+      "taunusstein"
+    ]
+  },
+  {
+    "slug": "floersheim",
+    "name": "Flörsheim am Main",
+    "kurz": "Flörsheim",
+    "region": "wiesbaden",
+    "entfernung": "Rund 12 km von unserer Hauptniederlassung in Wiesbaden",
+    "stadtteile": [
+      "Flörsheim",
+      "Weilbach",
+      "Wicker"
+    ],
+    "description": "Gebäudereinigung in Flörsheim am Main: Reinigung für Büros, Gewerbe, Gastronomie, Wohnanlagen und Privathaushalte in Flörsheim, Weilbach und Wicker – von WA-Clean aus Wiesbaden.",
+    "intro": [
+      "Flörsheim am Main liegt zwischen Wiesbaden und Frankfurt, nah am Flughafen und direkt am Main. Neben Wohngebieten gibt es hier viele Betriebe aus Logistik, Handwerk und Dienstleistung – und in Wicker die Weinberge am Rand des Rheingaus.",
+      "Von unserer Hauptniederlassung in Wiesbaden sind wir über die A 66 und A 671 schnell in Flörsheim, Weilbach und Wicker. Wir reinigen Büros, Gewerbeflächen und Wohnanlagen und übernehmen auch Umzüge und Möbelmontage."
+    ],
+    "objekte": [
+      {
+        "title": "Gewerbe & Logistik",
+        "text": "Büros, Sozialräume und Sanitärbereiche – auch im Schichtbetrieb abgestimmt."
+      },
+      {
+        "title": "Wohnanlagen & Hausverwaltungen",
+        "text": "Treppenhäuser und Außenbereiche nach festem Reinigungsplan."
+      },
+      {
+        "title": "Privathaushalte",
+        "text": "Umzug, Endreinigung und Entrümpelung aus einer Hand."
+      }
+    ],
+    "leistungen": [
+      {
+        "title": "Büroreinigung",
+        "href": "/leistungen/bueroreinigung/",
+        "text": "Für Büros und Verwaltungen in Flörsheim."
+      },
+      {
+        "title": "Unterhaltsreinigung",
+        "href": "/leistungen/unterhaltsreinigung/",
+        "text": "Für Gewerbeflächen und Wohnanlagen."
+      },
+      {
+        "title": "Umzugsservice",
+        "href": "/leistungen/umzugsservice/",
+        "text": "Umzüge mit eigenem Transporter in der Region."
+      },
+      {
+        "title": "Möbelentsorgung",
+        "href": "/leistungen/moebelentsorgung/",
+        "text": "Alte Möbel abholen und fachgerecht entsorgen lassen."
+      }
+    ],
+    "referenzen": [
+      "United States Army Garrison Wiesbaden",
+      "Bernd Baumgärtner Hausmeisterservice GmbH",
+      "Deutsche Gold AG",
+      "Hautarztpraxis Dr. Hammer",
+      "Eiffage Infra-Bau",
+      "Change Your Home"
+    ],
+    "faq": [
+      {
+        "question": "Sind Sie auch in Weilbach und Wicker im Einsatz?",
+        "answer": "Ja. Wir reinigen in Flörsheim, Weilbach und Wicker."
+      },
+      {
+        "question": "Von wo aus betreuen Sie Flörsheim?",
+        "answer": "Von unserer Hauptniederlassung in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). Eine eigene Niederlassung in Flörsheim haben wir nicht."
+      },
+      {
+        "question": "Reinigen Sie auch Gewerbe- und Logistikflächen?",
+        "answer": "Ja. Wir reinigen Büros, Sozialräume und Sanitärbereiche in Gewerbebetrieben und stimmen die Zeiten auf Ihren Betrieb ab."
+      },
+      {
+        "question": "Berechnen Sie Anfahrtskosten nach Flörsheim?",
+        "answer": "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Flörsheim liegt innerhalb dieses Radius."
+      }
+    ],
+    "nachbarn": [
+      "hochheim",
+      "ruesselsheim",
+      "taunusstein"
+    ]
+  },
+  {
+    "slug": "ruesselsheim",
+    "name": "Rüsselsheim am Main",
+    "kurz": "Rüsselsheim",
+    "region": "wiesbaden",
+    "entfernung": "Rund 15 km von unserer Hauptniederlassung in Wiesbaden",
+    "stadtteile": [
+      "Innenstadt",
+      "Haßloch",
+      "Königstädten",
+      "Bauschheim",
+      "Dicker Busch"
+    ],
+    "description": "Gebäudereinigung in Rüsselsheim am Main: Reinigung für Büros, Industrie, Gewerbe, Praxen und Wohnanlagen in der Innenstadt, Haßloch, Königstädten, Bauschheim und Dicker Busch – von WA-Clean aus Wiesbaden.",
+    "intro": [
+      "Rüsselsheim am Main ist als Opel-Stadt bekannt und bis heute ein wichtiger Industrie- und Gewerbestandort zwischen Mainz, Wiesbaden und Frankfurt. Dazu kommen die Hochschule, viele Büros, Praxen und große Wohnanlagen.",
+      "Von unserer Hauptniederlassung in Wiesbaden sind wir über die A 671 und A 60 schnell vor Ort. Wir reinigen Büros, Gewerbe- und Industrieflächen, Praxen und Treppenhäuser – mit festen Teams und verlässlichen Terminen."
+    ],
+    "objekte": [
+      {
+        "title": "Büros & Verwaltung",
+        "text": "Regelmäßige Büroreinigung, auch früh morgens oder abends."
+      },
+      {
+        "title": "Gewerbe & Industrie",
+        "text": "Sozialräume, Sanitärbereiche und Verwaltungstrakte in Betrieben."
+      },
+      {
+        "title": "Wohnanlagen & Praxen",
+        "text": "Treppenhausreinigung und hygienische Praxisreinigung."
+      }
+    ],
+    "leistungen": [
+      {
+        "title": "Büroreinigung",
+        "href": "/leistungen/bueroreinigung/",
+        "text": "Für Büros und Verwaltungen in Rüsselsheim."
+      },
+      {
+        "title": "Unterhaltsreinigung",
+        "href": "/leistungen/unterhaltsreinigung/",
+        "text": "Für Gewerbe, Industrie und Wohnanlagen."
+      },
+      {
+        "title": "Praxisreinigung",
+        "href": "/leistungen/praxisreinigung/",
+        "text": "Hygienische Reinigung für Arzt- und Therapiepraxen."
+      },
+      {
+        "title": "Umzugsservice",
+        "href": "/leistungen/umzugsservice/",
+        "text": "Firmen- und Privatumzüge mit eigenem Transporter."
+      }
+    ],
+    "referenzen": [
+      "United States Army Garrison Wiesbaden",
+      "Bernd Baumgärtner Hausmeisterservice GmbH",
+      "Deutsche Gold AG",
+      "Hautarztpraxis Dr. Hammer",
+      "Eiffage Infra-Bau",
+      "Change Your Home"
+    ],
+    "faq": [
+      {
+        "question": "In welchen Stadtteilen von Rüsselsheim sind Sie im Einsatz?",
+        "answer": "In allen – in der Innenstadt, in Haßloch, Königstädten, Bauschheim und Dicker Busch."
+      },
+      {
+        "question": "Von wo aus betreuen Sie Rüsselsheim?",
+        "answer": "Von unserer Hauptniederlassung in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). Eine eigene Niederlassung in Rüsselsheim haben wir nicht."
+      },
+      {
+        "question": "Reinigen Sie auch Industrie- und Gewerbebetriebe?",
+        "answer": "Ja. Wir übernehmen die Reinigung von Büros, Sozialräumen und Sanitärbereichen in Gewerbe- und Industriebetrieben und stimmen die Zeiten auf Ihre Schichten ab."
+      },
+      {
+        "question": "Berechnen Sie Anfahrtskosten nach Rüsselsheim?",
+        "answer": "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Rüsselsheim liegt innerhalb dieses Radius."
+      }
+    ],
+    "nachbarn": [
+      "floersheim",
+      "hochheim",
+      "taunusstein"
+    ]
+  },
+  {
+    "slug": "niedernhausen",
+    "name": "Niedernhausen",
+    "kurz": "Niedernhausen",
+    "region": "wiesbaden",
+    "entfernung": "Rund 15 km von unserer Hauptniederlassung in Wiesbaden",
+    "stadtteile": [
+      "Niedernhausen",
+      "Engenhahn",
+      "Königshofen",
+      "Niederseelbach",
+      "Oberjosbach",
+      "Oberseelbach"
+    ],
+    "description": "Gebäudereinigung in Niedernhausen: Reinigung für Büros, Praxen, Wohnanlagen und Privathaushalte in Niedernhausen, Engenhahn, Königshofen, Oberjosbach und allen Ortsteilen – von WA-Clean aus Wiesbaden.",
+    "intro": [
+      "Niedernhausen liegt im Taunus direkt an der A 3 zwischen Wiesbaden und Idstein. Viele Familien wohnen hier im Grünen, dazu kommen Praxen, Büros und kleinere Betriebe in den sechs Ortsteilen.",
+      "Von unserer Hauptniederlassung in Wiesbaden sind wir schnell vor Ort. Wir übernehmen die regelmäßige Reinigung von Treppenhäusern, Praxen und Büros und helfen bei Umzügen, Möbelmontage und Entrümpelung."
+    ],
+    "objekte": [
+      {
+        "title": "Wohnanlagen",
+        "text": "Treppenhäuser und Gemeinschaftsflächen für Eigentümer und Verwalter."
+      },
+      {
+        "title": "Praxen & Büros",
+        "text": "Regelmäßige, hygienische Reinigung nach festem Plan."
+      },
+      {
+        "title": "Privathaushalte",
+        "text": "Umzüge, Möbelmontage und Entrümpelung im Taunus."
+      }
+    ],
+    "leistungen": [
+      {
+        "title": "Unterhaltsreinigung",
+        "href": "/leistungen/unterhaltsreinigung/",
+        "text": "Für Wohnanlagen, Büros und Gewerbe in Niedernhausen."
+      },
+      {
+        "title": "Praxisreinigung",
+        "href": "/leistungen/praxisreinigung/",
+        "text": "Für Arzt- und Therapiepraxen."
+      },
+      {
+        "title": "Umzugsservice",
+        "href": "/leistungen/umzugsservice/",
+        "text": "Umzüge mit eigenem Transporter – im Taunus und nach Wiesbaden."
+      },
+      {
+        "title": "Entrümpelung",
+        "href": "/leistungen/entruempelung/",
+        "text": "Keller, Dachböden und Häuser räumen."
+      }
+    ],
+    "referenzen": [
+      "United States Army Garrison Wiesbaden",
+      "Bernd Baumgärtner Hausmeisterservice GmbH",
+      "Deutsche Gold AG",
+      "Hautarztpraxis Dr. Hammer",
+      "Eiffage Infra-Bau",
+      "Change Your Home"
+    ],
+    "faq": [
+      {
+        "question": "Sind Sie in allen Ortsteilen von Niedernhausen im Einsatz?",
+        "answer": "Ja. Wir reinigen in Niedernhausen, Engenhahn, Königshofen, Niederseelbach, Oberjosbach und Oberseelbach."
+      },
+      {
+        "question": "Von wo aus betreuen Sie Niedernhausen?",
+        "answer": "Von unserer Hauptniederlassung in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). Eine eigene Niederlassung in Niedernhausen haben wir nicht."
+      },
+      {
+        "question": "Berechnen Sie Anfahrtskosten nach Niedernhausen?",
+        "answer": "Bei Daueraufträgen innerhalb von 30 km um unsere Standorte berechnen wir keine zusätzlichen Anfahrtskosten – Niedernhausen liegt innerhalb dieses Radius."
+      },
+      {
+        "question": "Übernehmen Sie auch Hausentrümpelungen?",
+        "answer": "Ja. Wir räumen Keller, Dachböden und ganze Häuser, entsorgen fachgerecht und übergeben besenrein – auf Wunsch mit Endreinigung."
+      }
+    ],
+    "nachbarn": [
+      "taunusstein",
+      "hochheim",
+      "floersheim"
+    ]
+  },
 ];
 
 export function getStaticPaths() {
-  return ["oestrich-winkel", "eltville", "geisenheim", "ruedesheim"].map((ort) => ({ params: { ort } }));
+  return ["oestrich-winkel", "eltville", "geisenheim", "ruedesheim", "taunusstein", "hochheim", "floersheim", "ruesselsheim", "niedernhausen"].map((ort) => ({ params: { ort } }));
 }
 
 const { ort: slug } = Astro.params;
 const ort = orte.find((o) => o.slug === slug)!;
-const rheingau = locations[1];
+const istWi = ort.region === "wiesbaden";
+const rheingau = istWi ? locations[0] : locations[1];
+const regionLabel = istWi ? "Wiesbaden" : "Rheingau";
+const regionHref = istWi ? "/gebaeudereinigung-wiesbaden/" : "/gebaeudereinigung-rheingau/";
 const whatsappHref = getWhatsappHref("de");
 const url = `/gebaeudereinigung-${ort.slug}/`;
 const referenzen = partners.filter((p) => ort.referenzen.includes(p.name));
@@ -175,7 +610,7 @@ const faqJsonLd = {
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: `${site.legalName} – Standort Rheingau`,
+  name: `${site.legalName} – ${istWi ? "Hauptniederlassung Wiesbaden" : "Standort Rheingau"}`,
   url: `${site.url}${url}`,
   telephone: rheingau.phoneHref.replace("tel:", ""),
   email: site.email,
@@ -198,7 +633,7 @@ const localBusinessJsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline />
   <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} is:inline />
 
-  <Breadcrumbs items={[{ label: "Startseite", href: "/" }, { label: "Rheingau", href: "/gebaeudereinigung-rheingau/" }, { label: `Gebäudereinigung ${ort.kurz}`, href: url }]} />
+  <Breadcrumbs items={[{ label: "Startseite", href: "/" }, { label: regionLabel, href: regionHref }, { label: `Gebäudereinigung ${ort.kurz}`, href: url }]} />
 
   <section class="py-14 sm:py-16">
     <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
@@ -216,7 +651,7 @@ const localBusinessJsonLd = {
         </div>
       </div>
       <div class="reveal aspect-[4/3] w-full overflow-hidden rounded-lg">
-        <img src="/work/action-gardine-fenster.jpg" alt={`Reinigung eines Betriebs in ${ort.name}`} class="h-full w-full object-cover" />
+        <img src={istWi ? "/work/action-flur-wischen.jpg" : "/work/action-gardine-fenster.jpg"} alt={`Reinigung eines Betriebs in ${ort.name}`} class="h-full w-full object-cover" />
       </div>
     </div>
   </section>
@@ -277,7 +712,7 @@ const localBusinessJsonLd = {
       <div class="container-page">
         <div class="reveal mx-auto max-w-2xl text-center">
           <p class="eyebrow">Referenzen</p>
-          <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Kunden aus {ort.kurz} und dem Rheingau</h2>
+          <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Kunden aus der Region {regionLabel}</h2>
         </div>
         <div class="reveal-group mt-10 grid grid-cols-2 items-center gap-8 sm:grid-cols-3">
           {referenzen.map((r) => (
@@ -320,9 +755,9 @@ const localBusinessJsonLd = {
             <p class="mt-2 text-sm text-brand-700">{n.entfernung}.</p>
           </a>
         ))}
-        <a href="/gebaeudereinigung-wiesbaden/" class="reveal-item card block p-6 transition-colors hover:border-accent-600">
-          <h3 class="font-semibold text-brand-950">Gebäudereinigung Wiesbaden</h3>
-          <p class="mt-2 text-sm text-brand-700">Unsere Hauptniederlassung in der Landeshauptstadt.</p>
+        <a href={istWi ? "/gebaeudereinigung-wiesbaden/" : "/gebaeudereinigung-rheingau/"} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+          <h3 class="font-semibold text-brand-950">{istWi ? "Gebäudereinigung Wiesbaden" : "Gebäudereinigung Rheingau"}</h3>
+          <p class="mt-2 text-sm text-brand-700">{istWi ? "Unsere Hauptniederlassung in der Landeshauptstadt." : "Unser Standort in Oestrich-Winkel für den ganzen Rheingau."}</p>
         </a>
       </div>
     </div>
@@ -331,7 +766,7 @@ const localBusinessJsonLd = {
   <section class="bg-brand-950 py-14 sm:py-16">
     <div class="container-page flex flex-col items-center gap-5 text-center">
       <h2 class="text-2xl font-semibold text-white sm:text-3xl">Gebäudereinigung in {ort.name} anfragen</h2>
-      <p class="text-white/80">Ihr Ansprechpartner im Rheingau: {rheingau.manager} · {rheingau.street}, {rheingau.zip} {rheingau.city}</p>
+      <p class="text-white/80">Ihr Ansprechpartner in {regionLabel}: {rheingau.manager} · {rheingau.street}, {rheingau.zip} {rheingau.city}</p>
       <div class="flex flex-col gap-3 sm:flex-row">
         <a href="/kontakt/" class="btn-primary">Kostenloses Angebot anfordern</a>
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
