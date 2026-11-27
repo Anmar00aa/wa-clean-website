@@ -1,0 +1,218 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Icon from "../components/Icon.astro";
+import { site, locations, getWhatsappHref } from "../config/site";
+
+const whatsappHref = getWhatsappHref("de");
+
+const wiesbaden = locations[0];
+
+const wichtigsteLeistungen = [
+  { title: "Büroreinigung", href: "/leistungen/bueroreinigung/", text: "Für Büros, Kanzleien und Verwaltungsgebäude in Frankfurt." },
+  { title: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung/", text: "Regelmäßige Reinigung für Gewerbeobjekte und Hausverwaltungen." },
+  { title: "Umzugsservice", href: "/leistungen/umzugsservice/", text: "Umzüge mit eigenem Transporter – innerhalb Frankfurts und in die Region." },
+  { title: "Möbelmontage", href: "/leistungen/moebelmontage/", text: "Auf- und Abbau von Schränken, Betten, Büro- und Küchenmöbeln." },
+];
+
+const steps = [
+  { title: "Anfrage senden", text: "Teilen Sie uns kurz mit, was in Frankfurt gereinigt werden soll." },
+  { title: "Besichtigung & Angebot", text: "Bei Bedarf besichtigen wir das Objekt vor Ort und erstellen ein individuelles Angebot." },
+  { title: "Reinigung starten", text: "Nach Ihrer Freigabe planen wir den Einsatz und legen los." },
+];
+
+const faq = [
+  {
+    question: "Ist WA-Clean auch in Frankfurt tätig?",
+    answer: "Ja. Frankfurt am Main gehört zu unserem Einsatzgebiet. Wir betreuen dort Unternehmen, Hausverwaltungen und Privatkunden von unserer Hauptniederlassung in Wiesbaden aus.",
+  },
+  {
+    question: "Haben Sie einen Standort in Frankfurt?",
+    answer: `Nein, eine eigene Niederlassung in Frankfurt haben wir nicht. Ihre Objekte betreuen wir von Wiesbaden (${wiesbaden.street}, ${wiesbaden.zip} ${wiesbaden.city}) aus – mit festen Ansprechpartnern und planbaren Terminen.`,
+  },
+  {
+    question: "Fallen für Frankfurt Anfahrtskosten an?",
+    answer: "Das hängt vom Objekt und vom Auftragsumfang ab. Bei Daueraufträgen klären wir die Anfahrt individuell und weisen sie transparent in Ihrem Angebot aus.",
+  },
+  {
+    question: "Übernehmen Sie in Frankfurt auch Umzüge und Möbelmontage?",
+    answer: "Ja. Mit unserem eigenen Transporter übernehmen wir Umzüge, Möbeltransporte und Möbelmontage – innerhalb Frankfurts und zwischen Frankfurt, Wiesbaden und dem Rheingau. Auf Wunsch inklusive Endreinigung.",
+  },
+  {
+    question: "Wie schnell bekomme ich ein Angebot für ein Objekt in Frankfurt?",
+    answer: "In der Regel melden wir uns innerhalb weniger Werktage bei Ihnen. Bei größeren Objekten vereinbaren wir vorab einen Besichtigungstermin, damit das Angebot wirklich zu Ihrem Objekt passt.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: `${site.legalName} – Einsatzgebiet Frankfurt`,
+  url: `${site.url}/gebaeudereinigung-frankfurt/`,
+  telephone: wiesbaden.phoneHref.replace("tel:", ""),
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: wiesbaden.street,
+    postalCode: wiesbaden.zip,
+    addressLocality: wiesbaden.city,
+    addressCountry: "DE",
+  },
+  areaServed: { "@type": "City", name: "Frankfurt am Main" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday"], opens: "09:00", closes: "14:00" },
+  ],
+  priceRange: "$$",
+};
+---
+
+<Layout
+  title="Gebäudereinigung Frankfurt"
+  description="Gebäudereinigung in Frankfurt am Main: WA-Clean betreut Büros, Praxen und Gewerbeobjekte in Frankfurt – dazu Umzugsservice und Möbelmontage. Kostenloses Angebot."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline />
+  <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} is:inline />
+
+  <Breadcrumbs items={[{ label: "Startseite", href: "/" }, { label: "Gebäudereinigung Frankfurt", href: "/gebaeudereinigung-frankfurt/" }]} />
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="reveal">
+        <p class="flex flex-wrap items-center gap-3">
+          <span class="eyebrow">Einsatzgebiet Frankfurt</span>
+        </p>
+        <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Gebäudereinigung im Raum Frankfurt</h1>
+        <p class="mt-6 text-brand-700 leading-relaxed">
+          Frankfurt am Main gehört zu unserem Einsatzgebiet. Von unserer Hauptniederlassung in Wiesbaden
+          erreichen wir Objekte in Frankfurt über die A66 schnell – für die regelmäßige Reinigung genauso
+          wie für Umzüge und Möbelmontage.
+        </p>
+        <p class="mt-4 text-brand-700 leading-relaxed">
+          Wir betreuen Büros, Praxen, Hausverwaltungen und Gewerbeobjekte in Frankfurt – von der
+          Unterhaltsreinigung über die Grundreinigung bis zu Umzugsservice, Möbeltransport und Möbelmontage.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/kontakt/" class="btn-primary">Kostenloses Angebot anfordern</a>
+          <a href={wiesbaden.phoneHref} class="btn-secondary">
+            <Icon name="phone" class="h-4 w-4" /> {wiesbaden.phoneDisplay}
+          </a>
+        </div>
+      </div>
+      <div class="reveal aspect-[4/3] w-full overflow-hidden rounded-lg">
+        <img src="/work/action-flur-wischen.jpg" alt="Unterhaltsreinigung eines Bürogebäudes im Raum Frankfurt" class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Leistungen in Frankfurt</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Besonders gefragt</h2>
+      </div>
+      <div class="reveal-group mt-10 grid gap-5 sm:grid-cols-2">
+        {wichtigsteLeistungen.map((l) => (
+          <a href={l.href} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+            <h3 class="font-semibold text-brand-950">{l.title}</h3>
+            <p class="mt-2 text-sm text-brand-700">{l.text}</p>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <a href="/leistungen/" class="btn-secondary">Alle Leistungen ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- So funktioniert's -->
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Ablauf</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">In 3 Schritten zu Ihrer Reinigung</h2>
+      </div>
+      <div class="reveal-group mt-10 grid gap-8 sm:grid-cols-3">
+        {steps.map((step, i) => (
+          <div class="reveal-item text-center">
+            <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-600 text-lg font-semibold text-white">
+              {i + 1}
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-brand-950">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-700">{step.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page max-w-2xl">
+      <h2 class="reveal text-2xl font-semibold sm:text-3xl">Häufige Fragen zu Frankfurt</h2>
+      <div class="mt-6 space-y-4">
+        {faq.map((f) => (
+          <details class="group card p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-950 marker:content-none">
+              {f.question}
+              <Icon name="chevron-down" class="h-5 w-5 shrink-0 text-brand-500 transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-700">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+      <a href="/faq/" class="btn-secondary mt-8">Alle Fragen &amp; Antworten</a>
+    </div>
+  </section>
+
+  <!-- Weitere Standorte -->
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Auch interessant</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Unsere Standorte in der Region</h2>
+      </div>
+      <div class="reveal-group mt-8 grid gap-5 sm:grid-cols-3">
+        <a href="/gebaeudereinigung-wiesbaden/" class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+          <h3 class="font-semibold text-brand-950">Gebäudereinigung Wiesbaden</h3>
+          <p class="mt-2 text-sm text-brand-700">Unsere Hauptniederlassung betreut die Landeshauptstadt und alle Stadtteile.</p>
+        </a>
+        <a href="/gebaeudereinigung-rheingau/" class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+          <h3 class="font-semibold text-brand-950">Gebäudereinigung Rheingau</h3>
+          <p class="mt-2 text-sm text-brand-700">Unser zweiter Standort in Oestrich-Winkel betreut den gesamten Rheingau.</p>
+        </a>
+        <a href="/gebaeudereinigung-mainz/" class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+          <h3 class="font-semibold text-brand-950">Gebäudereinigung Mainz</h3>
+          <p class="mt-2 text-sm text-brand-700">Mainz betreuen wir von Wiesbaden aus – ein eigener Standort folgt.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-950 py-14 sm:py-16">
+    <div class="container-page flex flex-col items-center gap-5 text-center">
+      <h2 class="text-2xl font-semibold text-white sm:text-3xl">Sie suchen eine zuverlässige Gebäudereinigung in Frankfurt?</h2>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="/kontakt/" class="btn-primary">Kostenloses Angebot anfordern</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
+          <Icon name="whatsapp" class="h-4 w-4" /> WhatsApp
+        </a>
+        <a href={wiesbaden.phoneHref} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10">
+          <Icon name="phone" class="h-4 w-4" /> Jetzt anrufen
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
