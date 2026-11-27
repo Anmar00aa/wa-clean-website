@@ -33,7 +33,7 @@ export const site = {
   // Bewusst OHNE "www" – das ist die kanonische Domain-Variante.
   url: "https://wa-clean.de",
 
-  openingHours: "Mo–Fr 8:00–20:00 Uhr, Sa 10:00–18:00 Uhr, So geschlossen",
+  openingHours: "Mo–Fr 8:00–20:00 Uhr, Sa 9:00–14:00 Uhr, So geschlossen",
 
   // Zentral konfigurierbare Links zu den öffentlichen Google-Bewertungsseiten,
   // je Standort (zwei getrennte Google-Business-Profile). Werden auf /bewertungen/
