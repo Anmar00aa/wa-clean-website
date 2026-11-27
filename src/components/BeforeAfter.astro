@@ -8,20 +8,24 @@ interface Props {
 }
 
 const { title, before, after, class: className = "" } = Astro.props;
+const isEn = Astro.url.pathname.startsWith("/en");
+const t = isEn
+  ? { before: "Before", after: "After" }
+  : { before: "Vorher", after: "Nachher" };
 ---
 
 <div class:list={["reveal-item card overflow-hidden", className]}>
   <div class="grid grid-cols-2">
     <div class="relative aspect-square overflow-hidden">
-      <img src={before} alt={`${title} – vorher`} class="h-full w-full object-cover" loading="lazy" />
+      <img src={before} alt={`${title} – ${t.before.toLowerCase()}`} class="h-full w-full object-cover" loading="lazy" />
       <span class="absolute left-2 top-2 rounded-full bg-brand-950/80 px-2.5 py-1 text-xs font-medium text-white">
-        Vorher
+        {t.before}
       </span>
     </div>
     <div class="relative aspect-square overflow-hidden border-l border-white">
-      <img src={after} alt={`${title} – nachher`} class="h-full w-full object-cover" loading="lazy" />
+      <img src={after} alt={`${title} – ${t.after.toLowerCase()}`} class="h-full w-full object-cover" loading="lazy" />
       <span class="absolute left-2 top-2 rounded-full bg-accent-600/90 px-2.5 py-1 text-xs font-medium text-white">
-        Nachher
+        {t.after}
       </span>
     </div>
   </div>
