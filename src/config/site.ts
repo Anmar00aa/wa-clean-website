@@ -142,6 +142,7 @@ export const regions = [
   "Rheingau",
   "Wiesbaden",
   "Mainz",
+  "Frankfurt am Main",
   "Rüdesheim am Rhein",
   "Geisenheim",
   "Oestrich-Winkel",
@@ -159,6 +160,7 @@ export const mainNav = [
       { label: "Wiesbaden", href: "/gebaeudereinigung-wiesbaden/" },
       { label: "Rheingau", href: "/gebaeudereinigung-rheingau/" },
       { label: "Mainz", href: "/gebaeudereinigung-mainz/" },
+      { label: "Frankfurt", href: "/gebaeudereinigung-frankfurt/" },
     ],
   },
   { label: "Referenzen", href: "/referenzen/" },
@@ -233,6 +235,7 @@ export const pageTranslationsDeToEn: Record<string, string> = {
   "/gebaeudereinigung-wiesbaden/": "/en/wiesbaden/",
   "/gebaeudereinigung-rheingau/": "/en/rheingau/",
   "/gebaeudereinigung-mainz/": "/en/mainz/",
+  "/gebaeudereinigung-frankfurt/": "/en/frankfurt/",
 };
 
 export const pageTranslationsEnToDe: Record<string, string> = Object.fromEntries(
