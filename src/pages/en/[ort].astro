@@ -1,0 +1,550 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Icon from "../../components/Icon.astro";
+import { site, locations, getWhatsappHref } from "../../config/site";
+
+const orte = [
+  {
+    "slug": "oestrich-winkel",
+    "name": "Oestrich-Winkel",
+    "wi": false,
+    "dist": "Our Rheingau office is located right in Oestrich-Winkel",
+    "teile": [
+      "Oestrich",
+      "Mittelheim",
+      "Winkel",
+      "Hallgarten"
+    ],
+    "intro": "Oestrich-Winkel is home to our Rheingau office on Johannisberger Straße. From here we reach Oestrich, Mittelheim, Winkel and Hallgarten within minutes – for wineries, restaurants, offices, medical practices and private homes. Besides cleaning, we also handle moves, furniture assembly and clearances with our own van.",
+    "svc": [
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Restaurant Cleaning",
+        "gastronomiereinigung"
+      ],
+      [
+        "Window & Glass Cleaning",
+        "fenster-glasreinigung"
+      ],
+      [
+        "Moving Service",
+        "umzugsservice"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you really have an office in Oestrich-Winkel?",
+        "Yes. Our Rheingau office is at Johannisberger Str. 9a, 65375 Oestrich-Winkel. Your local contact is Anmar Alemarah."
+      ],
+      [
+        "Do you also clean in Hallgarten?",
+        "Yes. We work in all districts – Oestrich, Mittelheim, Winkel and Hallgarten."
+      ]
+    ],
+    "nb": [
+      "eltville",
+      "geisenheim",
+      "ruedesheim"
+    ]
+  },
+  {
+    "slug": "eltville",
+    "name": "Eltville am Rhein",
+    "wi": false,
+    "dist": "About 8 km from our office in Oestrich-Winkel",
+    "teile": [
+      "Eltville",
+      "Erbach",
+      "Hattenheim",
+      "Martinsthal",
+      "Rauenthal"
+    ],
+    "intro": "Eltville is the largest town in the Rheingau, with its historic old town, the Electoral Castle, many wineries and lively restaurants. From our office in Oestrich-Winkel we reach Eltville, Erbach, Hattenheim, Martinsthal and Rauenthal in about ten minutes. We adapt our methods to older buildings with sensitive surfaces as well as to modern offices and residential complexes.",
+    "svc": [
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Restaurant Cleaning",
+        "gastronomiereinigung"
+      ],
+      [
+        "Window & Glass Cleaning",
+        "fenster-glasreinigung"
+      ],
+      [
+        "Clearance Service",
+        "entruempelung"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you work in all districts of Eltville?",
+        "Yes – Eltville, Erbach, Hattenheim, Martinsthal and Rauenthal."
+      ],
+      [
+        "Do you charge travel costs to Eltville?",
+        "For recurring contracts within 30 km of our offices we charge no additional travel costs – Eltville is well within this radius."
+      ]
+    ],
+    "nb": [
+      "oestrich-winkel",
+      "geisenheim",
+      "ruedesheim"
+    ]
+  },
+  {
+    "slug": "geisenheim",
+    "name": "Geisenheim",
+    "wi": false,
+    "dist": "About 6 km from our office in Oestrich-Winkel",
+    "teile": [
+      "Geisenheim",
+      "Johannisberg",
+      "Marienthal",
+      "Stephanshausen"
+    ],
+    "intro": "Geisenheim is just a few minutes from our office in Oestrich-Winkel. The town is known for Geisenheim University, Schloss Johannisberg and its many wineries. Our clients in and around Geisenheim include Geisenheim University, Kloster Marienthal and several wineries in Johannisberg.",
+    "svc": [
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Office Cleaning",
+        "bueroreinigung"
+      ],
+      [
+        "Restaurant Cleaning",
+        "gastronomiereinigung"
+      ],
+      [
+        "Furniture Assembly",
+        "moebelmontage"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you also clean in Johannisberg and Marienthal?",
+        "Yes. We work in Geisenheim, Johannisberg, Marienthal and Stephanshausen."
+      ],
+      [
+        "Do you clean educational facilities?",
+        "Yes. We already clean for education and research facilities in Geisenheim and know the requirements for seminar rooms and offices."
+      ]
+    ],
+    "nb": [
+      "ruedesheim",
+      "oestrich-winkel",
+      "eltville"
+    ]
+  },
+  {
+    "slug": "ruedesheim",
+    "name": "Rüdesheim am Rhein",
+    "wi": false,
+    "dist": "About 10 km from our office in Oestrich-Winkel",
+    "teile": [
+      "Rüdesheim",
+      "Assmannshausen",
+      "Aulhausen",
+      "Presberg"
+    ],
+    "intro": "Rüdesheim is one of the best-known tourist towns on the Rhine – with the Drosselgasse, the Niederwald Monument and visitors from all over the world. For hotels, restaurants, wine taverns and shops, first impressions count, especially in high season. We support businesses with regular cleaning, window cleaning and turnover cleaning for holiday apartments.",
+    "svc": [
+      [
+        "Restaurant Cleaning",
+        "gastronomiereinigung"
+      ],
+      [
+        "Window & Glass Cleaning",
+        "fenster-glasreinigung"
+      ],
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Furniture Disposal",
+        "moebelentsorgung"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you also clean in Assmannshausen?",
+        "Yes. We work in Rüdesheim, Assmannshausen, Aulhausen and Presberg."
+      ],
+      [
+        "Do you clean holiday apartments between guests?",
+        "Yes. We handle the final cleaning between bookings so your apartment is ready on time for the next guests."
+      ]
+    ],
+    "nb": [
+      "geisenheim",
+      "oestrich-winkel",
+      "eltville"
+    ]
+  },
+  {
+    "slug": "taunusstein",
+    "name": "Taunusstein",
+    "wi": true,
+    "dist": "About 20 km from our head office in Wiesbaden",
+    "teile": [
+      "Hahn",
+      "Wehen",
+      "Bleidenstadt",
+      "Neuhof",
+      "Orlen",
+      "Hambach",
+      "Niederlibbach",
+      "Seitzenhahn",
+      "Watzhahn",
+      "Wingsbach"
+    ],
+    "intro": "Taunusstein is the largest town in the Rheingau-Taunus district, just behind Wiesbaden. From our head office in Wiesbaden we serve residential complexes, medical practices, offices and private homes in all ten districts – and handle moves between Taunusstein and Wiesbaden with our own van.",
+    "svc": [
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Medical Practice Cleaning",
+        "praxisreinigung"
+      ],
+      [
+        "Moving Service",
+        "umzugsservice"
+      ],
+      [
+        "Clearance Service",
+        "entruempelung"
+      ]
+    ],
+    "faq": [
+      [
+        "Where do you serve Taunusstein from?",
+        "From our head office in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). We do not have a branch in Taunusstein."
+      ],
+      [
+        "Do you charge travel costs to Taunusstein?",
+        "For recurring contracts within 30 km of our offices we charge no additional travel costs – Taunusstein is within this radius."
+      ]
+    ],
+    "nb": [
+      "niedernhausen",
+      "hochheim",
+      "floersheim"
+    ]
+  },
+  {
+    "slug": "hochheim",
+    "name": "Hochheim am Main",
+    "wi": true,
+    "dist": "About 8 km from our head office in Wiesbaden",
+    "teile": [
+      "Hochheim",
+      "Massenheim"
+    ],
+    "intro": "Hochheim am Main is just a few minutes from our head office in Wiesbaden. The wine town on the Main combines a historic old town, wineries and wine taverns with businesses and new residential areas. We clean wineries, restaurants, offices and residential complexes in Hochheim and Massenheim.",
+    "svc": [
+      [
+        "Restaurant Cleaning",
+        "gastronomiereinigung"
+      ],
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Window & Glass Cleaning",
+        "fenster-glasreinigung"
+      ],
+      [
+        "Furniture Assembly",
+        "moebelmontage"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you also clean in Massenheim?",
+        "Yes. We work in Hochheim and Massenheim."
+      ],
+      [
+        "Where do you serve Hochheim from?",
+        "From our head office in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden) – just a few minutes away."
+      ]
+    ],
+    "nb": [
+      "floersheim",
+      "ruesselsheim",
+      "taunusstein"
+    ]
+  },
+  {
+    "slug": "floersheim",
+    "name": "Flörsheim am Main",
+    "wi": true,
+    "dist": "About 12 km from our head office in Wiesbaden",
+    "teile": [
+      "Flörsheim",
+      "Weilbach",
+      "Wicker"
+    ],
+    "intro": "Flörsheim am Main lies between Wiesbaden and Frankfurt, close to the airport and right on the Main. From our head office in Wiesbaden we clean offices, commercial and logistics spaces and residential complexes in Flörsheim, Weilbach and Wicker, and also handle moves and furniture assembly.",
+    "svc": [
+      [
+        "Office Cleaning",
+        "bueroreinigung"
+      ],
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Moving Service",
+        "umzugsservice"
+      ],
+      [
+        "Furniture Disposal",
+        "moebelentsorgung"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you also work in Weilbach and Wicker?",
+        "Yes. We clean in Flörsheim, Weilbach and Wicker."
+      ],
+      [
+        "Where do you serve Flörsheim from?",
+        "From our head office in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). We do not have a branch in Flörsheim."
+      ]
+    ],
+    "nb": [
+      "hochheim",
+      "ruesselsheim",
+      "taunusstein"
+    ]
+  },
+  {
+    "slug": "ruesselsheim",
+    "name": "Rüsselsheim am Main",
+    "wi": true,
+    "dist": "About 15 km from our head office in Wiesbaden",
+    "teile": [
+      "City centre",
+      "Haßloch",
+      "Königstädten",
+      "Bauschheim",
+      "Dicker Busch"
+    ],
+    "intro": "Rüsselsheim am Main is known as the home of Opel and remains an important industrial and business location between Mainz, Wiesbaden and Frankfurt. From our head office in Wiesbaden we clean offices, commercial and industrial spaces, medical practices and stairwells – with fixed teams and reliable schedules.",
+    "svc": [
+      [
+        "Office Cleaning",
+        "bueroreinigung"
+      ],
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Medical Practice Cleaning",
+        "praxisreinigung"
+      ],
+      [
+        "Moving Service",
+        "umzugsservice"
+      ]
+    ],
+    "faq": [
+      [
+        "Which districts of Rüsselsheim do you cover?",
+        "All of them – the city centre, Haßloch, Königstädten, Bauschheim and Dicker Busch."
+      ],
+      [
+        "Where do you serve Rüsselsheim from?",
+        "From our head office in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). We do not have a branch in Rüsselsheim."
+      ]
+    ],
+    "nb": [
+      "floersheim",
+      "hochheim",
+      "taunusstein"
+    ]
+  },
+  {
+    "slug": "niedernhausen",
+    "name": "Niedernhausen",
+    "wi": true,
+    "dist": "About 15 km from our head office in Wiesbaden",
+    "teile": [
+      "Niedernhausen",
+      "Engenhahn",
+      "Königshofen",
+      "Niederseelbach",
+      "Oberjosbach",
+      "Oberseelbach"
+    ],
+    "intro": "Niedernhausen lies in the Taunus on the A3 between Wiesbaden and Idstein. From our head office in Wiesbaden we clean residential complexes, medical practices and offices in all six districts and help with moves, furniture assembly and clearances.",
+    "svc": [
+      [
+        "Routine Cleaning",
+        "unterhaltsreinigung"
+      ],
+      [
+        "Medical Practice Cleaning",
+        "praxisreinigung"
+      ],
+      [
+        "Moving Service",
+        "umzugsservice"
+      ],
+      [
+        "Clearance Service",
+        "entruempelung"
+      ]
+    ],
+    "faq": [
+      [
+        "Do you work in all districts of Niedernhausen?",
+        "Yes – Niedernhausen, Engenhahn, Königshofen, Niederseelbach, Oberjosbach and Oberseelbach."
+      ],
+      [
+        "Where do you serve Niedernhausen from?",
+        "From our head office in Wiesbaden (Tempelhofer Str. 72, 65205 Wiesbaden). We do not have a branch in Niedernhausen."
+      ]
+    ],
+    "nb": [
+      "taunusstein",
+      "hochheim",
+      "floersheim"
+    ]
+  }
+];
+
+export function getStaticPaths() {
+  return ["oestrich-winkel", "eltville", "geisenheim", "ruedesheim", "taunusstein", "hochheim", "floersheim", "ruesselsheim", "niedernhausen"].map((ort) => ({ params: { ort } }));
+}
+
+const ort = orte.find((o) => o.slug === Astro.params.ort)!;
+const basis = ort.wi ? locations[0] : locations[1];
+const whatsappHref = getWhatsappHref("en");
+const url = `/en/${ort.slug}/`;
+const nachbarn = ort.nb.map((n) => orte.find((o) => o.slug === n)!);
+const regionHref = ort.wi ? "/en/wiesbaden/" : "/en/rheingau/";
+const regionLabel = ort.wi ? "Wiesbaden" : "Rheingau";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ort.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+---
+
+<Layout lang="en" title={`Building Cleaning ${ort.name}`} description={`Building cleaning in ${ort.name}: WA-Clean serves offices, practices, businesses and private homes in ${ort.teile.join(", ")}. Plus moving, furniture assembly and clearance. Free quote.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline />
+
+  <Breadcrumbs items={[{ label: "Home", href: "/en/" }, { label: regionLabel, href: regionHref }, { label: `Building Cleaning ${ort.name}`, href: url }]} />
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="reveal">
+        <p class="eyebrow">{ort.dist}</p>
+        <h1 class="mt-3 text-4xl font-semibold sm:text-5xl">Building Cleaning in {ort.name}</h1>
+        <p class="mt-6 text-brand-700 leading-relaxed">{ort.intro}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/en/contact/" class="btn-primary">Request a Free Quote</a>
+          <a href={basis.phoneHref} class="btn-secondary"><Icon name="phone" class="h-4 w-4" /> {basis.phoneDisplay}</a>
+        </div>
+      </div>
+      <div class="reveal aspect-[4/3] w-full overflow-hidden rounded-lg">
+        <img src={ort.wi ? "/work/action-flur-wischen.jpg" : "/work/action-gardine-fenster.jpg"} alt={`Cleaning a property in ${ort.name}`} class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Service Area</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">All districts of {ort.name}</h2>
+      </div>
+      <div class="reveal-group mt-8 flex flex-wrap justify-center gap-2">
+        {ort.teile.map((s) => (<span class="reveal-item rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-950 ring-1 ring-inset ring-brand-100">{s}</span>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Services in {ort.name}</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Particularly in Demand</h2>
+      </div>
+      <div class="reveal-group mt-10 grid gap-5 sm:grid-cols-2">
+        {ort.svc.map(([t, slug]) => (
+          <a href={`/en/services/${slug}/`} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+            <h3 class="font-semibold text-brand-950">{t}</h3>
+          </a>
+        ))}
+      </div>
+      <div class="mt-8 text-center"><a href="/en/services/" class="btn-secondary">View All Services</a></div>
+    </div>
+  </section>
+
+  <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page max-w-2xl">
+      <h2 class="reveal text-2xl font-semibold sm:text-3xl">FAQ about {ort.name}</h2>
+      <div class="mt-6 space-y-4">
+        {ort.faq.map(([q, a]) => (
+          <details class="group card p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand-950 marker:content-none">
+              {q}
+              <Icon name="chevron-down" class="h-5 w-5 shrink-0 text-brand-500 transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-brand-700">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="container-page">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Nearby</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Also in neighbouring towns</h2>
+      </div>
+      <div class="reveal-group mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {nachbarn.map((n) => (
+          <a href={`/en/${n.slug}/`} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+            <h3 class="font-semibold text-brand-950">Building Cleaning {n.name}</h3>
+            <p class="mt-2 text-sm text-brand-700">{n.dist}.</p>
+          </a>
+        ))}
+        <a href={regionHref} class="reveal-item card block p-6 transition-colors hover:border-accent-600">
+          <h3 class="font-semibold text-brand-950">Building Cleaning {regionLabel}</h3>
+          <p class="mt-2 text-sm text-brand-700">{ort.wi ? "Our head office in the state capital." : "Our office in Oestrich-Winkel for the whole Rheingau."}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-950 py-14 sm:py-16">
+    <div class="container-page flex flex-col items-center gap-5 text-center">
+      <h2 class="text-2xl font-semibold text-white sm:text-3xl">Request cleaning in {ort.name}</h2>
+      <p class="text-white/80">Your contact: {basis.manager} · {basis.street}, {basis.zip} {basis.city}</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="/en/contact/" class="btn-primary">Request a Free Quote</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10"><Icon name="whatsapp" class="h-4 w-4" /> WhatsApp</a>
+        <a href={basis.phoneHref} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-[19px] py-[10px] text-[0.95rem] text-white transition-colors hover:bg-white/10"><Icon name="phone" class="h-4 w-4" /> Call Now</a>
+      </div>
+    </div>
+  </section>
+</Layout>
