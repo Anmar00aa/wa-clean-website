@@ -1,11 +1,8 @@
 ---
-// Interaktive Einsatzgebiet-Karte im freundlichen "Navi-App"-Stil
-// (Leaflet + OpenStreetMap-Kacheln, eigene Gestaltung):
-//  - farbige Sprechblasen-Pins mit Icon, die beim Laden nacheinander
-//    "hineinhüpfen"
-//  - Klick auf einen Pin öffnet eine Karte mit Details + Link zur Ortsseite
-//  - schwebende Kopfzeile ("Suchleiste") und runde Zoom-Buttons
-// Alle Orte kommen aus src/config/areas.ts.
+// Illustrierte Einsatzgebiet-Karte im Stil einer freundlichen Navi-App.
+// Komplett selbst gezeichnet (SVG) – keine externen Kartendienste, keine
+// Verbindung zu Dritten. Rhein, Main, Taunus und Autobahnen sind vereinfacht
+// nach echten Koordinaten projiziert; die Orte stammen aus src/config/areas.ts.
 import { areas } from "../config/areas";
 
 interface Props {
@@ -17,442 +14,382 @@ const { class: className = "", lang = "de" } = Astro.props;
 const isEn = lang === "en";
 const caption = isEn ? "Our service area: Wiesbaden, Rheingau & Mainz" : "Unser Einsatzgebiet: Wiesbaden, Rheingau & Mainz";
 
+// ---- Projektion (abstandstreu, für ~50° N) ----
+const LNG0 = 7.84, LNG1 = 8.48, LAT0 = 49.9, LAT1 = 50.22;
+const W = 1000;
+const H = Math.round(((LAT1 - LAT0) / ((LNG1 - LNG0) * Math.cos((50 * Math.PI) / 180))) * W);
+const px = (lng: number) => ((lng - LNG0) / (LNG1 - LNG0)) * W;
+const py = (lat: number) => ((LAT1 - lat) / (LAT1 - LAT0)) * H;
+
+// Glatte Kurve durch Punkte (Catmull-Rom -> Bézier)
+function curve(pts: [number, number][], closed = false) {
+  const p = pts.map(([lng, lat]) => [px(lng), py(lat)]);
+  if (closed) p.push(p[0], p[1]);
+  let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return closed ? d + "Z" : d;
+}
+
+const rhein = curve([
+  [8.43, 49.88], [8.36, 49.92], [8.31, 49.965], [8.28, 49.995], [8.255, 50.02], [8.225, 50.04],
+  [8.17, 50.035], [8.12, 50.022], [8.06, 50.012], [8.01, 50.003], [7.965, 49.986], [7.92, 49.975],
+  [7.885, 49.968], [7.865, 49.99], [7.84, 50.03],
+]);
+const main = curve([
+  [8.49, 50.075], [8.46, 50.05], [8.44, 50.015], [8.41, 50.0], [8.37, 50.005], [8.33, 50.0], [8.285, 49.995],
+]);
+const autobahn = [
+  curve([[8.2, 50.08], [8.26, 50.075], [8.33, 50.08], [8.4, 50.09], [8.49, 50.1]]),
+  curve([[8.28, 50.21], [8.31, 50.16], [8.36, 50.12], [8.41, 50.08], [8.45, 50.04], [8.49, 50.0]]),
+  curve([[8.24, 50.09], [8.215, 50.06], [8.2, 50.035], [8.205, 50.005], [8.24, 49.975]]),
+  curve([[8.24, 49.975], [8.3, 49.96], [8.37, 49.965], [8.43, 49.985], [8.49, 50.0]]),
+];
+const bundes = [
+  curve([[7.9, 49.985], [7.97, 49.995], [8.02, 50.012], [8.08, 50.025], [8.13, 50.035], [8.2, 50.05]]),
+  curve([[8.24, 50.09], [8.2, 50.12], [8.16, 50.15], [8.12, 50.2]]),
+];
+const taunus = curve([[7.84, 50.22], [7.84, 50.1], [7.95, 50.08], [8.05, 50.09], [8.15, 50.11], [8.25, 50.12], [8.35, 50.14], [8.48, 50.15], [8.48, 50.22]], true);
+const reben = curve([[7.88, 49.99], [7.95, 50.0], [8.02, 50.025], [8.1, 50.04], [8.17, 50.05], [8.16, 50.07], [8.08, 50.06], [7.98, 50.04], [7.9, 50.02]], true);
+const stadtWi = curve([[8.19, 50.06], [8.22, 50.105], [8.27, 50.1], [8.29, 50.06], [8.25, 50.035], [8.21, 50.04]], true);
+const stadtMz = curve([[8.2, 49.99], [8.23, 50.015], [8.28, 50.0], [8.29, 49.97], [8.25, 49.955], [8.21, 49.965]], true);
+
+const t = isEn
+  ? { search: "Our service area", count: `${areas.length} places`, more: "View details", close: "Close", rhine: "Rhine", main: "Main", taunus: "Taunus", rheingau: "Rheingau" }
+  : { search: "Unser Einsatzgebiet", count: `${areas.length} Orte`, more: "Details ansehen", close: "Schließen", rhine: "Rhein", main: "Main", taunus: "Taunus", rheingau: "Rheingau" };
+
 function enHref(href: string) {
   const m = href.match(/^\/gebaeudereinigung-([^/]+)\/$/);
   return m ? `/en/${m[1]}/` : "/en/service-area/";
 }
 
-const mapData = areas.map((a) => ({
-  name: a.name,
-  short: a.short,
-  href: isEn ? enHref(a.href) : a.href,
-  lat: a.lat,
-  lng: a.lng,
-  kind: a.kind,
-  core: !!a.core,
-  tag: isEn ? a.tagEn : a.tag,
-  text: isEn ? a.textEn : a.text,
-}));
+const pins = areas.map((a, i) => {
+  const offMap = a.lng > LNG1;
+  return {
+    ...a,
+    href: isEn ? enHref(a.href) : a.href,
+    tag: isEn ? a.tagEn : a.tag,
+    text: isEn ? a.textEn : a.text,
+    offMap,
+    x: offMap ? 100 : (px(a.lng) / W) * 100,
+    y: (py(a.lat) / H) * 100,
+    delay: 150 + i * 70,
+  };
+});
 
-const t = isEn
-  ? { search: "Our service area", count: `${areas.length} places`, more: "View details", zoomIn: "Zoom in", zoomOut: "Zoom out" }
-  : { search: "Unser Einsatzgebiet", count: `${areas.length} Orte`, more: "Details ansehen", zoomIn: "Vergrößern", zoomOut: "Verkleinern" };
+const ICONS: Record<string, string> = {
+  office: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1Z"/></svg>',
+  soon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7Z"/></svg>',
+  area: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6Z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+};
 ---
 
 <figure class:list={["m-0", className]}>
-  <div class="map-frame relative aspect-square w-full sm:aspect-[4/3] overflow-hidden rounded-3xl">
-    <div class="map-searchbar" aria-hidden="true">
-      <span class="map-searchbar__dot"></span>
-      <span class="map-searchbar__text">{t.search}</span>
-      <span class="map-searchbar__count">{t.count}</span>
+  <div class="wz-frame" data-wz-map aria-label={caption}>
+    <div class="wz-canvas" style={`aspect-ratio:${W}/${H}`}>
+      <svg class="wz-svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="wz-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.6" fill="#6aa84f" opacity="0.2" />
+          </pattern>
+          <pattern id="wz-vines" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)">
+            <line x1="0" y1="7" x2="14" y2="7" stroke="#9fcf6a" stroke-width="2.2" opacity="0.45" stroke-linecap="round" />
+          </pattern>
+        </defs>
+
+        <rect width={W} height={H} fill="#f3f1e9" />
+        <path d={taunus} fill="#d9edc6" />
+        <path d={taunus} fill="url(#wz-dots)" />
+        <path d={reben} fill="#e6f2d3" />
+        <path d={reben} fill="url(#wz-vines)" />
+        <path d={stadtWi} fill="#e9e6f2" />
+        <path d={stadtMz} fill="#e9e6f2" />
+
+        <path d={rhein} fill="none" stroke="#9fd3f2" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+        <path d={rhein} fill="none" stroke="#b9e2f8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <path d={main} fill="none" stroke="#9fd3f2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+        <path d={main} fill="none" stroke="#b9e2f8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+        {bundes.map((d) => (
+          <>
+            <path d={d} fill="none" stroke="#e2ddd0" stroke-width="9" stroke-linecap="round" />
+            <path d={d} fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+          </>
+        ))}
+        {autobahn.map((d) => (
+          <>
+            <path d={d} fill="none" stroke="#e9c46a" stroke-width="12" stroke-linecap="round" opacity="0.55" />
+            <path d={d} fill="none" stroke="#ffd65c" stroke-width="7" stroke-linecap="round" />
+          </>
+        ))}
+
+        <text x={px(8.07)} y={py(49.993)} class="wz-water" transform={`rotate(-8 ${px(8.07)} ${py(49.993)})`}>{t.rhine}</text>
+        <text x={px(8.36)} y={py(49.982)} class="wz-water wz-water--sm">{t.main}</text>
+        <text x={px(7.99)} y={py(50.17)} class="wz-region">{t.taunus}</text>
+        <text x={px(7.985)} y={py(50.06)} class="wz-region wz-region--sm" transform={`rotate(-10 ${px(7.985)} ${py(50.06)})`}>{t.rheingau}</text>
+      </svg>
+
+      {pins.filter((p) => p.kind !== "area").map((p) => (
+        <span class:list={["wz-halo", p.kind === "soon" && "wz-halo--soon"]} style={`left:${p.x}%;top:${p.y}%`} aria-hidden="true"></span>
+      ))}
+
+      {pins.map((p) => (
+        <button
+          type="button"
+          class:list={["wz-pin", `wz-pin--${p.kind}`, p.offMap && "wz-pin--edge"]}
+          style={`left:${p.x}%;top:${p.y}%;--d:${p.delay}ms`}
+          data-name={p.name}
+          data-short={p.short}
+          data-href={p.href}
+          data-tag={p.tag}
+          data-text={p.text}
+          data-kind={p.kind}
+          aria-label={`${p.name} – ${p.tag}`}
+        >
+          <span class="wz-pin__icon" set:html={p.offMap ? ICONS.arrow : ICONS[p.kind]} />
+          <span class="wz-pin__label">{p.short}</span>
+        </button>
+      ))}
+
+      <div class="wz-card" data-wz-card hidden role="dialog" aria-live="polite">
+        <button type="button" class="wz-card__close" data-wz-close aria-label={t.close}>×</button>
+        <span class="wz-card__tag" data-wz-tag></span>
+        <strong class="wz-card__title" data-wz-title></strong>
+        <p class="wz-card__text" data-wz-text></p>
+        <a class="wz-card__btn" data-wz-link href="#">{t.more} →</a>
+      </div>
     </div>
-    <div
-      id="einsatzgebiet-map"
-      class="h-full w-full"
-      data-map
-      data-areas={JSON.stringify(mapData)}
-      data-more={t.more}
-      data-zoom-in={t.zoomIn}
-      data-zoom-out={t.zoomOut}
-      data-lang={lang}
-      aria-label={caption}
-    ></div>
+
+    <div class="wz-searchbar" aria-hidden="true">
+      <span class="wz-searchbar__dot"></span>
+      <span class="wz-searchbar__text">{t.search}</span>
+      <span class="wz-searchbar__count">{t.count}</span>
+    </div>
   </div>
-  <figcaption class="mt-3 text-center text-xs text-brand-600">
-    {caption}
-  </figcaption>
+  <figcaption class="mt-3 text-center text-xs text-brand-600">{caption}</figcaption>
 </figure>
 
 <script>
-  import L from "leaflet";
-  import "leaflet/dist/leaflet.css";
+  function setup(frame: HTMLElement) {
+    if (frame.dataset.wzInit) return;
+    frame.dataset.wzInit = "1";
+    const canvas = frame.querySelector<HTMLElement>(".wz-canvas")!;
+    const card = frame.querySelector<HTMLElement>("[data-wz-card]")!;
+    const tag = card.querySelector<HTMLElement>("[data-wz-tag]")!;
+    const title = card.querySelector<HTMLElement>("[data-wz-title]")!;
+    const text = card.querySelector<HTMLElement>("[data-wz-text]")!;
+    const link = card.querySelector<HTMLAnchorElement>("[data-wz-link]")!;
+    const pins = [...frame.querySelectorAll<HTMLButtonElement>(".wz-pin")];
+    let active: HTMLButtonElement | null = null;
 
-  interface MapArea {
-    name: string;
-    short: string;
-    href: string;
-    lat: number;
-    lng: number;
-    kind: "office" | "soon" | "area";
-    core: boolean;
-    tag: string;
-    text: string;
-  }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        frame.classList.add("is-live");
+        io.disconnect();
+      }
+    }, { threshold: 0.25 });
+    io.observe(frame);
 
-  const ICONS: Record<MapArea["kind"], string> = {
-    // Haus (Standort)
-    office: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1Z"/></svg>',
-    // Stern (neuer Standort)
-    soon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7Z"/></svg>',
-    // Funkel (Ort im Einsatzgebiet)
-    area: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6Z"/></svg>',
-  };
+    function close() {
+      card.hidden = true;
+      active?.classList.remove("is-active");
+      active = null;
+      frame.classList.remove("has-card");
+    }
 
-  function escapeHtml(s: string) {
-    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-  }
+    function open(pin: HTMLButtonElement) {
+      if (active === pin) return close();
+      active?.classList.remove("is-active");
+      active = pin;
+      pin.classList.add("is-active");
+      card.className = `wz-card wz-card--${pin.dataset.kind}`;
+      tag.textContent = pin.dataset.tag || "";
+      title.textContent = pin.dataset.name || "";
+      text.textContent = pin.dataset.text || "";
+      link.href = pin.dataset.href || "#";
+      card.hidden = false;
+      frame.classList.add("has-card");
 
-  function pinIcon(a: MapArea, index: number) {
-    const html = `<span class="wz-pin wz-pin--${a.kind}" style="animation-delay:${120 + index * 70}ms">
-        <span class="wz-pin__icon">${ICONS[a.kind]}</span>
-        <span class="wz-pin__label">${escapeHtml(a.short)}</span>
-      </span>`;
-    return L.divIcon({ className: "wz-pin-wrap", html, iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -44] });
-  }
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      const x = (parseFloat(pin.style.left) / 100) * cw;
+      const y = (parseFloat(pin.style.top) / 100) * ch;
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const left = Math.min(Math.max(x - w / 2, 8), cw - w - 8);
+      let top = y - h - 50;
+      if (top < 8) top = Math.min(y + 14, ch - h - 8);
+      card.style.left = `${left}px`;
+      card.style.top = `${Math.max(8, top)}px`;
+    }
 
-  function popupHtml(a: MapArea, more: string) {
-    return `<div class="wz-card wz-card--${a.kind}">
-        <span class="wz-card__tag">${escapeHtml(a.tag)}</span>
-        <strong class="wz-card__title">${escapeHtml(a.name)}</strong>
-        <p class="wz-card__text">${escapeHtml(a.text)}</p>
-        <a class="wz-card__btn" href="${a.href}">${escapeHtml(more)} →</a>
-      </div>`;
-  }
+    pins.forEach((pin) => pin.addEventListener("click", (e) => { e.stopPropagation(); open(pin); }));
+    card.querySelector("[data-wz-close]")!.addEventListener("click", close);
+    card.addEventListener("click", (e) => e.stopPropagation());
+    canvas.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-  function setupMap(el: HTMLElement) {
-    if (el.dataset.mapInit) return;
-    el.dataset.mapInit = "1";
-
-    const data: MapArea[] = JSON.parse(el.dataset.areas || "[]");
-    const more = el.dataset.more || "Details";
-    const isEn = el.dataset.lang === "en";
-
-    const map = L.map(el, {
-      center: [50.04, 8.2],
-      zoom: 10,
-      scrollWheelZoom: false,
-      zoomControl: false,
-      attributionControl: true,
-    });
-
-    L.control
-      .zoom({ position: "bottomright", zoomInTitle: el.dataset.zoomIn, zoomOutTitle: el.dataset.zoomOut })
-      .addTo(map);
-
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      className: "wz-tiles",
-      attribution: isEn
-        ? '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-        : '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende',
-      maxZoom: 18,
-    }).addTo(map);
-
-    // Weiche Leuchtflächen um die beiden Standorte
-    data.filter((a) => a.kind !== "area").forEach((a) => {
-      L.circle([a.lat, a.lng], {
-        radius: a.kind === "office" ? 7000 : 5000,
-        stroke: false,
-        fillColor: a.kind === "soon" ? "#95c234" : "#14b5ba",
-        fillOpacity: 0.18,
-        interactive: false,
-      }).addTo(map);
-    });
-
-    // Reihenfolge: zuerst kleine Orte, Standorte zuletzt (liegen oben)
-    const order = [...data].sort((a, b) => (a.kind === "area" ? 0 : 1) - (b.kind === "area" ? 0 : 1));
-    const coreMarkers: L.Marker[] = [];
-    order.forEach((a, i) => {
-      const marker = L.marker([a.lat, a.lng], {
-        icon: pinIcon(a, i),
-        zIndexOffset: a.kind === "office" ? 1000 : a.kind === "soon" ? 900 : 0,
-        title: a.name,
-        keyboard: true,
-      }).addTo(map);
-      marker.bindPopup(popupHtml(a, more), { className: "wz-popup", closeButton: true, maxWidth: 240, minWidth: 240, autoPanPaddingTopLeft: L.point(16, 76), autoPanPaddingBottomRight: L.point(16, 16) });
-      if (a.core) coreMarkers.push(marker);
-    });
-
-    // Schmale Karte (Handy): kleine Orte nur als runde Icons, Name im Popup
-    const setCompact = () => el.classList.toggle("wz-compact", el.clientWidth < 560);
-    setCompact();
-    window.addEventListener("resize", setCompact, { passive: true });
-
-    const frame = el.parentElement;
-    map.on("popupopen", () => frame?.classList.add("wz-popup-open"));
-    map.on("popupclose", () => frame?.classList.remove("wz-popup-open"));
-
-    map.fitBounds(L.featureGroup(coreMarkers).getBounds().pad(0.12), { paddingTopLeft: [0, 40] });
-
-    // Scrollrad erst nach Klick zum Zoomen nutzen, damit normales
-    // Durchscrollen der Seite über die Karte hinweg nicht "hängen bleibt".
-    el.addEventListener("click", () => map.scrollWheelZoom.enable());
-    el.addEventListener("mouseleave", () => map.scrollWheelZoom.disable());
-
-    // Von außen steuerbar (z. B. Orts-Chips): Karte fliegt zum Ort, Popup auf
     document.addEventListener("wa:focus-area", (ev) => {
       const name = (ev as CustomEvent<string>).detail;
-      const a = data.find((x) => x.name === name || x.short === name);
-      if (!a) return;
-      map.flyTo([a.lat + 0.02, a.lng], 11, { duration: 0.8 });
-      map.eachLayer((layer) => {
-        if (layer instanceof L.Marker && (layer.options.title === a.name)) {
-          setTimeout(() => layer.openPopup(), 850);
-        }
-      });
+      const pin = pins.find((p) => p.dataset.name === name || p.dataset.short === name);
+      if (pin && active !== pin) open(pin);
     });
   }
 
-  document.querySelectorAll<HTMLElement>("[data-map]").forEach(setupMap);
+  document.querySelectorAll<HTMLElement>("[data-wz-map]").forEach(setup);
 </script>
 
 <style>
-  #einsatzgebiet-map {
-    min-height: 340px;
-    background: #e9eef1;
-  }
-
-  .map-frame {
+  .wz-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: #f3f1e9;
     box-shadow:
       inset 0 0 0 1px rgba(16, 42, 71, 0.08),
-      0 1px 2px rgba(16, 42, 71, 0.05),
       0 24px 48px -20px rgba(16, 42, 71, 0.35);
   }
+  .wz-canvas { position: relative; width: 100%; }
+  .wz-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .wz-water { fill: #4a9fd0; font: italic 600 26px var(--font-sans); letter-spacing: 0.06em; }
+  .wz-water--sm { font-size: 20px; }
+  .wz-region {
+    fill: #6aa84f; font: 700 30px var(--font-display); letter-spacing: 0.32em;
+    text-transform: uppercase; opacity: 0.55;
+  }
+  .wz-region--sm { font-size: 20px; letter-spacing: 0.26em; }
 
-  /* Schwebende Kopfzeile wie die Suchleiste einer Navi-App */
-  .map-searchbar {
-    position: absolute;
-    z-index: 500;
-    top: 14px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: 9999px;
-    background: #ffffff;
-    box-shadow: 0 8px 24px -8px rgba(16, 42, 71, 0.35);
-    font-size: 0.875rem;
-    color: #17375c;
-    pointer-events: none;
+  .wz-searchbar {
+    position: absolute; top: 12px; left: 12px; right: 12px; z-index: 6;
+    display: flex; align-items: center; gap: 10px; padding: 9px 14px;
+    border-radius: 9999px; background: #fff; box-shadow: 0 8px 22px -8px rgba(16, 42, 71, 0.35);
+    font-size: 0.875rem; color: #17375c; pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
   }
-  :global(.wz-popup-open) .map-searchbar {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  .map-searchbar__dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 9999px;
-    background: #14b5ba;
+  .has-card .wz-searchbar { opacity: 0; transform: translateY(-8px); }
+  .wz-searchbar__dot {
+    width: 10px; height: 10px; border-radius: 9999px; background: #14b5ba;
     box-shadow: 0 0 0 4px rgba(20, 181, 186, 0.2);
   }
-  .map-searchbar__text {
-    font-weight: 600;
-    flex: 1;
-  }
-  .map-searchbar__count {
-    border-radius: 9999px;
-    background: #eef6f8;
-    padding: 2px 10px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #0f8f94;
+  .wz-searchbar__text { flex: 1; font-weight: 600; }
+  .wz-searchbar__count {
+    border-radius: 9999px; background: #eef6f8; padding: 2px 10px;
+    font-size: 0.75rem; font-weight: 600; color: #0f8f94;
   }
 
-  /* Freundliche, helle Kacheln */
-  :global(.wz-tiles) {
-    filter: saturate(0.8) brightness(1.05) contrast(0.92);
+  .wz-halo {
+    position: absolute; width: 22%; aspect-ratio: 1; border-radius: 9999px;
+    transform: translate(-50%, -50%) scale(0.4); opacity: 0; pointer-events: none;
+    background: radial-gradient(circle, rgba(20, 181, 186, 0.28), rgba(20, 181, 186, 0) 68%);
+    transition: transform 1.2s cubic-bezier(0.16, 0.84, 0.44, 1), opacity 1s ease;
   }
+  .wz-halo--soon { background: radial-gradient(circle, rgba(149, 194, 52, 0.3), rgba(149, 194, 52, 0) 68%); }
+  .is-live .wz-halo { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  /* Runde Zoom-Buttons */
-  :global(#einsatzgebiet-map .leaflet-bar) {
-    border: 0 !important;
-    border-radius: 16px !important;
-    overflow: hidden;
-    box-shadow: 0 8px 20px -6px rgba(16, 42, 71, 0.35) !important;
-  }
-  :global(#einsatzgebiet-map .leaflet-bar a) {
-    width: 40px !important;
-    height: 40px !important;
-    line-height: 38px !important;
-    font-size: 20px !important;
-    color: #17375c !important;
-    border-bottom-color: #eef1f4 !important;
-  }
-  :global(#einsatzgebiet-map .leaflet-control-attribution) {
-    border-top-left-radius: 10px;
-    background: rgba(255, 255, 255, 0.8) !important;
-    font-size: 10px;
-  }
-
-  /* ---- Sprechblasen-Pins ---- */
-  :global(.wz-pin-wrap) {
-    background: none;
-    border: 0;
-  }
-  :global(.wz-pin) {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    transform: translate(-50%, -10px);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px 4px 4px;
-    border-radius: 9999px;
-    background: #ffffff;
-    color: #17375c;
-    white-space: nowrap;
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 600;
+  .wz-pin {
+    position: absolute; z-index: 1;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px 4px 4px; border: 0; border-radius: 9999px;
+    background: #fff; color: #17375c; white-space: nowrap;
+    font: 600 0.75rem/1 var(--font-sans);
     box-shadow: 0 6px 16px -4px rgba(16, 42, 71, 0.4);
-    cursor: pointer;
-    animation: wz-drop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer; opacity: 0;
+    transform: translate(-50%, calc(-100% - 10px));
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
   }
-  :global(.wz-pin::after) {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -6px;
-    width: 12px;
-    height: 12px;
-    background: #ffffff;
-    transform: translateX(-50%) rotate(45deg);
-    border-radius: 0 0 3px 0;
-    box-shadow: 3px 3px 6px -3px rgba(16, 42, 71, 0.3);
-    z-index: -1;
+  .is-live .wz-pin { animation: wz-drop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both; }
+  .wz-pin::after {
+    content: ""; position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px;
+    background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 0 0 3px 0; z-index: -1;
   }
-  :global(.wz-pin:hover) {
-    transform: translate(-50%, -14px) scale(1.06);
-    box-shadow: 0 10px 22px -6px rgba(16, 42, 71, 0.5);
+  .wz-pin::before {
+    content: ""; position: absolute; left: 50%; bottom: -15px; width: 8px; height: 4px;
+    border-radius: 50%; background: rgba(16, 42, 71, 0.25); transform: translateX(-50%);
   }
-  :global(.wz-pin__icon) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 9999px;
-    color: #ffffff;
-    background: #14b5ba;
+  .wz-pin:hover, .wz-pin:focus-visible, .wz-pin.is-active {
+    z-index: 4; outline: none;
+    transform: translate(-50%, calc(-100% - 15px)) scale(1.07);
+    box-shadow: 0 12px 24px -6px rgba(16, 42, 71, 0.5);
   }
-  :global(.wz-pin__icon svg) {
-    width: 14px;
-    height: 14px;
+  .is-live .wz-pin:hover, .is-live .wz-pin.is-active { animation: none; opacity: 1; }
+  .wz-pin.is-active { background: #17375c; color: #fff; }
+  .wz-pin__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: 9999px; color: #fff; background: #14b5ba;
   }
-  :global(.wz-pin--office) {
-    font-size: 0.8125rem;
-    padding: 5px 12px 5px 5px;
+  .wz-pin__icon :global(svg) { width: 14px; height: 14px; }
+  .wz-pin--office { z-index: 2; font-size: 0.8125rem; padding: 5px 13px 5px 5px; }
+  .wz-pin--office .wz-pin__icon { width: 28px; height: 28px; background: #17375c; }
+  .wz-pin--office.is-active .wz-pin__icon { background: #14b5ba; }
+  .wz-pin--office .wz-pin__icon :global(svg) { width: 16px; height: 16px; }
+  .wz-pin--soon { z-index: 2; }
+  .wz-pin--soon .wz-pin__icon { background: #95c234; }
+  .wz-pin--area { font-weight: 500; }
+  .wz-pin--edge {
+    flex-direction: row-reverse; padding: 4px 4px 4px 11px;
+    transform: translate(calc(-100% - 8px), -50%);
   }
-  :global(.wz-pin--office .wz-pin__icon) {
-    width: 28px;
-    height: 28px;
-    background: #17375c;
-  }
-  :global(.wz-pin--office .wz-pin__icon svg) {
-    width: 16px;
-    height: 16px;
-  }
-  :global(.wz-pin--soon .wz-pin__icon) {
-    background: #95c234;
-  }
-  :global(.wz-pin--area) {
-    font-weight: 500;
-  }
-
-  :global(.wz-compact .wz-pin--area) {
-    padding: 4px;
-  }
-  :global(.wz-compact .wz-pin--area .wz-pin__label) {
-    display: none;
-  }
-  :global(.wz-compact .wz-pin--office),
-  :global(.wz-compact .wz-pin--soon) {
-    font-size: 0.75rem;
+  .wz-pin--edge::after, .wz-pin--edge::before { display: none; }
+  .is-live .wz-pin--edge { animation-name: wz-slide; }
+  .wz-pin--edge:hover, .wz-pin--edge:focus-visible, .wz-pin--edge.is-active {
+    transform: translate(calc(-100% - 12px), -50%) scale(1.05);
   }
 
   @keyframes wz-drop {
-    0% { opacity: 0; transform: translate(-50%, -60px) scale(0.6); }
-    70% { opacity: 1; transform: translate(-50%, -6px) scale(1.04); }
-    100% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+    0% { opacity: 0; transform: translate(-50%, calc(-100% - 60px)) scale(0.6); }
+    70% { opacity: 1; transform: translate(-50%, calc(-100% - 6px)) scale(1.05); }
+    100% { opacity: 1; transform: translate(-50%, calc(-100% - 10px)) scale(1); }
+  }
+  @keyframes wz-slide {
+    0% { opacity: 0; transform: translate(-40%, -50%); }
+    100% { opacity: 1; transform: translate(calc(-100% - 8px), -50%); }
   }
 
-  /* ---- Popup-Karte ---- */
-  :global(.wz-popup .leaflet-popup-content-wrapper) {
-    border-radius: 18px;
-    padding: 0;
+  .wz-card {
+    position: absolute; z-index: 5; width: min(260px, calc(100% - 16px));
+    display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px;
+    border-radius: 18px; background: #fff;
     box-shadow: 0 18px 40px -12px rgba(16, 42, 71, 0.45);
+    animation: wz-card-in 0.25s cubic-bezier(0.16, 0.84, 0.44, 1);
   }
-  :global(.wz-popup .leaflet-popup-content) {
-    margin: 0;
+  .wz-card[hidden] { display: none; }
+  @keyframes wz-card-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+  .wz-card__close {
+    position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border: 0;
+    border-radius: 9999px; background: #f2f5f7; color: #17375c; font-size: 18px; line-height: 1; cursor: pointer;
   }
-  :global(.wz-popup .leaflet-popup-tip) {
-    box-shadow: none;
+  .wz-card__tag {
+    align-self: flex-start; border-radius: 9999px; padding: 2px 10px;
+    font-size: 0.6875rem; font-weight: 600; background: #e6f6f7; color: #0f8f94;
   }
-  :global(.wz-popup a.leaflet-popup-close-button) {
-    top: 8px !important;
-    right: 8px !important;
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 9999px;
-    background: #f2f5f7;
-    color: #17375c !important;
-    font-size: 18px !important;
-    line-height: 24px !important;
+  .wz-card--office .wz-card__tag { background: #17375c; color: #fff; }
+  .wz-card--soon .wz-card__tag { background: #eef7dc; color: #3d5a0f; }
+  .wz-card__title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: #17375c; padding-right: 26px; }
+  .wz-card__text { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: #4b4b4d; }
+  .wz-card__btn {
+    margin-top: 6px; align-self: flex-start; border-radius: 9999px; padding: 7px 14px;
+    background: #14b5ba; color: #fff; font-size: 0.8125rem; font-weight: 600; text-decoration: none;
   }
-  :global(.wz-card) {
-    box-sizing: border-box;
-    width: 240px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 16px 14px;
-    font-family: var(--font-sans);
-    color: #1d1d1f;
-  }
-  :global(.wz-card__tag) {
-    align-self: flex-start;
-    border-radius: 9999px;
-    padding: 2px 10px;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    background: #e6f6f7;
-    color: #0f8f94;
-  }
-  :global(.wz-card--office .wz-card__tag) {
-    background: #17375c;
-    color: #ffffff;
-  }
-  :global(.wz-card--soon .wz-card__tag) {
-    background: #eef7dc;
-    color: #3d5a0f;
-  }
-  :global(.wz-card__title) {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #17375c;
-    padding-right: 24px;
-  }
-  :global(.wz-card__text) {
-    margin: 0 !important;
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    color: #4b4b4d;
-  }
-  :global(.wz-card__btn) {
-    margin-top: 6px;
-    align-self: flex-start;
-    border-radius: 9999px;
-    padding: 7px 14px;
-    background: #14b5ba;
-    color: #ffffff !important;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s ease;
-  }
-  :global(.wz-card__btn:hover) {
-    background: #0f8f94;
+  .wz-card__btn:hover { background: #0f8f94; }
+
+  @media (max-width: 639.98px) {
+    .wz-frame { border-radius: 1.25rem; }
+    .wz-searchbar { top: 8px; left: 8px; right: 8px; padding: 7px 12px; font-size: 0.8125rem; }
+    .wz-pin--area { padding: 3px; }
+    .wz-pin--area .wz-pin__label { display: none; }
+    .wz-pin--area .wz-pin__icon { width: 22px; height: 22px; }
+    .wz-pin--office, .wz-pin--soon { font-size: 0.6875rem; padding: 3px 9px 3px 3px; }
+    .wz-pin--office .wz-pin__icon { width: 22px; height: 22px; }
+    .wz-pin--edge { padding: 3px 3px 3px 9px; }
+    .wz-water { font-size: 34px; }
+    .wz-region { font-size: 38px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(.wz-pin) {
-      animation: none;
-    }
+    .wz-pin, .is-live .wz-pin { animation: none; opacity: 1; }
+    .wz-halo { transition: none; }
   }
 </style>
