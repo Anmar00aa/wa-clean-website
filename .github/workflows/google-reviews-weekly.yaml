@@ -1,0 +1,21 @@
+# Baut die Website einmal pro Woche neu, damit die Google-Bewertungen
+# aktuell bleiben (Montag 04:17 UTC). Startet die normale Deploy-Now-Pipeline
+# für den Hauptzweig. Manuell auslösbar über "Run workflow".
+name: "Google-Bewertungen wöchentlich aktualisieren"
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy-Now-Build für main starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run wa-clean-website-orchestration.yaml --ref main -R "${{ github.repository }}"

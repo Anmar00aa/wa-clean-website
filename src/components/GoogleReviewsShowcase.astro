@@ -2,12 +2,27 @@
 // "Das sagen unsere Kunden" – bewusst OHNE erfundene Bewertungen/Namen.
 // Verlinkt direkt auf die Google-Bewertungsformulare beider Standorte.
 import { site } from "../config/site";
+import data from "../data/google-reviews.json";
+
+interface Review { author: string; authorUrl: string; rating: number; text: string; time: string; url: string }
+interface Place { key: string; label: string; name: string; rating: number | null; count: number; url: string; reviews: Review[] }
+const places = (data.places || []) as Place[];
 
 interface Props {
   lang?: "de" | "en";
 }
 
 const { lang = "de" } = Astro.props;
+
+const reviews = places
+  .flatMap((p) => p.reviews.map((r) => ({ ...r, location: p.label })))
+  .sort((a, b) => (b.time || "").localeCompare(a.time || ""));
+const hasReviews = reviews.length > 0;
+const dateFmt = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "de-DE", { month: "long", year: "numeric" });
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
+const avatarColors = ["#14b5ba", "#17375c", "#95c234", "#f59e0b", "#6366f1", "#ec4899"];
+const colorFor = (n: string) => avatarColors[[...n].reduce((s, c) => s + c.charCodeAt(0), 0) % avatarColors.length];
+const fmtRating = (r: number | null) => (r == null ? "–" : r.toLocaleString(lang === "en" ? "en-GB" : "de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 
 const t = lang === "en"
   ? {
@@ -17,6 +32,10 @@ const t = lang === "en"
       pending: "Happy with our work? A short Google review helps other customers – and helps us.",
       ctaWi: "Review Wiesbaden",
       ctaRg: "Review Rheingau",
+      reviewsLabel: "reviews",
+      source: "Reviews from Google",
+      more: "Read on Google",
+      write: "Write a review",
     }
   : {
       eyebrow: "Kundenstimmen",
@@ -25,6 +44,10 @@ const t = lang === "en"
       pending: "Zufrieden mit uns? Eine kurze Bewertung auf Google hilft anderen Kunden – und uns.",
       ctaWi: "Bewertung Wiesbaden",
       ctaRg: "Bewertung Rheingau",
+      reviewsLabel: "Bewertungen",
+      source: "Bewertungen von Google",
+      more: "Auf Google lesen",
+      write: "Bewertung schreiben",
     };
 ---
 
@@ -37,6 +60,49 @@ const t = lang === "en"
         {t.text}
       </p>
     </div>
+
+    {hasReviews && (
+      <>
+        <div class="reveal mt-8 flex flex-wrap justify-center gap-3">
+          {places.filter((p) => p.count > 0).map((p) => (
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="gr-summary">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9.1Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6Z"/></svg>
+              <span class="font-semibold text-brand-950">{p.label}</span>
+              <span class="gr-summary__rating">{fmtRating(p.rating)} <span class="text-amber-400">★</span></span>
+              <span class="text-brand-600">{p.count} {t.reviewsLabel}</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="reveal-group m-swipe mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {reviews.map((r) => (
+            <figure class="reveal-item card gr-card m-0 flex flex-col p-6">
+              <div class="flex items-center gap-1 text-amber-400" aria-label={`${r.rating} / 5`}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg viewBox="0 0 24 24" fill={i < r.rating ? "currentColor" : "#e5e7eb"} class="h-4 w-4" aria-hidden="true">
+                    <path d="M12 2.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7-5.4-4.7 7.1-.7L12 2.5Z" />
+                  </svg>
+                ))}
+              </div>
+              <blockquote class="gr-text mt-3 text-sm leading-relaxed text-brand-800">„{r.text}“</blockquote>
+              <figcaption class="mt-auto flex items-center gap-3 pt-5">
+                <span class="gr-avatar" style={`background:${colorFor(r.author)}`} aria-hidden="true">{initials(r.author)}</span>
+                <span class="min-w-0 flex-1">
+                  {r.authorUrl
+                    ? <a href={r.authorUrl} target="_blank" rel="noopener noreferrer nofollow" class="block truncate text-sm font-semibold text-brand-950 hover:underline">{r.author}</a>
+                    : <span class="block truncate text-sm font-semibold text-brand-950">{r.author}</span>}
+                  <span class="block text-xs text-brand-600">{r.location}{r.time && ` · ${dateFmt.format(new Date(r.time))}`}</span>
+                </span>
+                {r.url && (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-accent-700 hover:underline">{t.more}</a>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="mt-3 text-center text-xs text-brand-600">{t.source}</p>
+      </>
+    )}
 
     <div class="reveal mx-auto mt-10 max-w-xl">
       <div class="card flex flex-col items-center gap-3 p-8 text-center">
@@ -62,3 +128,37 @@ const t = lang === "en"
     </div>
   </div>
 </section>
+
+<style>
+  .gr-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    background: #fff;
+    padding: 8px 16px 8px 10px;
+    font-size: 0.875rem;
+    box-shadow: inset 0 0 0 1px rgba(23, 55, 92, 0.1), 0 4px 12px -6px rgba(16, 42, 71, 0.25);
+    transition: transform 0.18s ease;
+  }
+  .gr-summary:hover { transform: translateY(-2px); }
+  .gr-summary__rating { font-weight: 700; color: #17375c; }
+  .gr-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .gr-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+</style>
