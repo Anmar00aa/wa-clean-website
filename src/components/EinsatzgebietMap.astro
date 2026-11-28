@@ -40,7 +40,7 @@ const t = isEn
 ---
 
 <figure class:list={["m-0", className]}>
-  <div class="map-frame relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+  <div class="map-frame relative aspect-square w-full sm:aspect-[4/3] overflow-hidden rounded-3xl">
     <div class="map-searchbar" aria-hidden="true">
       <span class="map-searchbar__dot"></span>
       <span class="map-searchbar__text">{t.search}</span>
@@ -163,7 +163,12 @@ const t = isEn
       if (a.core) coreMarkers.push(marker);
     });
 
-    map.fitBounds(L.featureGroup(coreMarkers).getBounds().pad(0.12));
+    // Schmale Karte (Handy): kleine Orte nur als runde Icons, Name im Popup
+    const setCompact = () => el.classList.toggle("wz-compact", el.clientWidth < 560);
+    setCompact();
+    window.addEventListener("resize", setCompact, { passive: true });
+
+    map.fitBounds(L.featureGroup(coreMarkers).getBounds().pad(0.12), { paddingTopLeft: [0, 40] });
 
     // Scrollrad erst nach Klick zum Zoomen nutzen, damit normales
     // Durchscrollen der Seite über die Karte hinweg nicht "hängen bleibt".
@@ -339,6 +344,17 @@ const t = isEn
   }
   :global(.wz-pin--area) {
     font-weight: 500;
+  }
+
+  :global(.wz-compact .wz-pin--area) {
+    padding: 4px;
+  }
+  :global(.wz-compact .wz-pin--area .wz-pin__label) {
+    display: none;
+  }
+  :global(.wz-compact .wz-pin--office),
+  :global(.wz-compact .wz-pin--soon) {
+    font-size: 0.75rem;
   }
 
   @keyframes wz-drop {
