@@ -89,10 +89,10 @@ const text = isEn
         g.translate(px / 2, px / 2);
         g.scale(dpr, dpr);
         var r = size / 2 - 0.5;
-        g.strokeStyle = "#ffffff";
+        g.strokeStyle = "#dff1fa"; // eisblau: auf dunklem Hero hell, auf weißen Flächen noch sichtbar
         g.lineCap = "round";
         g.lineWidth = Math.max(1, size / 11);
-        g.shadowColor = "rgba(16, 42, 71, 0.45)";
+        g.shadowColor = "rgba(16, 42, 71, 0.55)";
         g.shadowBlur = 2;
         for (var k = 0; k < 6; k++) {
           g.save();
@@ -114,9 +114,9 @@ const text = isEn
         c.width = c.height = px;
         var g = c.getContext("2d");
         var grd = g.createRadialGradient(px / 2, px / 2, 0, px / 2, px / 2, px / 2);
-        grd.addColorStop(0, "rgba(255,255,255,0.95)");
-        grd.addColorStop(0.5, "rgba(255,255,255,0.55)");
-        grd.addColorStop(1, "rgba(255,255,255,0)");
+        grd.addColorStop(0, "rgba(214,236,247,0.95)");
+        grd.addColorStop(0.5, "rgba(190,224,240,0.55)");
+        grd.addColorStop(1, "rgba(190,224,240,0)");
         g.fillStyle = grd;
         g.fillRect(0, 0, px, px);
         return c;
