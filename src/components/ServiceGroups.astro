@@ -1,0 +1,111 @@
+---
+// Leistungen auf der Startseite als vier gleichwertige Bereiche:
+// Reinigung · Umzug & Montage · Entrümpelung & Entsorgung · Hausmeister & Außenanlagen.
+// Jeder Bereich hat ein eigenes Foto, eine kurze Beschreibung und direkte Links.
+import { getCollection } from "astro:content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang?: "de" | "en";
+}
+const { lang = "de" } = Astro.props;
+const en = lang === "en";
+
+const all = await getCollection(en ? "leistungenEn" : "leistungen");
+const byId = new Map(all.map((s) => [s.id, s.data.title]));
+const base = en ? "/en/services/" : "/leistungen/";
+
+const groups = [
+  {
+    key: "reinigung",
+    icon: "sparkle",
+    img: "/work/einsatz/treppenhaus-flur-glaenzend.jpg",
+    title: en ? "Cleaning" : "Gebäudereinigung",
+    text: en
+      ? "Offices, stairwells, windows and deep cleaning – regular or one-off."
+      : "Büros, Treppenhäuser, Fenster und Grundreinigung – regelmäßig oder einmalig.",
+    ids: ["unterhaltsreinigung", "bueroreinigung", "treppenhausreinigung", "fenster-glasreinigung", "grundreinigung", "praxisreinigung"],
+    more: en ? "All cleaning services" : "Alle Reinigungsleistungen",
+    moreHref: en ? "/en/services/" : "/leistungen/",
+  },
+  {
+    key: "umzug",
+    icon: "truck",
+    img: "/work/wa-clean-moebel-fotos/montage-kleiderschrank-spiegeltueren.jpg",
+    title: en ? "Moving & Assembly" : "Umzug & Montage",
+    text: en
+      ? "Complete moves, furniture transport with our own 3.5 t truck, and assembly of kitchens and wardrobes."
+      : "Komplette Umzüge, Möbeltransport mit eigenem 3,5-t-Fahrzeug und Montage von Küchen und Schränken.",
+    ids: ["umzugsservice", "moebeltransport", "moebelmontage"],
+  },
+  {
+    key: "entruempelung",
+    icon: "trash",
+    img: "/work/team-van.jpg",
+    title: en ? "Clearance & Disposal" : "Entrümpelung & Entsorgung",
+    text: en
+      ? "We clear flats, cellars and offices and dispose of old furniture properly."
+      : "Wir räumen Wohnungen, Keller und Büros und entsorgen alte Möbel fachgerecht.",
+    ids: ["entruempelung", "moebelentsorgung"],
+  },
+  {
+    key: "haus",
+    icon: "toolbox",
+    img: "/work/einsatz/laubblaeser-gelaende.jpg",
+    title: en ? "Caretaker & Grounds" : "Hausmeister & Außenanlagen",
+    text: en
+      ? "Caretaking, garden maintenance and winter service for your property."
+      : "Hausmeisterdienste, Gartenpflege und Winterdienst rund um Ihr Objekt.",
+    ids: ["hausmeisterservice", "gartenpflege", "winterdienst"],
+  },
+].map((g) => ({ ...g, links: g.ids.filter((id) => byId.has(id)).map((id) => ({ href: `${base}${id}/`, title: byId.get(id)! })) }));
+---
+
+<div class="reveal-group m-swipe mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 xl:grid-cols-4">
+  {groups.map((g) => (
+    <div class={`reveal-item card card-lift svc-group svc-group--${g.key} flex flex-col overflow-hidden p-0`}>
+      <a href={g.links[0]?.href} class="relative block aspect-[16/10] overflow-hidden bg-brand-50" tabindex="-1" aria-hidden="true">
+        <img src={g.img} alt="" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy" decoding="async" />
+        <span class="svc-group__icon absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-lg">
+          <Icon name={g.icon as any} class="h-5 w-5" />
+        </span>
+      </a>
+      <div class="flex flex-1 flex-col p-5">
+        <h3 class="text-lg font-semibold text-brand-950">{g.title}</h3>
+        <p class="mt-1.5 text-sm leading-relaxed text-brand-700">{g.text}</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {g.links.map((l) => (
+            <li>
+              <a href={l.href} class="svc-group__chip inline-flex items-center rounded-full px-3 py-1.5 text-[0.82rem] font-medium transition-colors">
+                {l.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {g.more && (
+          <a href={g.moreHref} class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-accent-600">
+            {g.more}
+            <Icon name="chevron-right" class="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .svc-group__icon { background: var(--grp, #17375c); }
+  .svc-group__chip {
+    background: color-mix(in srgb, var(--grp, #17375c) 9%, white);
+    color: var(--grp, #17375c);
+  }
+  .svc-group__chip:hover {
+    background: var(--grp, #17375c);
+    color: #fff;
+  }
+  .svc-group { border-top: 4px solid var(--grp, #17375c); }
+  .svc-group--reinigung { --grp: #0e8f94; }
+  .svc-group--umzug { --grp: #c2410c; }
+  .svc-group--entruempelung { --grp: #6d28d9; }
+  .svc-group--haus { --grp: #3f7d20; }
+</style>
