@@ -158,8 +158,7 @@ const t = isEn
         title: a.name,
         keyboard: true,
       }).addTo(map);
-      marker.bindPopup(popupHtml(a, more), { className: "wz-popup", closeButton: true, maxWidth: 260, minWidth: 220 });
-      marker.on("click", () => map.panTo([a.lat + 0.03, a.lng], { animate: true }));
+      marker.bindPopup(popupHtml(a, more), { className: "wz-popup", closeButton: true, maxWidth: 260, minWidth: 220, autoPanPaddingTopLeft: L.point(16, 76), autoPanPaddingBottomRight: L.point(16, 16) });
       if (a.core) coreMarkers.push(marker);
     });
 
@@ -167,6 +166,10 @@ const t = isEn
     const setCompact = () => el.classList.toggle("wz-compact", el.clientWidth < 560);
     setCompact();
     window.addEventListener("resize", setCompact, { passive: true });
+
+    const frame = el.parentElement;
+    map.on("popupopen", () => frame?.classList.add("wz-popup-open"));
+    map.on("popupclose", () => frame?.classList.remove("wz-popup-open"));
 
     map.fitBounds(L.featureGroup(coreMarkers).getBounds().pad(0.12), { paddingTopLeft: [0, 40] });
 
@@ -222,6 +225,11 @@ const t = isEn
     font-size: 0.875rem;
     color: #17375c;
     pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  :global(.wz-popup-open) .map-searchbar {
+    opacity: 0;
+    transform: translateY(-8px);
   }
   .map-searchbar__dot {
     width: 10px;
