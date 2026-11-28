@@ -1,5 +1,5 @@
 ---
-// Saisonales Neujahrs-Theme. Wird nur im Zeitraum 1. Dezember – 10. Januar
+// Saisonales Neujahrs-Theme. Wird nur im Zeitraum 28. November – 1. Februar
 // aktiv (Prüfung im Browser, damit die statische Seite nicht neu gebaut
 // werden muss). Vorschau außerhalb des Zeitraums: ?neujahr=1 an die URL hängen.
 //
@@ -37,7 +37,7 @@ const text = isEn
     var now = new Date();
     var m = now.getMonth(); // 0 = Jan, 11 = Dez
     var d = now.getDate();
-    var inSeason = m === 11 || (m === 0 && d <= 10);
+    var inSeason = (m === 10 && d >= 28) || m === 11 || m === 0 || (m === 1 && d <= 1);
     var preview = /[?&]neujahr=1/.test(location.search);
     try {
       if (preview) sessionStorage.setItem("ny-preview", "1");
