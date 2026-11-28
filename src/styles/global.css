@@ -294,3 +294,66 @@
 h1, h2 {
   font-weight: 800;
 }
+
+/* ---------- Mobil: wischbare Karten-Reihen & kompakte Schritte ---------- */
+@media (max-width: 639.98px) {
+  .m-swipe {
+    display: flex !important;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    margin-inline: -20px;
+    padding: 6px 20px 18px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-swipe::-webkit-scrollbar { display: none; }
+  .m-swipe > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .m-swipe > .m-swipe-card {
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1.25rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(23, 55, 92, 0.08),
+      0 10px 24px -16px rgba(16, 42, 71, 0.35);
+  }
+  .m-swipe-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .m-swipe-dots span {
+    height: 6px;
+    width: 6px;
+    border-radius: 9999px;
+    background: rgba(23, 55, 92, 0.18);
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .m-swipe-dots span.is-active {
+    width: 20px;
+    background: #14b5ba;
+  }
+
+  .step-row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 16px;
+    align-items: start;
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1rem;
+    box-shadow: inset 0 0 0 1px rgba(23, 55, 92, 0.08);
+  }
+  .step-row > .step-num { grid-row: span 2; }
+  .step-row > h3 { margin-top: 0.25rem !important; }
+  .step-row > p { margin-top: 0.25rem !important; }
+
+  /* Neujahrs-Banner auf dem Handy: eine schlanke Zeile */
+  .ny-banner .ny-banner__msg { display: none; }
+  .ny-banner .container-page { flex-direction: row !important; padding-top: 0.45rem; padding-bottom: 0.45rem; font-size: 0.8125rem; }
+}

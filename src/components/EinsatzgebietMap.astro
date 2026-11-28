@@ -1,20 +1,62 @@
 ---
-// Echte interaktive Karte (Leaflet + OpenStreetMap-Kacheln) des tatsächlichen
-// Einsatzgebiets. Bewusst KEINE abstrakte/gezeichnete Karte (siehe
-// RegionMap.astro, bleibt unbenutzt im Projekt erhalten, falls doch wieder
-// eine reduzierte Variante gewünscht wird).
+// Interaktive Einsatzgebiet-Karte im freundlichen "Navi-App"-Stil
+// (Leaflet + OpenStreetMap-Kacheln, eigene Gestaltung):
+//  - farbige Sprechblasen-Pins mit Icon, die beim Laden nacheinander
+//    "hineinhüpfen"
+//  - Klick auf einen Pin öffnet eine Karte mit Details + Link zur Ortsseite
+//  - schwebende Kopfzeile ("Suchleiste") und runde Zoom-Buttons
+// Alle Orte kommen aus src/config/areas.ts.
+import { areas } from "../config/areas";
+
 interface Props {
   class?: string;
   lang?: "de" | "en";
 }
 
 const { class: className = "", lang = "de" } = Astro.props;
-const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" : "Unser Einsatzgebiet: Wiesbaden, Rheingau & Mainz";
+const isEn = lang === "en";
+const caption = isEn ? "Our service area: Wiesbaden, Rheingau & Mainz" : "Unser Einsatzgebiet: Wiesbaden, Rheingau & Mainz";
+
+function enHref(href: string) {
+  const m = href.match(/^\/gebaeudereinigung-([^/]+)\/$/);
+  return m ? `/en/${m[1]}/` : "/en/service-area/";
+}
+
+const mapData = areas.map((a) => ({
+  name: a.name,
+  short: a.short,
+  href: isEn ? enHref(a.href) : a.href,
+  lat: a.lat,
+  lng: a.lng,
+  kind: a.kind,
+  core: !!a.core,
+  tag: isEn ? a.tagEn : a.tag,
+  text: isEn ? a.textEn : a.text,
+}));
+
+const t = isEn
+  ? { search: "Our service area", count: `${areas.length} places`, more: "View details", zoomIn: "Zoom in", zoomOut: "Zoom out" }
+  : { search: "Unser Einsatzgebiet", count: `${areas.length} Orte`, more: "Details ansehen", zoomIn: "Vergrößern", zoomOut: "Verkleinern" };
 ---
 
 <figure class:list={["m-0", className]}>
-  <div class="map-frame aspect-[4/3] w-full overflow-hidden rounded-2xl">
-    <div id="einsatzgebiet-map" class="h-full w-full" data-map data-lang={lang} aria-label={caption}></div>
+  <div class="map-frame relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+    <div class="map-searchbar" aria-hidden="true">
+      <span class="map-searchbar__dot"></span>
+      <span class="map-searchbar__text">{t.search}</span>
+      <span class="map-searchbar__count">{t.count}</span>
+    </div>
+    <div
+      id="einsatzgebiet-map"
+      class="h-full w-full"
+      data-map
+      data-areas={JSON.stringify(mapData)}
+      data-more={t.more}
+      data-zoom-in={t.zoomIn}
+      data-zoom-out={t.zoomOut}
+      data-lang={lang}
+      aria-label={caption}
+    ></div>
   </div>
   <figcaption class="mt-3 text-center text-xs text-brand-600">
     {caption}
@@ -25,118 +67,121 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
   import L from "leaflet";
   import "leaflet/dist/leaflet.css";
 
-  interface LocationPoint {
+  interface MapArea {
     name: string;
+    short: string;
+    href: string;
     lat: number;
     lng: number;
-    primary?: boolean;
-    soon?: boolean;
-    subtitle?: string;
-    labelLeft?: boolean;
+    kind: "office" | "soon" | "area";
+    core: boolean;
+    tag: string;
+    text: string;
   }
 
-  // Reale, öffentlich bekannte Ortskoordinaten (Stadtzentrum-Genauigkeit,
-  // ausreichend für eine regionale Übersichtskarte).
-  function buildLocations(lang: string): LocationPoint[] {
-    const isEn = lang === "en";
-    return [
-      { name: "Wiesbaden", lat: 50.0782, lng: 8.2398, primary: true, subtitle: isEn ? "Head Office" : "Hauptniederlassung" },
-      { name: "Oestrich-Winkel", lat: 50.0308, lng: 7.9724, primary: true, labelLeft: true, subtitle: isEn ? "Rheingau Location" : "Standort Rheingau" },
-      { name: "Mainz", lat: 49.9929, lng: 8.2473, soon: true, subtitle: isEn ? "New location – coming soon" : "Neuer Standort – demnächst" },
-      { name: "Eltville am Rhein", lat: 50.0273, lng: 8.1197 },
-      { name: "Geisenheim", lat: 49.9856, lng: 7.9614 },
-      { name: "Rüdesheim am Rhein", lat: 49.9786, lng: 7.9098 },
-    ];
+  const ICONS: Record<MapArea["kind"], string> = {
+    // Haus (Standort)
+    office: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1Z"/></svg>',
+    // Stern (neuer Standort)
+    soon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7Z"/></svg>',
+    // Funkel (Ort im Einsatzgebiet)
+    area: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c.5 3.9 2.1 5.5 6 6-3.9.5-5.5 2.1-6 6-.5-3.9-2.1-5.5-6-6 3.9-.5 5.5-2.1 6-6Z"/></svg>',
+  };
+
+  function escapeHtml(s: string) {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
   }
 
-  // Beschriftete Marker im WA-Clean-Stil: Standorte als Navy-Pin mit
-  // Namens-Chip, weitere Orte als kleiner Türkis-Punkt mit dezentem Label.
-  function createIcon(loc: LocationPoint) {
-    if (loc.primary) {
-      return L.divIcon({
-        className: "",
-        html: `<span class="wa-pin${loc.labelLeft ? " wa-pin--left" : ""}"><span class="wa-pin__dot"></span><span class="wa-pin__label">${loc.name}</span></span>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9],
-        popupAnchor: [0, -12],
-      });
-    }
-    return L.divIcon({
-      className: "",
-      html: `<span class="wa-spot"><span class="wa-spot__dot"></span><span class="wa-spot__label">${loc.name}</span></span>`,
-      iconSize: [12, 12],
-      iconAnchor: [6, 6],
-      popupAnchor: [0, -8],
-    });
+  function pinIcon(a: MapArea, index: number) {
+    const html = `<span class="wz-pin wz-pin--${a.kind}" style="animation-delay:${120 + index * 70}ms">
+        <span class="wz-pin__icon">${ICONS[a.kind]}</span>
+        <span class="wz-pin__label">${escapeHtml(a.short)}</span>
+      </span>`;
+    return L.divIcon({ className: "wz-pin-wrap", html, iconSize: [0, 0], iconAnchor: [0, 0], popupAnchor: [0, -44] });
   }
 
-  // Neuer Standort (Mainz): grüner Punkt mit ruhigem Puls und Label-Chip.
-  function createSoonIcon(label: string) {
-    return L.divIcon({
-      className: "",
-      html: `<span class="map-soon"><span class="map-soon__ring"></span><span class="map-soon__dot"></span><span class="map-soon__label">${label}</span></span>`,
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
-      popupAnchor: [0, -12],
-    });
+  function popupHtml(a: MapArea, more: string) {
+    return `<div class="wz-card wz-card--${a.kind}">
+        <span class="wz-card__tag">${escapeHtml(a.tag)}</span>
+        <strong class="wz-card__title">${escapeHtml(a.name)}</strong>
+        <p class="wz-card__text">${escapeHtml(a.text)}</p>
+        <a class="wz-card__btn" href="${a.href}">${escapeHtml(more)} →</a>
+      </div>`;
   }
 
   function setupMap(el: HTMLElement) {
     if (el.dataset.mapInit) return;
     el.dataset.mapInit = "1";
 
-    const lang = el.dataset.lang ?? "de";
-    const isEn = lang === "en";
-    const locations = buildLocations(lang);
+    const data: MapArea[] = JSON.parse(el.dataset.areas || "[]");
+    const more = el.dataset.more || "Details";
+    const isEn = el.dataset.lang === "en";
 
     const map = L.map(el, {
-      center: [50.02, 8.08],
+      center: [50.04, 8.2],
       zoom: 10,
       scrollWheelZoom: false,
       zoomControl: false,
+      attributionControl: true,
     });
 
-    L.control.zoom(isEn ? { zoomInTitle: "Zoom in", zoomOutTitle: "Zoom out" } : { zoomInTitle: "Vergrößern", zoomOutTitle: "Verkleinern" }).addTo(map);
-
-    // Einsatzgebiet als weiche Türkis-Fläche unter den Markern
-    locations.filter((loc) => loc.primary || loc.soon).forEach((loc) => {
-      L.circle([loc.lat, loc.lng], {
-        radius: loc.primary ? 9000 : 5500,
-        stroke: false,
-        fillColor: loc.soon ? "#95c234" : "#14b5ba",
-        fillOpacity: 0.16,
-        interactive: false,
-      }).addTo(map);
-    });
+    L.control
+      .zoom({ position: "bottomright", zoomInTitle: el.dataset.zoomIn, zoomOutTitle: el.dataset.zoomOut })
+      .addTo(map);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      className: "wa-tiles",
+      className: "wz-tiles",
       attribution: isEn
         ? '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
         : '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende',
       maxZoom: 18,
     }).addTo(map);
 
-    const markers = locations.map((loc) => {
-      const marker = L.marker([loc.lat, loc.lng], {
-        icon: loc.soon ? createSoonIcon(isEn ? "Mainz · coming soon" : "Mainz · demnächst") : createIcon(loc),
-        zIndexOffset: loc.primary ? 1000 : loc.soon ? 900 : 0,
+    // Weiche Leuchtflächen um die beiden Standorte
+    data.filter((a) => a.kind !== "area").forEach((a) => {
+      L.circle([a.lat, a.lng], {
+        radius: a.kind === "office" ? 7000 : 5000,
+        stroke: false,
+        fillColor: a.kind === "soon" ? "#95c234" : "#14b5ba",
+        fillOpacity: 0.18,
+        interactive: false,
       }).addTo(map);
-      marker.bindPopup(
-        `<strong>${loc.name}</strong>${loc.subtitle ? `<br><span style="color:#6e6e73">${loc.subtitle}</span>` : ""}`
-      );
-      return marker;
     });
 
-    const group = L.featureGroup(markers);
-    map.fitBounds(group.getBounds().pad(0.3));
+    // Reihenfolge: zuerst kleine Orte, Standorte zuletzt (liegen oben)
+    const order = [...data].sort((a, b) => (a.kind === "area" ? 0 : 1) - (b.kind === "area" ? 0 : 1));
+    const coreMarkers: L.Marker[] = [];
+    order.forEach((a, i) => {
+      const marker = L.marker([a.lat, a.lng], {
+        icon: pinIcon(a, i),
+        zIndexOffset: a.kind === "office" ? 1000 : a.kind === "soon" ? 900 : 0,
+        title: a.name,
+        keyboard: true,
+      }).addTo(map);
+      marker.bindPopup(popupHtml(a, more), { className: "wz-popup", closeButton: true, maxWidth: 260, minWidth: 220 });
+      marker.on("click", () => map.panTo([a.lat + 0.03, a.lng], { animate: true }));
+      if (a.core) coreMarkers.push(marker);
+    });
+
+    map.fitBounds(L.featureGroup(coreMarkers).getBounds().pad(0.12));
 
     // Scrollrad erst nach Klick zum Zoomen nutzen, damit normales
     // Durchscrollen der Seite über die Karte hinweg nicht "hängen bleibt".
-    // Ziehen/Verschieben (Pan) und Zoom-Buttons/Pinch-Zoom funktionieren
-    // von Anfang an uneingeschränkt.
     el.addEventListener("click", () => map.scrollWheelZoom.enable());
     el.addEventListener("mouseleave", () => map.scrollWheelZoom.disable());
+
+    // Von außen steuerbar (z. B. Orts-Chips): Karte fliegt zum Ort, Popup auf
+    document.addEventListener("wa:focus-area", (ev) => {
+      const name = (ev as CustomEvent<string>).detail;
+      const a = data.find((x) => x.name === name || x.short === name);
+      if (!a) return;
+      map.flyTo([a.lat + 0.02, a.lng], 11, { duration: 0.8 });
+      map.eachLayer((layer) => {
+        if (layer instanceof L.Marker && (layer.options.title === a.name)) {
+          setTimeout(() => layer.openPopup(), 850);
+        }
+      });
+    });
   }
 
   document.querySelectorAll<HTMLElement>("[data-map]").forEach(setupMap);
@@ -144,174 +189,245 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
 
 <style>
   #einsatzgebiet-map {
-    min-height: 320px;
-    background: #eef3f5;
+    min-height: 340px;
+    background: #e9eef1;
   }
 
   .map-frame {
     box-shadow:
       inset 0 0 0 1px rgba(16, 42, 71, 0.08),
       0 1px 2px rgba(16, 42, 71, 0.05),
-      0 18px 40px -18px rgba(16, 42, 71, 0.28);
+      0 24px 48px -20px rgba(16, 42, 71, 0.35);
   }
 
-  /* Kartenkacheln ruhig & hell: entsättigt, leicht aufgehellt, kühler Ton */
-  :global(.wa-tiles) {
-    filter: grayscale(1) brightness(1.1) contrast(0.78) sepia(0.1) hue-rotate(160deg) saturate(0.5);
+  /* Schwebende Kopfzeile wie die Suchleiste einer Navi-App */
+  .map-searchbar {
+    position: absolute;
+    z-index: 500;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 9999px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px -8px rgba(16, 42, 71, 0.35);
+    font-size: 0.875rem;
+    color: #17375c;
+    pointer-events: none;
+  }
+  .map-searchbar__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #14b5ba;
+    box-shadow: 0 0 0 4px rgba(20, 181, 186, 0.2);
+  }
+  .map-searchbar__text {
+    font-weight: 600;
+    flex: 1;
+  }
+  .map-searchbar__count {
+    border-radius: 9999px;
+    background: #eef6f8;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #0f8f94;
   }
 
-  /* Zoom-Buttons im Website-Stil */
-  :global(.leaflet-bar) {
+  /* Freundliche, helle Kacheln */
+  :global(.wz-tiles) {
+    filter: saturate(0.8) brightness(1.05) contrast(0.92);
+  }
+
+  /* Runde Zoom-Buttons */
+  :global(#einsatzgebiet-map .leaflet-bar) {
     border: 0 !important;
-    border-radius: 12px !important;
+    border-radius: 16px !important;
     overflow: hidden;
-    box-shadow: 0 4px 14px -4px rgba(16, 42, 71, 0.25) !important;
+    box-shadow: 0 8px 20px -6px rgba(16, 42, 71, 0.35) !important;
   }
-  :global(.leaflet-bar a) {
-    width: 32px !important;
-    height: 32px !important;
-    line-height: 30px !important;
+  :global(#einsatzgebiet-map .leaflet-bar a) {
+    width: 40px !important;
+    height: 40px !important;
+    line-height: 38px !important;
+    font-size: 20px !important;
     color: #17375c !important;
     border-bottom-color: #eef1f4 !important;
-    font-weight: 400;
   }
-  :global(.leaflet-control-attribution) {
-    border-top-left-radius: 8px;
-    background: rgba(255, 255, 255, 0.75) !important;
+  :global(#einsatzgebiet-map .leaflet-control-attribution) {
+    border-top-left-radius: 10px;
+    background: rgba(255, 255, 255, 0.8) !important;
     font-size: 10px;
   }
 
-  /* Standorte (Wiesbaden, Oestrich-Winkel) */
-  :global(.wa-pin) {
-    position: relative;
-    display: block;
-    width: 18px;
-    height: 18px;
+  /* ---- Sprechblasen-Pins ---- */
+  :global(.wz-pin-wrap) {
+    background: none;
+    border: 0;
   }
-  :global(.wa-pin__dot) {
+  :global(.wz-pin) {
     position: absolute;
-    inset: 0;
+    left: 0;
+    bottom: 0;
+    transform: translate(-50%, -10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
     border-radius: 9999px;
-    background: #17375c;
-    border: 3px solid #ffffff;
-    box-shadow: 0 0 0 4px rgba(20, 181, 186, 0.28), 0 3px 8px rgba(16, 42, 71, 0.35);
-  }
-  :global(.wa-pin__label) {
-    position: absolute;
-    left: 24px;
-    top: 50%;
-    transform: translateY(-50%);
+    background: #ffffff;
+    color: #17375c;
     white-space: nowrap;
-    border-radius: 9999px;
-    background: #17375c;
-    color: #ffffff;
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: -0.01em;
-    padding: 3px 10px;
-    box-shadow: 0 4px 12px -2px rgba(16, 42, 71, 0.35);
+    box-shadow: 0 6px 16px -4px rgba(16, 42, 71, 0.4);
+    cursor: pointer;
+    animation: wz-drop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  :global(.wa-pin--left .wa-pin__label) {
-    left: auto;
-    right: 24px;
-  }
-
-  /* Weitere Orte im Einsatzgebiet */
-  :global(.wa-spot) {
-    position: relative;
-    display: block;
+  :global(.wz-pin::after) {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
     width: 12px;
     height: 12px;
+    background: #ffffff;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 0 0 3px 0;
+    box-shadow: 3px 3px 6px -3px rgba(16, 42, 71, 0.3);
+    z-index: -1;
   }
-  :global(.wa-spot__dot) {
-    position: absolute;
-    inset: 0;
+  :global(.wz-pin:hover) {
+    transform: translate(-50%, -14px) scale(1.06);
+    box-shadow: 0 10px 22px -6px rgba(16, 42, 71, 0.5);
+  }
+  :global(.wz-pin__icon) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     border-radius: 9999px;
+    color: #ffffff;
     background: #14b5ba;
-    border: 2px solid #ffffff;
-    box-shadow: 0 2px 5px rgba(16, 42, 71, 0.3);
   }
-  :global(.wa-spot__label) {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    white-space: nowrap;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.92);
-    color: #17375c;
-    font-family: var(--font-sans);
-    font-size: 0.6875rem;
+  :global(.wz-pin__icon svg) {
+    width: 14px;
+    height: 14px;
+  }
+  :global(.wz-pin--office) {
+    font-size: 0.8125rem;
+    padding: 5px 12px 5px 5px;
+  }
+  :global(.wz-pin--office .wz-pin__icon) {
+    width: 28px;
+    height: 28px;
+    background: #17375c;
+  }
+  :global(.wz-pin--office .wz-pin__icon svg) {
+    width: 16px;
+    height: 16px;
+  }
+  :global(.wz-pin--soon .wz-pin__icon) {
+    background: #95c234;
+  }
+  :global(.wz-pin--area) {
     font-weight: 500;
-    padding: 1px 8px;
-    box-shadow: 0 2px 8px -2px rgba(16, 42, 71, 0.25);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
-  /* Kleine Orte: Name erst beim Darüberfahren, damit sich nichts überlappt */
-  :global(.wa-spot:hover .wa-spot__label) {
-    opacity: 1;
   }
 
-  /* Popup dezent an die Website-Typografie/Farben anpassen */
-  :global(.leaflet-popup-content-wrapper) {
-    border-radius: 12px;
-    font-family: var(--font-sans);
-    box-shadow: 0 10px 30px -10px rgba(16, 42, 71, 0.35);
-  }
-  :global(.leaflet-popup-content) {
-    margin: 10px 14px;
-    font-size: 0.875rem;
-    color: var(--color-brand-950);
+  @keyframes wz-drop {
+    0% { opacity: 0; transform: translate(-50%, -60px) scale(0.6); }
+    70% { opacity: 1; transform: translate(-50%, -6px) scale(1.04); }
+    100% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
   }
 
-  /* Mainz (demnächst) */
-  :global(.map-soon) {
-    position: relative;
-    display: block;
-    width: 22px;
-    height: 22px;
+  /* ---- Popup-Karte ---- */
+  :global(.wz-popup .leaflet-popup-content-wrapper) {
+    border-radius: 18px;
+    padding: 0;
+    box-shadow: 0 18px 40px -12px rgba(16, 42, 71, 0.45);
   }
-  :global(.map-soon__dot) {
-    position: absolute;
-    inset: 5px;
-    border-radius: 9999px;
-    background: #95c234;
-    border: 2px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(29, 29, 31, 0.35);
+  :global(.wz-popup .leaflet-popup-content) {
+    margin: 0;
+    width: auto !important;
   }
-  :global(.map-soon__ring) {
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: rgba(149, 194, 52, 0.45);
-    animation: map-soon-pulse 2.6s ease-out infinite;
+  :global(.wz-popup .leaflet-popup-tip) {
+    box-shadow: none;
   }
-  :global(.map-soon__label) {
-    position: absolute;
-    left: 26px;
-    top: 50%;
-    transform: translateY(-50%);
-    white-space: nowrap;
+  :global(.wz-popup a.leaflet-popup-close-button) {
+    top: 8px !important;
+    right: 8px !important;
+    width: 26px !important;
+    height: 26px !important;
     border-radius: 9999px;
-    background: #95c234;
-    color: #17375c;
+    background: #f2f5f7;
+    color: #17375c !important;
+    font-size: 18px !important;
+    line-height: 24px !important;
+  }
+  :global(.wz-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 16px 14px;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    color: #1d1d1f;
+  }
+  :global(.wz-card__tag) {
+    align-self: flex-start;
+    border-radius: 9999px;
+    padding: 2px 10px;
+    font-size: 0.6875rem;
     font-weight: 600;
-    padding: 3px 10px;
-    box-shadow: 0 4px 12px -2px rgba(16, 42, 71, 0.25);
+    background: #e6f6f7;
+    color: #0f8f94;
   }
-  @keyframes map-soon-pulse {
-    0% { transform: scale(0.7); opacity: 0.8; }
-    100% { transform: scale(2.2); opacity: 0; }
+  :global(.wz-card--office .wz-card__tag) {
+    background: #17375c;
+    color: #ffffff;
   }
+  :global(.wz-card--soon .wz-card__tag) {
+    background: #eef7dc;
+    color: #3d5a0f;
+  }
+  :global(.wz-card__title) {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #17375c;
+    padding-right: 24px;
+  }
+  :global(.wz-card__text) {
+    margin: 0 !important;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #4b4b4d;
+  }
+  :global(.wz-card__btn) {
+    margin-top: 6px;
+    align-self: flex-start;
+    border-radius: 9999px;
+    padding: 7px 14px;
+    background: #14b5ba;
+    color: #ffffff !important;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+  :global(.wz-card__btn:hover) {
+    background: #0f8f94;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    :global(.map-soon__ring) {
+    :global(.wz-pin) {
       animation: none;
-      opacity: 0.3;
     }
   }
 </style>

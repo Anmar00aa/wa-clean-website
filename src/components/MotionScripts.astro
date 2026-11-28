@@ -63,4 +63,25 @@
       io.observe(el);
     });
   })();
+
+  // Mobil: Punkte unter wischbaren Reihen (.m-swipe) zeigen die Position
+  (function () {
+    if (!window.matchMedia("(max-width: 639.98px)").matches) return;
+    document.querySelectorAll(".m-swipe").forEach(function (row) {
+      var items = row.children;
+      if (items.length < 2) return;
+      var dots = document.createElement("div");
+      dots.className = "m-swipe-dots";
+      dots.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < items.length; i++) dots.appendChild(document.createElement("span"));
+      row.insertAdjacentElement("afterend", dots);
+      function update() {
+        var w = items[0].getBoundingClientRect().width + 14;
+        var idx = Math.min(items.length - 1, Math.round(row.scrollLeft / w));
+        for (var j = 0; j < dots.children.length; j++) dots.children[j].classList.toggle("is-active", j === idx);
+      }
+      row.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+      update();
+    });
+  })();
 </script>

@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import QuickRequestForm from "../components/QuickRequestForm.astro";
 import EinsatzgebietMap from "../components/EinsatzgebietMap.astro";
+import AreaChips from "../components/AreaChips.astro";
 import PartnerLogos from "../components/PartnerLogos.astro";
 import GlassWipeHero from "../components/GlassWipeHero.astro";
 import B2BSection from "../components/B2BSection.astro";
@@ -80,15 +81,18 @@ const steps = [
       <!-- Textgruppe: bewusst als EINE Einheit, kompakter/weiter links als zuvor -->
       <div class="lg:max-w-[46%] xl:max-w-[42%]" data-hero-text-zone>
         <p class="eyebrow text-accent-400">Gebäudereinigung in Wiesbaden &amp; im Rheingau</p>
-        <h1 class="mt-4 text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-[3.1rem]">
+        <h1 class="mt-3 text-[2.05rem] font-semibold leading-[1.12] text-white sm:mt-4 sm:text-5xl sm:leading-tight lg:text-[3.1rem]">
           Professionelle Gebäudereinigung für Unternehmen &amp; Privatkunden
         </h1>
-        <p class="mt-5 max-w-xl text-[1.3125rem] font-light leading-relaxed text-brand-100/85">
+        <p class="mt-4 max-w-xl text-base font-light leading-relaxed text-brand-100/85 sm:hidden">
+          Unterhalts-, Büro- und Fensterreinigung in Wiesbaden, im Rheingau &amp; in Mainz – zuverlässig und flexibel.
+        </p>
+        <p class="mt-5 hidden max-w-xl text-[1.3125rem] font-light leading-relaxed text-brand-100/85 sm:block">
           Professionelle Gebäudereinigung für Unternehmen und Privatkunden in Wiesbaden, im Rheingau und in
           Mainz. Von der regelmäßigen Unterhalts- und Büroreinigung bis zur Fensterreinigung, Grundreinigung
           und zum Winterdienst – zuverlässig, sorgfältig und flexibel.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
           <a href="/kontakt/" class="btn-primary text-base">
             Kostenloses Angebot anfordern
           </a>
@@ -97,7 +101,7 @@ const steps = [
             Jetzt anrufen
           </a>
         </div>
-        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-100/70">
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-brand-100/70 sm:mt-8 sm:gap-x-6">
           <li class="flex items-center gap-1.5"><Icon name="check" class="h-4 w-4 text-accent-400" /> Gewerbe &amp; Privat</li>
           <li class="flex items-center gap-1.5"><Icon name="check" class="h-4 w-4 text-accent-400" /> Individuelle Konzepte</li>
           <li class="flex items-center gap-1.5"><Icon name="check" class="h-4 w-4 text-accent-400" /> Unverbindliches Angebot</li>
@@ -151,7 +155,7 @@ const steps = [
         </p>
       </div>
 
-      <div class="reveal-group mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="reveal-group m-swipe mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
         {featuredServices.map((service) => (
           <ServiceCard
             title={service.data.title}
@@ -187,18 +191,7 @@ const steps = [
           Auch außerhalb der genannten Orte übernehmen wir Objekte gerne nach Absprache. Sprechen Sie uns
           einfach auf Ihren Standort an.
         </p>
-        <div class="mt-6 flex flex-wrap gap-2">
-          {["Wiesbaden", "Rheingau", "Mainz"].map((region) => (
-            <span class="rounded-full bg-accent-600 px-4 py-2 text-sm font-semibold text-white">
-              {region}
-            </span>
-          ))}
-          {regions.filter((r) => !["Wiesbaden", "Rheingau", "Mainz"].includes(r)).map((region) => (
-            <span class="rounded-full bg-white px-4 py-2 text-sm font-medium text-brand-950 ring-1 ring-inset ring-brand-100">
-              {region}
-            </span>
-          ))}
-        </div>
+        <AreaChips />
         <a href="/einsatzgebiet/" class="btn-secondary mt-8">
           Einsatzgebiet im Detail
           <Icon name="chevron-right" class="h-4 w-4" />
@@ -226,11 +219,11 @@ const steps = [
           Zuverlässiger Gebäudeservice für Unternehmen und Privatkunden in Wiesbaden, im Rheingau und in Mainz.
         </p>
       </div>
-      <div class="reveal-group mt-12 grid gap-8 sm:grid-cols-3">
+      <div class="reveal-group mt-10 grid grid-cols-3 gap-3 sm:mt-12 sm:gap-8">
         {stats.map((stat) => (
           <div class="reveal-item text-center">
-            <p class="text-4xl font-semibold text-white tabular-nums sm:text-5xl" data-count>{stat.value}</p>
-            <p class="mt-2 text-sm text-brand-100/75">{stat.label}</p>
+            <p class="text-3xl font-semibold text-white tabular-nums sm:text-5xl" data-count>{stat.value}</p>
+            <p class="mt-2 text-xs leading-snug text-brand-100/75 sm:text-sm">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -245,10 +238,10 @@ const steps = [
         <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">Darauf können Sie sich verlassen</h2>
       </div>
 
-      <div class="reveal-group mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="reveal-group m-swipe mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-5">
         {trustPoints.map((point) => (
-          <div class="reveal-item text-center sm:text-left">
-            <span class="mx-auto flex h-12 w-12 items-center justify-center icon-tile sm:mx-0">
+          <div class="reveal-item m-swipe-card text-left">
+            <span class="flex h-12 w-12 items-center justify-center icon-tile">
               <Icon name={point.icon} class="h-6 w-6" />
             </span>
             <h3 class="mt-4 text-base font-semibold text-brand-950">{point.title}</h3>
@@ -266,10 +259,10 @@ const steps = [
         <p class="eyebrow">Ablauf</p>
         <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">In 3 Schritten zu Ihrer Reinigung</h2>
       </div>
-      <div class="reveal-group mt-12 grid gap-8 sm:grid-cols-3">
+      <div class="reveal-group mt-8 grid gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-8">
         {steps.map((step, i) => (
-          <div class="reveal-item text-center">
-            <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent-600 text-lg font-semibold text-white">
+          <div class="reveal-item step-row text-left sm:text-center">
+            <span class="step-num flex h-12 w-12 shrink-0 sm:mx-auto items-center justify-center rounded-full bg-accent-600 text-lg font-semibold text-white">
               {i + 1}
             </span>
             <h3 class="mt-4 text-base font-semibold text-brand-950">{step.title}</h3>

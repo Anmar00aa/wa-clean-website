@@ -1,0 +1,98 @@
+---
+// Anklickbare Orts-Chips: führen zur jeweiligen Ortsseite. Auf Geräten mit
+// Maus fliegt die Karte beim Überfahren zum Ort und zeigt dessen Details.
+import { areas } from "../config/areas";
+
+interface Props {
+  lang?: "de" | "en";
+}
+const { lang = "de" } = Astro.props;
+const isEn = lang === "en";
+
+function enHref(href: string) {
+  const m = href.match(/^\/gebaeudereinigung-([^/]+)\/$/);
+  return m ? `/en/${m[1]}/` : "/en/service-area/";
+}
+---
+
+<ul class="area-chips mt-6 flex flex-wrap gap-2" role="list">
+  {areas.map((a) => (
+    <li>
+      <a
+        href={isEn ? enHref(a.href) : a.href}
+        data-area={a.name}
+        class:list={["area-chip", `area-chip--${a.kind}`]}
+      >
+        <span class="area-chip__dot" aria-hidden="true"></span>
+        {a.short}
+        {a.kind === "soon" && <span class="area-chip__new">{isEn ? "new" : "neu"}</span>}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  const hover = window.matchMedia("(hover: hover)").matches;
+  if (hover) {
+    document.querySelectorAll<HTMLElement>(".area-chip[data-area]").forEach((chip) => {
+      let t: number | undefined;
+      chip.addEventListener("mouseenter", () => {
+        t = window.setTimeout(() => {
+          document.dispatchEvent(new CustomEvent("wa:focus-area", { detail: chip.dataset.area }));
+        }, 180);
+      });
+      chip.addEventListener("mouseleave", () => window.clearTimeout(t));
+    });
+  }
+</script>
+
+<style>
+  .area-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    background: #ffffff;
+    padding: 8px 14px 8px 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #17375c;
+    box-shadow:
+      inset 0 0 0 1px rgba(23, 55, 92, 0.1),
+      0 2px 6px -2px rgba(16, 42, 71, 0.15);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+  .area-chip:hover,
+  .area-chip:focus-visible {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 0 0 1px rgba(20, 181, 186, 0.5),
+      0 8px 16px -6px rgba(16, 42, 71, 0.3);
+  }
+  .area-chip__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #14b5ba;
+    box-shadow: 0 0 0 3px rgba(20, 181, 186, 0.18);
+  }
+  .area-chip--office {
+    background: #17375c;
+    color: #ffffff;
+  }
+  .area-chip--office .area-chip__dot {
+    background: #5fd6da;
+    box-shadow: 0 0 0 3px rgba(95, 214, 218, 0.25);
+  }
+  .area-chip--soon .area-chip__dot {
+    background: #95c234;
+    box-shadow: 0 0 0 3px rgba(149, 194, 52, 0.25);
+  }
+  .area-chip__new {
+    border-radius: 9999px;
+    background: #eef7dc;
+    padding: 1px 7px;
+    font-size: 0.6875rem;
+    color: #3d5a0f;
+  }
+</style>
