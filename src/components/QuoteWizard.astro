@@ -12,16 +12,15 @@ interface Props {
 
 const { services } = Astro.props;
 
-const objektarten = ["Büro", "Privathaushalt", "Praxis", "Hotel", "Gastronomie", "Treppenhaus", "Kita / Schule", "Sonstiges"];
 const groessen = ["Bis 50 m²", "50–150 m²", "150–500 m²", "Über 500 m²", "Weiß ich noch nicht"];
 
-const TOTAL_STEPS = 7;
+const TOTAL_STEPS = 3;
 ---
 
 <div class="card overflow-hidden p-0" data-wizard>
   <!-- Fortschritt -->
   <div class="h-1.5 w-full bg-brand-50">
-    <div class="h-full bg-accent-600 transition-all duration-300" style="width: 14.28%;" data-wizard-progress></div>
+    <div class="h-full bg-accent-600 transition-all duration-300" style="width: 33.33%;" data-wizard-progress></div>
   </div>
 
   <form class="p-6 sm:p-8" action={site.formEndpoint} method="POST" data-inline-form novalidate>
@@ -33,21 +32,8 @@ const TOTAL_STEPS = 7;
 
     <p class="mb-6 text-xs font-medium uppercase tracking-wide text-brand-500" data-wizard-step-label>Schritt 1 von {TOTAL_STEPS}</p>
 
-    <!-- Schritt 1: Objektart -->
-    <fieldset data-wizard-panel="1">
-      <legend class="text-lg font-semibold text-brand-950">Was möchten Sie reinigen lassen?</legend>
-      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" data-wizard-options>
-        {objektarten.map((o, i) => (
-          <label class="wizard-option flex cursor-pointer items-center justify-center rounded-lg border border-brand-100 bg-brand-50 px-3 py-4 text-center text-sm font-medium text-brand-900 transition-colors hover:border-accent-600">
-            <input type="radio" name="objektart" value={o} required={i === 0} class="sr-only" />
-            {o}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-
     <!-- Schritt 2: Leistung -->
-    <fieldset data-wizard-panel="2" hidden>
+    <fieldset data-wizard-panel="1">
       <legend class="text-lg font-semibold text-brand-950">Welche Leistung wird benötigt?</legend>
       <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" data-wizard-options>
         {services.map((s, i) => (
@@ -64,8 +50,8 @@ const TOTAL_STEPS = 7;
     </fieldset>
 
     <!-- Schritt 3: Standort -->
-    <fieldset data-wizard-panel="3" hidden>
-      <legend class="text-lg font-semibold text-brand-950">Wo befindet sich das Objekt?</legend>
+    <fieldset data-wizard-panel="2" hidden>
+      <legend class="text-lg font-semibold text-brand-950">Wo und in welchem Umfang?</legend>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <label for="wizard-region" class="mb-1.5 block text-sm font-medium text-brand-900">Region</label>
@@ -78,52 +64,29 @@ const TOTAL_STEPS = 7;
           <input id="wizard-ort" name="ort" type="text" required placeholder="z. B. Wiesbaden-Biebrich" class="w-full rounded-md border-0 bg-brand-50 px-4 py-3 text-brand-950 ring-1 ring-inset ring-brand-950/10 placeholder:text-brand-900/40 focus:ring-2 focus:ring-accent-600" />
         </div>
       </div>
-      <button type="button" class="btn-primary mt-6" data-wizard-next>Weiter</button>
-    </fieldset>
-
-    <!-- Schritt 4: Objektgröße -->
-    <fieldset data-wizard-panel="4" hidden>
-      <legend class="text-lg font-semibold text-brand-950">Ungefähre Objektgröße</legend>
-      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3" data-wizard-options>
-        {groessen.map((g, i) => (
-          <label class="wizard-option flex cursor-pointer items-center justify-center rounded-lg border border-brand-100 bg-brand-50 px-3 py-4 text-center text-sm font-medium text-brand-900 transition-colors hover:border-accent-600">
-            <input type="radio" name="groesse" value={g} required={i === 0} class="sr-only" />
-            {g}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-
-    <!-- Schritt 5: Häufigkeit -->
-    <fieldset data-wizard-panel="5" hidden>
-      <legend class="text-lg font-semibold text-brand-950">Einmalig oder regelmäßig?</legend>
-      <div class="mt-5 grid grid-cols-2 gap-3" data-wizard-options>
-        {["Einmalig", "Regelmäßig"].map((h, i) => (
-          <label class="wizard-option flex cursor-pointer items-center justify-center rounded-lg border border-brand-100 bg-brand-50 px-3 py-4 text-center text-sm font-medium text-brand-900 transition-colors hover:border-accent-600">
-            <input type="radio" name="haeufigkeit" value={h} required={i === 0} class="sr-only" />
-            {h}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-
-    <!-- Schritt 6: Starttermin -->
-    <fieldset data-wizard-panel="6" hidden>
-      <legend class="text-lg font-semibold text-brand-950">Gewünschter Starttermin</legend>
-      <div class="mt-5">
-        <input
-          id="wizard-termin"
-          name="starttermin"
-          type="text"
-          placeholder="z. B. baldmöglichst oder ein konkretes Datum"
-          class="w-full rounded-md border-0 bg-brand-50 px-4 py-3 text-brand-950 ring-1 ring-inset ring-brand-950/10 placeholder:text-brand-900/40 focus:ring-2 focus:ring-accent-600"
-        />
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <div>
+          <label for="wizard-groesse" class="mb-1.5 block text-sm font-medium text-brand-900">Größe (ca.)</label>
+          <select id="wizard-groesse" name="groesse" class="w-full rounded-md border-0 bg-brand-50 px-4 py-3 text-brand-950 ring-1 ring-inset ring-brand-950/10 placeholder:text-brand-900/40 focus:ring-2 focus:ring-accent-600">
+            {groessen.map((g) => <option value={g}>{g}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="wizard-haeufigkeit" class="mb-1.5 block text-sm font-medium text-brand-900">Häufigkeit</label>
+          <select id="wizard-haeufigkeit" name="haeufigkeit" class="w-full rounded-md border-0 bg-brand-50 px-4 py-3 text-brand-950 ring-1 ring-inset ring-brand-950/10 placeholder:text-brand-900/40 focus:ring-2 focus:ring-accent-600">
+            {["Einmalig", "Regelmäßig", "Noch offen"].map((h) => <option value={h}>{h}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="wizard-termin" class="mb-1.5 block text-sm font-medium text-brand-900">Starttermin (optional)</label>
+          <input id="wizard-termin" name="starttermin" type="text" placeholder="z. B. baldmöglichst" class="w-full rounded-md border-0 bg-brand-50 px-4 py-3 text-brand-950 ring-1 ring-inset ring-brand-950/10 placeholder:text-brand-900/40 focus:ring-2 focus:ring-accent-600" />
+        </div>
       </div>
       <button type="button" class="btn-primary mt-6" data-wizard-next>Weiter</button>
     </fieldset>
 
     <!-- Schritt 7: Kontaktdaten -->
-    <fieldset data-wizard-panel="7" hidden>
+    <fieldset data-wizard-panel="3" hidden>
       <legend class="text-lg font-semibold text-brand-950">Ihre Kontaktdaten</legend>
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
@@ -175,7 +138,7 @@ const TOTAL_STEPS = 7;
 <script>
   import { setupInlineForm } from "../lib/formSubmit";
 
-  const TOTAL_STEPS = 7;
+  const TOTAL_STEPS = 3;
 
   function setupWizard(root: HTMLElement) {
     const form = root.querySelector<HTMLFormElement>("[data-inline-form]");

@@ -61,7 +61,7 @@ const text = isEn
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Schneefall über die ganze Website: fixierter Canvas, klickt nichts weg
+    // Leichter Schneefall im oberen Seitenbereich: fixierter Canvas, klickt nichts weg
     // (pointer-events: none), pausiert im Hintergrund-Tab.
     function start() {
       var canvas = document.createElement("canvas");
@@ -127,7 +127,7 @@ const text = isEn
       }
       var sprites = [crystal(10), crystal(14), crystal(18), crystal(24), softDot(6), softDot(9)];
 
-      var count = isMobile ? 30 : 60;
+      var count = isMobile ? 14 : 28;
       var flakes = [];
       function flake(anywhere) {
         var depth = Math.random(); // 0 = weit weg (klein, langsam), 1 = nah
@@ -144,14 +144,24 @@ const text = isEn
           swaySpeed: 0.008 + Math.random() * 0.012,
           rot: Math.random() * Math.PI,
           vr: (Math.random() - 0.5) * 0.02,
-          a: 0.55 + depth * 0.45,
+          a: 0.35 + depth * 0.35,
         };
       }
       for (var i = 0; i < count; i++) flakes.push(flake(true));
 
+      // Schnee nur im oberen Bereich: blendet beim Scrollen aus und
+      // pausiert ganz, sobald der Hero-Bereich verlassen ist.
+      var fade = 1;
+      function updateFade() {
+        fade = Math.max(0, 1 - window.scrollY / (window.innerHeight * 0.7));
+        canvas.style.opacity = String(fade);
+        if (fade > 0) kick();
+      }
+      window.addEventListener("scroll", updateFade, { passive: true });
+
       var running = false;
       function frame() {
-        if (document.hidden) { running = false; return; }
+        if (document.hidden || fade <= 0) { running = false; ctx.clearRect(0, 0, w, h); return; }
         ctx.clearRect(0, 0, w, h);
         for (var i = 0; i < flakes.length; i++) {
           var f = flakes[i];
@@ -174,6 +184,7 @@ const text = isEn
         if (!running) { running = true; requestAnimationFrame(frame); }
       }
       document.addEventListener("visibilitychange", function () { if (!document.hidden) kick(); });
+      updateFade();
       kick();
     }
 
