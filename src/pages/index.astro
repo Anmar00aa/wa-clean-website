@@ -229,7 +229,7 @@ const steps = [
       <div class="reveal-group mt-12 grid gap-8 sm:grid-cols-3">
         {stats.map((stat) => (
           <div class="reveal-item text-center">
-            <p class="text-4xl font-semibold text-white sm:text-5xl">{stat.value}</p>
+            <p class="text-4xl font-semibold text-white tabular-nums sm:text-5xl" data-count>{stat.value}</p>
             <p class="mt-2 text-sm text-brand-100/75">{stat.label}</p>
           </div>
         ))}

@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import MobileCtaBar from "../components/MobileCtaBar.astro";
 import FloatingContactButtons from "../components/FloatingContactButtons.astro";
 import MotionScripts from "../components/MotionScripts.astro";
+import NewYearTheme from "../components/NewYearTheme.astro";
 import { site, regions, locations, pageTranslationsDeToEn, pageTranslationsEnToDe } from "../config/site";
 
 interface Props {
@@ -101,6 +102,7 @@ const localBusinessJsonLd = {
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} is:inline />
   </head>
   <body class="flex min-h-screen flex-col">
+    <NewYearTheme lang={lang} />
     <Header lang={lang} alternateHref={resolvedAlternate} />
     <main id="main" class="flex-1">
       <slot />
