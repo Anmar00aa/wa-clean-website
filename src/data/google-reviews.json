@@ -1,1 +1,97 @@
-{ "fetchedAt": null, "places": [] }
+{
+  "fetchedAt": "2026-11-28T12:58:09.418Z",
+  "places": [
+    {
+      "key": "wiesbaden",
+      "label": "Wiesbaden",
+      "name": "WA-Clean Gebäudeservice UG",
+      "rating": 5,
+      "count": 12,
+      "url": "https://maps.google.com/?cid=1263883514612694394&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+      "reviews": [
+        {
+          "author": "Ralph Hans",
+          "authorUrl": "https://www.google.com/maps/contrib/100186313474688671529/reviews",
+          "rating": 5,
+          "text": "⭐⭐⭐⭐⭐\n\nIch bin mit der Arbeit der Reinigungsfirma sehr zufrieden. Das Team war pünktlich, freundlich und hat äußerst gründlich gearbeitet. Alles wurde sauber und sorgfältig gereinigt, und auch auf Details wurde geachtet. Die Kommunikation war unkompliziert und professionell. Ich kann die Firma uneingeschränkt weiterempfehlen und werde ihre Dienstleistungen gerne wieder in Anspruch nehmen.",
+          "time": "2026-07-02T20:01:38.355829327Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xoTkxWUnJkVGh2ZFV4NU1VSklaMVJuWVhobWJuYxAB!2m1!1s0x8fa30153e5514eef:0x118a375c35f63d7a"
+        },
+        {
+          "author": "Tanya Badal",
+          "authorUrl": "https://www.google.com/maps/contrib/105584660457276101288/reviews",
+          "rating": 5,
+          "text": "Hervorragender Service! Schnelle Terminvergabe, super nettes Personal und ein makelloses Reinigungsergebnis und super Gartenpflege. Gerne Wieder!",
+          "time": "2026-08-29T14:26:36.013721653Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2poYWJWQmpTMXBCTFhsNFVuVkVSMjVEYkdoeFFtYxAB!2m1!1s0x8fa30153e5514eef:0x118a375c35f63d7a"
+        },
+        {
+          "author": "Ayoub Chater",
+          "authorUrl": "https://www.google.com/maps/contrib/117874889934551195104/reviews",
+          "rating": 5,
+          "text": "Sehr zuverlässige und professionelle Reinigungsfirma. Die Arbeit wurde gründlich, sauber und pünktlich erledigt. Das Team ist freundlich, gut organisiert und geht auf Wünsche ein. Man merkt sofort, dass hier mit Erfahrung und Sorgfalt gearbeitet wird. Wir sind sehr zufrieden und können die Firma uneingeschränkt weiterempfehlen.",
+          "time": "2025-12-22T12:44:51.566569295Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s5RFJUZFBObWxRVTBNMlRFTktlRnBaVWtKVFJtYxAB!2m1!1s0x8fa30153e5514eef:0x118a375c35f63d7a"
+        },
+        {
+          "author": "Al 8rab",
+          "authorUrl": "https://www.google.com/maps/contrib/106811060348123210953/reviews",
+          "rating": 5,
+          "text": "Ich habe mit dieser Firma zusammengearbeitet und bin sehr zufrieden. Sehr professionell, zuverlässig und freundlich. Die Qualität der Reinigung war ausgezeichnet. Ich kann diese Firma nur weiterempfehlen!",
+          "time": "2025-05-31T09:22:57.385822Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChZDSUhNMG9nS0VMNnFnX3lpeWZQQ2FBEAE!2m1!1s0x8fa30153e5514eef:0x118a375c35f63d7a"
+        },
+        {
+          "author": "Tiam Tajrishi",
+          "authorUrl": "https://www.google.com/maps/contrib/117182756181901469754/reviews",
+          "rating": 5,
+          "text": "Gute Preis Leistung und schnelles personal und einfache Kontaktaufnahme",
+          "time": "2026-08-18T17:43:47.791009225Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tKWVdVaGtNekpEU0dkSVdXOURSazlGWm1od1dHYxAB!2m1!1s0x8fa30153e5514eef:0x118a375c35f63d7a"
+        }
+      ]
+    },
+    {
+      "key": "rheingau",
+      "label": "Rheingau",
+      "name": "WA-Clean Gebäudeservice UG",
+      "rating": 5,
+      "count": 12,
+      "url": "https://maps.google.com/?cid=10394136703334880514&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+      "reviews": [
+        {
+          "author": "Mehran Ahmary",
+          "authorUrl": "https://www.google.com/maps/contrib/107353523915551929978/reviews",
+          "rating": 5,
+          "text": "Beste Jungs",
+          "time": "2026-06-06T20:17:31.370235936Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21Sa01uSXRabFpIV1hKRlFXdHJPV3hHVms5T1oxRRAB!2m1!1s0x622d5e2fb433d419:0x903f6442dd201502"
+        },
+        {
+          "author": "Zam Zam",
+          "authorUrl": "https://www.google.com/maps/contrib/113780365908225792651/reviews",
+          "rating": 5,
+          "text": "Sehr gut",
+          "time": "2026-06-04T16:55:03.433384411Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21SdFVqQllNak5XUkZwU2NDMWhXVjgzTkUxVWRWRRAB!2m1!1s0x622d5e2fb433d419:0x903f6442dd201502"
+        },
+        {
+          "author": "Ali Methaq",
+          "authorUrl": "https://www.google.com/maps/contrib/118179938209339552486/reviews",
+          "rating": 5,
+          "text": "The best company I have dealt with so far, I recommend quick response and good work.",
+          "time": "2026-06-04T12:03:56.256807988Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25nMlZYTkdPV1JNTjNOc2FrNXlOMlZzWXpkVVZrRRAB!2m1!1s0x622d5e2fb433d419:0x903f6442dd201502"
+        },
+        {
+          "author": "Mohammad Jaafar",
+          "authorUrl": "https://www.google.com/maps/contrib/108745496525794388024/reviews",
+          "rating": 5,
+          "text": "Super",
+          "time": "2026-06-05T09:46:54.195383011Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWlpWcFJaRmh6VUhkemR6QTBhSEp1VTFreFowRRAB!2m1!1s0x622d5e2fb433d419:0x903f6442dd201502"
+        }
+      ]
+    }
+  ]
+}
