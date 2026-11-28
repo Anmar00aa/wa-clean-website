@@ -9,8 +9,8 @@ const KEY = process.env.GOOGLE_PLACES_KEY;
 const OUT = new URL("../src/data/google-reviews.json", import.meta.url);
 
 const LOCATIONS = [
-  { key: "wiesbaden", label: "Wiesbaden", query: "WA-Clean Gebäudeservice Wiesbaden", placeId: process.env.GOOGLE_PLACE_ID_WIESBADEN },
-  { key: "rheingau", label: "Rheingau", query: "WA-Clean Gebäudeservice Oestrich-Winkel", placeId: process.env.GOOGLE_PLACE_ID_RHEINGAU },
+  { key: "wiesbaden", label: "Wiesbaden", query: "WA-Clean Gebäudeservice Wiesbaden", placeId: process.env.GOOGLE_PLACE_ID_WIESBADEN || "ChIJ705R5VMBo48Rej32NVw3ihE" },
+  { key: "rheingau", label: "Rheingau", query: "WA-Clean Gebäudeservice Oestrich-Winkel", placeId: process.env.GOOGLE_PLACE_ID_RHEINGAU || "ChIJGdQztC9eLWIRAhUg3UJkP5A" },
 ];
 
 async function api(url, opts, fieldMask) {

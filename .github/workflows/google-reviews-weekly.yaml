@@ -1,6 +1,6 @@
-# Baut die Website einmal pro Woche neu, damit die Google-Bewertungen
-# aktuell bleiben (Montag 04:17 UTC). Startet die normale Deploy-Now-Pipeline
-# für den Hauptzweig. Manuell auslösbar über "Run workflow".
+# Einmal pro Woche (Montag 04:17 UTC): aktuelle Google-Bewertungen holen,
+# als Datei im Repository speichern (bleibt erhalten, falls der API-Schlüssel
+# einmal nicht funktioniert) und die Website neu bauen lassen.
 name: "Google-Bewertungen wöchentlich aktualisieren"
 
 on:
@@ -9,13 +9,33 @@ on:
   workflow_dispatch:
 
 permissions:
+  contents: write
   actions: write
 
 jobs:
-  rebuild:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy-Now-Build für main starten
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: v22.x
+      - name: Bewertungen abrufen
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+        run: node scripts/fetch-google-reviews.mjs
+      - name: Speichern, falls geändert
+        run: |
+          if git diff --quiet -- src/data/google-reviews.json; then
+            echo "Keine Änderung."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/google-reviews.json
+            git commit -m "Google-Bewertungen aktualisiert"
+            git push
+          fi
+      - name: Website neu bauen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run wa-clean-website-orchestration.yaml --ref main -R "${{ github.repository }}"
+        run: gh workflow run wa-clean-website-orchestration.yaml --ref "${{ github.ref_name }}" -R "${{ github.repository }}"
