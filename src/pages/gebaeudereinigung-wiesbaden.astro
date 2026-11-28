@@ -42,6 +42,14 @@ const faq = [
     answer: "Die Kosten hängen von Objektgröße, Leistungsumfang und Reinigungshäufigkeit ab. Für Objekte in Wiesbaden erstellen wir Ihnen gerne ein individuelles, unverbindliches Angebot.",
   },
   {
+    question: "Übernehmen Sie Treppenhausreinigung für Hausverwaltungen in Wiesbaden?",
+    answer: "Ja. Für Hausverwaltungen, Eigentümergemeinschaften und Vermieter in Wiesbaden reinigen wir Treppenhäuser, Eingangsbereiche, Aufzüge und Kellerflure nach festem Plan – wöchentlich oder in dem Rhythmus, den Ihr Objekt braucht. Auf Wunsch dokumentieren wir jeden Einsatz.",
+  },
+  {
+    question: "Sind Sie auch eine Reinigungsfirma für kleine Büros und Praxen?",
+    answer: "Ja. Wir reinigen sowohl einzelne Büros und Arztpraxen als auch größere Gewerbeobjekte in Wiesbaden. Reinigungszeiten legen wir so, dass Ihr Betrieb nicht gestört wird – zum Beispiel früh morgens oder nach Feierabend.",
+  },
+  {
     question: "In welchen Wiesbadener Stadtteilen sind Sie tätig?",
     answer: "Wir sind in ganz Wiesbaden im Einsatz – von Biebrich und Schierstein über Dotzheim und die Innenstadt bis nach Erbenheim, Bierstadt und Nordenstadt sowie den weiteren Stadtteilen.",
   },
@@ -95,8 +103,8 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
 ---
 
 <Layout
-  title="Gebäudereinigung Wiesbaden"
-  description="Professionelle Gebäudereinigung in Wiesbaden und allen Stadtteilen: Büro-, Unterhalts- und Fensterreinigung für Unternehmen, Hausverwaltungen und Privatkunden. Kostenloses Angebot."
+  title="Gebäudereinigung & Reinigungsfirma Wiesbaden"
+  description="Ihre Reinigungsfirma in Wiesbaden: Büro-, Unterhalts-, Treppenhaus- und Fensterreinigung für Unternehmen, Praxen und Hausverwaltungen in allen Stadtteilen. Kostenlose Besichtigung."
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} is:inline />
   <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} is:inline />
@@ -143,7 +151,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
     <div class="container-page">
       <div class="reveal mx-auto max-w-2xl text-center">
         <p class="eyebrow">Einsatzgebiet</p>
-        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Gebäudereinigung in ganz Wiesbaden</h2>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Unsere Einsatzgebiete in Wiesbaden</h2>
         <p class="mt-4 text-brand-700">
           Von Biebrich und Schierstein über Dotzheim und die Wiesbadener Innenstadt bis nach Erbenheim,
           Bierstadt und Nordenstadt: WA-Clean ist in Wiesbaden und den umliegenden Stadtteilen für
@@ -181,8 +189,34 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
     </div>
   </section>
 
-  <!-- Warum WA-Clean -->
+  <!-- Hausverwaltungen -->
   <section class="bg-warm-50 py-14 sm:py-16">
+    <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+      <div class="reveal">
+        <p class="eyebrow">Für Hausverwaltungen &amp; Eigentümer</p>
+        <h2 class="mt-3 text-2xl font-semibold sm:text-3xl">Treppenhausreinigung in Wiesbaden</h2>
+        <p class="mt-4 text-brand-700 leading-relaxed">
+          Ein gepflegtes Treppenhaus ist die Visitenkarte jeder Wohnanlage. Für Hausverwaltungen,
+          Eigentümergemeinschaften und Vermieter in Wiesbaden übernehmen wir die regelmäßige Reinigung von
+          Treppenhäusern, Eingangsbereichen, Aufzügen und Kellerfluren – mit festem Reinigungsplan,
+          gleichbleibendem Team und einem Ansprechpartner, der Ihre Objekte kennt.
+        </p>
+        <ul class="mt-6 space-y-2 text-sm text-brand-700">
+          <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /> Treppen, Podeste, Handläufe und Geländer</li>
+          <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /> Eingangstüren, Briefkastenanlagen und Klingeltableaus</li>
+          <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /> Aufzüge, Keller- und Dachbodenflure</li>
+          <li class="flex gap-2"><Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-accent-600" /> Fester Rhythmus – z.&nbsp;B. wöchentlich oder 14-tägig</li>
+        </ul>
+        <a href="/leistungen/treppenhausreinigung/" class="btn-secondary mt-8">Mehr zur Treppenhausreinigung</a>
+      </div>
+      <div class="reveal aspect-[4/3] w-full overflow-hidden rounded-lg">
+        <img src="/work/action-flur-wischen.jpg" alt="Treppenhaus- und Flurreinigung für eine Hausverwaltung in Wiesbaden" class="h-full w-full object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Warum WA-Clean -->
+  <section class="py-14 sm:py-16">
     <div class="container-page">
       <div class="reveal mx-auto max-w-2xl text-center">
         <p class="eyebrow">Warum WA-Clean</p>
@@ -209,7 +243,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
   </section>
 
   <!-- So funktioniert's -->
-  <section class="py-14 sm:py-16">
+  <section class="bg-warm-50 py-14 sm:py-16">
     <div class="container-page">
       <div class="reveal mx-auto max-w-2xl text-center">
         <p class="eyebrow">Ablauf</p>
@@ -230,7 +264,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
   </section>
 
   {referenzen.length > 0 && (
-    <section class="bg-warm-50 py-14 sm:py-16">
+    <section class="py-14 sm:py-16">
       <div class="container-page">
         <div class="reveal mx-auto max-w-2xl text-center">
           <p class="eyebrow">Referenzen</p>
@@ -251,7 +285,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
   )}
 
   <!-- Karte -->
-  <section class="py-14 sm:py-16">
+  <section class="bg-warm-50 py-14 sm:py-16">
     <div class="container-page">
       <div class="reveal mx-auto max-w-2xl text-center">
         <p class="eyebrow">So finden Sie uns</p>
@@ -265,7 +299,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
   </section>
 
   <!-- FAQ -->
-  <section class="bg-warm-50 py-14 sm:py-16">
+  <section class="py-14 sm:py-16">
     <div class="container-page max-w-2xl">
       <h2 class="reveal text-2xl font-semibold sm:text-3xl">Häufige Fragen zu Wiesbaden</h2>
       <div class="mt-6 space-y-4">
@@ -284,7 +318,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(`${wiesb
   </section>
 
   <!-- Weitere Standorte -->
-  <section class="py-14 sm:py-16">
+  <section class="bg-warm-50 py-14 sm:py-16">
     <div class="container-page">
       <div class="reveal mx-auto max-w-2xl text-center">
         <p class="eyebrow">Auch interessant</p>
