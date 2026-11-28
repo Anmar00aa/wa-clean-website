@@ -39,6 +39,10 @@ const text = isEn
     var d = now.getDate();
     var inSeason = m === 11 || (m === 0 && d <= 10);
     var preview = /[?&]neujahr=1/.test(location.search);
+    try {
+      if (preview) sessionStorage.setItem("ny-preview", "1");
+      else preview = sessionStorage.getItem("ny-preview") === "1";
+    } catch (e) {}
     if (!inSeason && !preview) return;
 
     document.documentElement.classList.add("ny-season");
