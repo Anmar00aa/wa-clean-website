@@ -7,7 +7,18 @@
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
 
+/* Überschriften-Schrift: Montserrat (SIL OFL, lokal gehostet – keine
+   Verbindung zu Google, DSGVO-konform). Variable Font 100–900. */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/montserrat-latin-var.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
+  --font-display: "Montserrat", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
 
   /* Neutralskala (Carbon/Frost-System) */
@@ -48,10 +59,12 @@
   }
 
   h1, h2, h3, h4 {
-    font-weight: 600;
-    letter-spacing: -0.022em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--color-brand-950);
   }
+
 }
 
 @layer components {
@@ -274,4 +287,10 @@
   .btn-primary::after { display: none; }
   .reveal-group.is-visible .icon-tile { animation: none; }
   .reveal .eyebrow::after { width: 2.5rem; transition: none; }
+}
+
+/* Montserrat-Überschriften: H1/H2 bewusst ExtraBold. Ungeschichtet, damit es
+   die font-semibold-Utilities an den Überschriften übersteuert. */
+h1, h2 {
+  font-weight: 800;
 }
