@@ -30,7 +30,7 @@ const allServiceTitles = (await getCollection("leistungenEn"))
 
         <ul class="reveal-group mt-8 space-y-4 text-sm">
           <li class="reveal-item flex items-start gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-950">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center icon-tile">
               <Icon name="mail" class="h-4.5 w-4.5" />
             </span>
             <div>
@@ -40,7 +40,7 @@ const allServiceTitles = (await getCollection("leistungenEn"))
             </div>
           </li>
           <li class="reveal-item flex items-start gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-950">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center icon-tile">
               <Icon name="clock" class="h-4.5 w-4.5" />
             </span>
             <div>
@@ -54,7 +54,7 @@ const allServiceTitles = (await getCollection("leistungenEn"))
           {locations.map((loc) => (
             <div class="reveal-item card p-5">
               <div class="flex items-center gap-2">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-950">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center icon-tile">
                   <Icon name="map-pin" class="h-4 w-4" />
                 </span>
                 <p class="text-sm font-semibold text-brand-950">{loc.isMain ? "Head Office" : "Rheingau Location"}</p>

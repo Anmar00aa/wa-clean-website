@@ -13,7 +13,7 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
 ---
 
 <figure class:list={["m-0", className]}>
-  <div class="aspect-[4/3] w-full overflow-hidden rounded-lg ring-1 ring-inset ring-brand-100">
+  <div class="map-frame aspect-[4/3] w-full overflow-hidden rounded-2xl">
     <div id="einsatzgebiet-map" class="h-full w-full" data-map data-lang={lang} aria-label={caption}></div>
   </div>
   <figcaption class="mt-3 text-center text-xs text-brand-600">
@@ -32,6 +32,7 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
     primary?: boolean;
     soon?: boolean;
     subtitle?: string;
+    labelLeft?: boolean;
   }
 
   // Reale, öffentlich bekannte Ortskoordinaten (Stadtzentrum-Genauigkeit,
@@ -40,7 +41,7 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
     const isEn = lang === "en";
     return [
       { name: "Wiesbaden", lat: 50.0782, lng: 8.2398, primary: true, subtitle: isEn ? "Head Office" : "Hauptniederlassung" },
-      { name: "Oestrich-Winkel", lat: 50.0308, lng: 7.9724, primary: true, subtitle: isEn ? "Rheingau Location" : "Standort Rheingau" },
+      { name: "Oestrich-Winkel", lat: 50.0308, lng: 7.9724, primary: true, labelLeft: true, subtitle: isEn ? "Rheingau Location" : "Standort Rheingau" },
       { name: "Mainz", lat: 49.9929, lng: 8.2473, soon: true, subtitle: isEn ? "New location – coming soon" : "Neuer Standort – demnächst" },
       { name: "Eltville am Rhein", lat: 50.0273, lng: 8.1197 },
       { name: "Geisenheim", lat: 49.9856, lng: 7.9614 },
@@ -48,36 +49,35 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
     ];
   }
 
-  function createIcon(primary: boolean) {
-    const size = primary ? 32 : 20;
-    const color = primary ? "#17375c" : "#6e6e73";
-    const border = primary ? 3 : 2;
+  // Beschriftete Marker im WA-Clean-Stil: Standorte als Navy-Pin mit
+  // Namens-Chip, weitere Orte als kleiner Türkis-Punkt mit dezentem Label.
+  function createIcon(loc: LocationPoint) {
+    if (loc.primary) {
+      return L.divIcon({
+        className: "",
+        html: `<span class="wa-pin${loc.labelLeft ? " wa-pin--left" : ""}"><span class="wa-pin__dot"></span><span class="wa-pin__label">${loc.name}</span></span>`,
+        iconSize: [18, 18],
+        iconAnchor: [9, 9],
+        popupAnchor: [0, -12],
+      });
+    }
     return L.divIcon({
       className: "",
-      html: `<span style="
-        display:block;
-        width:${size}px;height:${size}px;
-        background:${color};
-        border:${border}px solid #ffffff;
-        border-radius:50% 50% 50% 0;
-        transform:rotate(-45deg);
-        box-shadow:0 2px 6px rgba(29,29,31,0.35);
-      "></span>`,
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size],
-      popupAnchor: [0, -size],
+      html: `<span class="wa-spot"><span class="wa-spot__dot"></span><span class="wa-spot__label">${loc.name}</span></span>`,
+      iconSize: [12, 12],
+      iconAnchor: [6, 6],
+      popupAnchor: [0, -8],
     });
   }
 
-  // Neuer Standort (Mainz): grüner Punkt mit pulsierendem Ring.
-  function createSoonIcon() {
-    const size = 22;
+  // Neuer Standort (Mainz): grüner Punkt mit ruhigem Puls und Label-Chip.
+  function createSoonIcon(label: string) {
     return L.divIcon({
       className: "",
-      html: `<span class="map-soon"><span class="map-soon__ring"></span><span class="map-soon__dot"></span></span>`,
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2],
-      popupAnchor: [0, -size / 2],
+      html: `<span class="map-soon"><span class="map-soon__ring"></span><span class="map-soon__dot"></span><span class="map-soon__label">${label}</span></span>`,
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+      popupAnchor: [0, -12],
     });
   }
 
@@ -98,7 +98,19 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
 
     L.control.zoom(isEn ? { zoomInTitle: "Zoom in", zoomOutTitle: "Zoom out" } : { zoomInTitle: "Vergrößern", zoomOutTitle: "Verkleinern" }).addTo(map);
 
+    // Einsatzgebiet als weiche Türkis-Fläche unter den Markern
+    locations.filter((loc) => loc.primary || loc.soon).forEach((loc) => {
+      L.circle([loc.lat, loc.lng], {
+        radius: loc.primary ? 9000 : 5500,
+        stroke: false,
+        fillColor: loc.soon ? "#95c234" : "#14b5ba",
+        fillOpacity: 0.16,
+        interactive: false,
+      }).addTo(map);
+    });
+
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      className: "wa-tiles",
       attribution: isEn
         ? '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
         : '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende',
@@ -107,16 +119,9 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
 
     const markers = locations.map((loc) => {
       const marker = L.marker([loc.lat, loc.lng], {
-        icon: loc.soon ? createSoonIcon() : createIcon(!!loc.primary),
+        icon: loc.soon ? createSoonIcon(isEn ? "Mainz · coming soon" : "Mainz · demnächst") : createIcon(loc),
+        zIndexOffset: loc.primary ? 1000 : loc.soon ? 900 : 0,
       }).addTo(map);
-      if (loc.soon) {
-        marker.bindTooltip(isEn ? "Mainz · coming soon" : "Mainz · demnächst", {
-          permanent: true,
-          direction: "right",
-          offset: [12, 0],
-          className: "map-soon-label",
-        });
-      }
       marker.bindPopup(
         `<strong>${loc.name}</strong>${loc.subtitle ? `<br><span style="color:#6e6e73">${loc.subtitle}</span>` : ""}`
       );
@@ -124,7 +129,7 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
     });
 
     const group = L.featureGroup(markers);
-    map.fitBounds(group.getBounds().pad(0.25));
+    map.fitBounds(group.getBounds().pad(0.3));
 
     // Scrollrad erst nach Klick zum Zoomen nutzen, damit normales
     // Durchscrollen der Seite über die Karte hinweg nicht "hängen bleibt".
@@ -140,13 +145,129 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
 <style>
   #einsatzgebiet-map {
     min-height: 320px;
+    background: #eef3f5;
+  }
+
+  .map-frame {
+    box-shadow:
+      inset 0 0 0 1px rgba(16, 42, 71, 0.08),
+      0 1px 2px rgba(16, 42, 71, 0.05),
+      0 18px 40px -18px rgba(16, 42, 71, 0.28);
+  }
+
+  /* Kartenkacheln ruhig & hell: entsättigt, leicht aufgehellt, kühler Ton */
+  :global(.wa-tiles) {
+    filter: grayscale(1) brightness(1.1) contrast(0.78) sepia(0.1) hue-rotate(160deg) saturate(0.5);
+  }
+
+  /* Zoom-Buttons im Website-Stil */
+  :global(.leaflet-bar) {
+    border: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 4px 14px -4px rgba(16, 42, 71, 0.25) !important;
+  }
+  :global(.leaflet-bar a) {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 30px !important;
+    color: #17375c !important;
+    border-bottom-color: #eef1f4 !important;
+    font-weight: 400;
+  }
+  :global(.leaflet-control-attribution) {
+    border-top-left-radius: 8px;
+    background: rgba(255, 255, 255, 0.75) !important;
+    font-size: 10px;
+  }
+
+  /* Standorte (Wiesbaden, Oestrich-Winkel) */
+  :global(.wa-pin) {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  :global(.wa-pin__dot) {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #17375c;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 4px rgba(20, 181, 186, 0.28), 0 3px 8px rgba(16, 42, 71, 0.35);
+  }
+  :global(.wa-pin__label) {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    border-radius: 9999px;
+    background: #17375c;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 3px 10px;
+    box-shadow: 0 4px 12px -2px rgba(16, 42, 71, 0.35);
+  }
+  :global(.wa-pin--left .wa-pin__label) {
+    left: auto;
+    right: 24px;
+  }
+
+  /* Weitere Orte im Einsatzgebiet */
+  :global(.wa-spot) {
+    position: relative;
+    display: block;
+    width: 12px;
+    height: 12px;
+  }
+  :global(.wa-spot__dot) {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: #14b5ba;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(16, 42, 71, 0.3);
+  }
+  :global(.wa-spot__label) {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #17375c;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 1px 8px;
+    box-shadow: 0 2px 8px -2px rgba(16, 42, 71, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  /* Kleine Orte: Name erst beim Darüberfahren, damit sich nichts überlappt */
+  :global(.wa-spot:hover .wa-spot__label) {
+    opacity: 1;
   }
 
   /* Popup dezent an die Website-Typografie/Farben anpassen */
   :global(.leaflet-popup-content-wrapper) {
-    border-radius: 10px;
+    border-radius: 12px;
     font-family: var(--font-sans);
+    box-shadow: 0 10px 30px -10px rgba(16, 42, 71, 0.35);
   }
+  :global(.leaflet-popup-content) {
+    margin: 10px 14px;
+    font-size: 0.875rem;
+    color: var(--color-brand-950);
+  }
+
+  /* Mainz (demnächst) */
   :global(.map-soon) {
     position: relative;
     display: block;
@@ -165,36 +286,32 @@ const caption = lang === "en" ? "Our service area: Wiesbaden, Rheingau & Mainz" 
     position: absolute;
     inset: 0;
     border-radius: 9999px;
-    background: rgba(149, 194, 52, 0.55);
-    animation: map-soon-pulse 1.8s ease-out infinite;
+    background: rgba(149, 194, 52, 0.45);
+    animation: map-soon-pulse 2.6s ease-out infinite;
   }
-  @keyframes map-soon-pulse {
-    0% { transform: scale(0.6); opacity: 0.9; }
-    100% { transform: scale(2.6); opacity: 0; }
-  }
-  :global(.map-soon-label) {
-    border: 0;
+  :global(.map-soon__label) {
+    position: absolute;
+    left: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
     border-radius: 9999px;
     background: #95c234;
     color: #17375c;
     font-family: var(--font-sans);
     font-size: 0.75rem;
     font-weight: 600;
-    padding: 2px 10px;
-    box-shadow: 0 2px 6px rgba(29, 29, 31, 0.2);
+    padding: 3px 10px;
+    box-shadow: 0 4px 12px -2px rgba(16, 42, 71, 0.25);
   }
-  :global(.map-soon-label::before) {
-    display: none;
+  @keyframes map-soon-pulse {
+    0% { transform: scale(0.7); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.map-soon__ring) {
       animation: none;
-      opacity: 0.35;
+      opacity: 0.3;
     }
-  }
-  :global(.leaflet-popup-content) {
-    margin: 10px 14px;
-    font-size: 0.875rem;
-    color: var(--color-brand-950);
   }
 </style>

@@ -146,3 +146,62 @@
 @media (prefers-reduced-motion: reduce) {
   .logo-sparkle { display: none; }
 }
+
+/* Hero-Einstieg: Text und Formular blenden einmalig, gestaffelt und in
+   fester Reihenfolge ein (Eyebrow → Überschrift → Text → Buttons → Punkte,
+   danach das Formular). Kein JS nötig. */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-in-side {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+[data-hero-text-zone] > * {
+  animation: hero-in 0.8s cubic-bezier(0.16, 0.84, 0.44, 1) both;
+}
+[data-hero-text-zone] > *:nth-child(1) { animation-delay: 0.15s; }
+[data-hero-text-zone] > *:nth-child(2) { animation-delay: 0.27s; }
+[data-hero-text-zone] > *:nth-child(3) { animation-delay: 0.39s; }
+[data-hero-text-zone] > *:nth-child(4) { animation-delay: 0.51s; }
+[data-hero-text-zone] > *:nth-child(5) { animation-delay: 0.63s; }
+[data-hero-form-zone] > * {
+  animation: hero-in-side 0.9s cubic-bezier(0.16, 0.84, 0.44, 1) 0.55s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-text-zone] > *,
+  [data-hero-form-zone] > * {
+    animation: none;
+  }
+}
+
+/* Weiche Icon-Kacheln: abgerundetes Quadrat, zarter Türkis-Verlauf aus dem
+   Logo, feiner Rand, leichter Schatten; beim Hover hebt sich die Kachel an. */
+@layer components {
+  .icon-tile {
+    @apply flex items-center justify-center rounded-2xl text-accent-600;
+    background: linear-gradient(145deg, #f2fafb 0%, #e3f3f5 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(20, 181, 186, 0.18),
+      0 1px 2px rgba(16, 42, 71, 0.06),
+      0 4px 12px -4px rgba(16, 42, 71, 0.10);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  }
+  .group:hover .icon-tile {
+    transform: translateY(-2px);
+    color: #0f8f94;
+    box-shadow:
+      inset 0 0 0 1px rgba(20, 181, 186, 0.32),
+      0 2px 4px rgba(16, 42, 71, 0.06),
+      0 10px 20px -8px rgba(16, 42, 71, 0.18);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group:hover .icon-tile { transform: none; }
+  }
+}
+
+/* Duotone: geschlossene Icon-Formen in Kacheln erhalten eine zarte Türkis-Füllung */
+.icon-tile svg:not([data-icon="recycle"]):not([data-icon="snowflake"]):not([data-icon="restaurant"]):not([data-icon="check"]):not([data-icon="chevron-right"]) {
+  fill: rgba(20, 181, 186, 0.16);
+}
