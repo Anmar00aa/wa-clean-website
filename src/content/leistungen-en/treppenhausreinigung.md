@@ -19,6 +19,19 @@ zielgruppen:
   - "Property management companies"
   - "Homeowners' associations"
   - "Landlords of apartment buildings"
+bilder:
+  - src: "/work/einsatz/treppenhaus-flur-glaenzend.jpg"
+    alt: "Freshly cleaned stairwell hallway with shiny granite floor"
+  - src: "/work/einsatz/treppenhaus-granitstufen.jpg"
+    alt: "Clean granite steps in a stairwell"
+  - src: "/work/einsatz/treppenhaus-eingang.jpg"
+    alt: "Team member in a freshly mopped entrance hall"
+  - src: "/work/einsatz/hausflur-fliesen-nass.jpg"
+    alt: "Entrance hall after wet cleaning"
+  - src: "/work/einsatz/treppe-fliesenstufen.jpg"
+    alt: "Cleaned tiled steps"
+  - src: "/work/einsatz/treppenhaus-handlauf.jpg"
+    alt: "Cleaning stairs and handrail"
 ---
 
 A clean stairwell is one of the first impressions residents and visitors get of a building. We take care of regular cleaning according to the schedule set out in the house rules, or by individual arrangement with the property manager.

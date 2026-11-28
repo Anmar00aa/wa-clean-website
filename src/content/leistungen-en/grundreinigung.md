@@ -20,6 +20,19 @@ zielgruppen:
   - "Apartments during tenant changeover"
   - "Practices and law firms"
   - "Private households"
+bilder:
+  - src: "/work/einsatz/kueche-herde-nachher.jpg"
+    alt: "Shared kitchen after deep cleaning"
+  - src: "/work/einsatz/kochfeld-sauber.jpg"
+    alt: "Cleaned hob"
+  - src: "/work/einsatz/parkett-sauber.jpg"
+    alt: "Parquet floor after deep cleaning"
+  - src: "/work/einsatz/bad-dampfreinigung.jpg"
+    alt: "Steam cleaning in a bathroom"
+  - src: "/work/einsatz/heizkoerper-reinigen.jpg"
+    alt: "Radiators cleaned thoroughly"
+  - src: "/work/einsatz/kirche-grundreinigung.jpg"
+    alt: "Deep cleaning in a church"
 ---
 
 Deep cleaning goes beyond routine upkeep. It comes into play when rooms haven't been professionally cleaned for a long time, before starting a regular cleaning schedule, or during a tenant changeover.

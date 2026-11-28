@@ -21,6 +21,17 @@ zielgruppen:
   - "Arztpraxen und Kanzleien"
   - "Hausverwaltungen"
   - "Privathaushalte mit regelmäßigem Bedarf"
+bilder:
+  - src: "/work/einsatz/flur-wischen-buero.jpg"
+    alt: "Regelmäßige Bodenreinigung im Bürotrakt"
+  - src: "/work/einsatz/langer-flur-gewischt.jpg"
+    alt: "Frisch gewischter Flur"
+  - src: "/work/einsatz/raum-boden-glaenzend.jpg"
+    alt: "Gereinigter Raum mit glänzendem Boden"
+  - src: "/work/einsatz/essbereich-sauber.jpg"
+    alt: "Sauberer Essbereich nach der Reinigung"
+  - src: "/work/einsatz/kirche-teppich-saugen.jpg"
+    alt: "Teppichreinigung im Mittelgang einer Kirche"
 ---
 
 Die Unterhaltsreinigung ist die Grundlage für gepflegte, hygienische Räume im Alltag. Statt einmaliger Einsätze sorgt ein fester Reinigungsplan dafür, dass Ihre Räume dauerhaft einen guten Eindruck hinterlassen – bei Mitarbeitenden, Kundschaft und Patienten gleichermaßen.

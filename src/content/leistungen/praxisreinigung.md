@@ -22,6 +22,15 @@ zielgruppen:
   - "Zahnarztpraxen"
   - "Physiotherapie- und Therapiepraxen"
   - "Medizinische Versorgungszentren"
+bilder:
+  - src: "/work/einsatz/waschbecken-reihe.jpg"
+    alt: "Gereinigte Waschbeckenreihe"
+  - src: "/work/einsatz/wc-reinigung.jpg"
+    alt: "Gründliche WC-Reinigung"
+  - src: "/work/einsatz/duschtasse-sauber.jpg"
+    alt: "Saubere Dusche"
+  - src: "/work/einsatz/wc-sauber.jpg"
+    alt: "Hygienisch sauberes WC"
 ---
 
 In einer Praxis entscheidet Sauberkeit mit darüber, wie sich Patientinnen und Patienten fühlen. Wartezimmer, Empfang und Sanitärbereiche werden täglich stark genutzt – und sollen trotzdem jederzeit gepflegt wirken.

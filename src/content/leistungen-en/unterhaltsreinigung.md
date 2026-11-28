@@ -21,6 +21,17 @@ zielgruppen:
   - "Medical and legal practices"
   - "Property management companies"
   - "Private households with recurring needs"
+bilder:
+  - src: "/work/einsatz/flur-wischen-buero.jpg"
+    alt: "Routine floor cleaning in an office wing"
+  - src: "/work/einsatz/langer-flur-gewischt.jpg"
+    alt: "Freshly mopped corridor"
+  - src: "/work/einsatz/raum-boden-glaenzend.jpg"
+    alt: "Cleaned room with shiny floor"
+  - src: "/work/einsatz/essbereich-sauber.jpg"
+    alt: "Clean dining area after cleaning"
+  - src: "/work/einsatz/kirche-teppich-saugen.jpg"
+    alt: "Carpet cleaning in the aisle of a church"
 ---
 
 Routine cleaning is the foundation for tidy, hygienic spaces in everyday operations. Instead of one-off visits, a fixed cleaning schedule ensures your premises consistently make a good impression – for staff, clients and patients alike.

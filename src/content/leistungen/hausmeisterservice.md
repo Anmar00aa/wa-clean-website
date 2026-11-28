@@ -19,6 +19,17 @@ zielgruppen:
   - "Hausverwaltungen"
   - "Wohnungseigentümergemeinschaften"
   - "Unternehmen mit eigenem Gebäude"
+bilder:
+  - src: "/work/einsatz/dach-hochdruck.jpg"
+    alt: "Vordach wird mit Hochdruck gereinigt"
+  - src: "/work/einsatz/fenster-leiter-fassade.jpg"
+    alt: "Arbeiten an der Fassade per Leiter"
+  - src: "/work/einsatz/heizkoerper-pflege.jpg"
+    alt: "Pflege der Heizkörper"
+  - src: "/work/einsatz/aussenanlage-pflege.jpg"
+    alt: "Pflege der Außenanlage"
+  - src: "/work/einsatz/firmenwagen-einsatz.jpg"
+    alt: "Unsere Firmenwagen im Einsatz"
 ---
 
 Neben der Reinigung fallen rund um ein Gebäude häufig weitere Aufgaben an: Kontrollgänge, kleine Reparaturen oder die Pflege von Außenanlagen. Mit unserem Hausmeisterservice bündeln wir diese Aufgaben bei einem festen Ansprechpartner.

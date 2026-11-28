@@ -19,6 +19,15 @@ zielgruppen:
   - "Restaurants und Cafés"
   - "Bars"
   - "Betriebskantinen"
+bilder:
+  - src: "/work/einsatz/restaurant-gastraum.jpg"
+    alt: "Gepflegter Gastraum eines Restaurants"
+  - src: "/work/einsatz/restaurant-fenster-leiter.jpg"
+    alt: "Fensterreinigung im Restaurant"
+  - src: "/work/einsatz/grossküche-herde.jpg"
+    alt: "Küche mit gereinigten Herden"
+  - src: "/work/einsatz/kueche-arbeitsflaeche.jpg"
+    alt: "Saubere Arbeitsfläche"
 ---
 
 Restaurants, Cafés und Kantinen stellen besondere Anforderungen an Sauberkeit und Hygiene – sowohl im Gastraum als auch in angrenzenden Küchenbereichen. Wir reinigen zuverlässig außerhalb Ihrer Öffnungszeiten, damit der Betrieb ungestört weiterlaufen kann.

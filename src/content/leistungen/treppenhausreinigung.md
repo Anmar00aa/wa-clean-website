@@ -19,6 +19,19 @@ zielgruppen:
   - "Hausverwaltungen"
   - "Wohnungseigentümergemeinschaften"
   - "Vermieter von Mehrfamilienhäusern"
+bilder:
+  - src: "/work/einsatz/treppenhaus-flur-glaenzend.jpg"
+    alt: "Frisch gereinigter Treppenhausflur mit glänzendem Granitboden"
+  - src: "/work/einsatz/treppenhaus-granitstufen.jpg"
+    alt: "Saubere Granitstufen im Treppenhaus"
+  - src: "/work/einsatz/treppenhaus-eingang.jpg"
+    alt: "Mitarbeiter im frisch gewischten Hauseingang"
+  - src: "/work/einsatz/hausflur-fliesen-nass.jpg"
+    alt: "Hausflur nach der Nassreinigung"
+  - src: "/work/einsatz/treppe-fliesenstufen.jpg"
+    alt: "Gereinigte Fliesenstufen"
+  - src: "/work/einsatz/treppenhaus-handlauf.jpg"
+    alt: "Reinigung von Treppe und Handlauf"
 ---
 
 Ein sauberes Treppenhaus ist einer der ersten Eindrücke, die Bewohner und Besucher von einem Gebäude bekommen. Wir übernehmen die regelmäßige Reinigung nach dem in der Hausordnung festgelegten Turnus oder nach individueller Absprache mit der Hausverwaltung.

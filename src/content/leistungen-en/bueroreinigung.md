@@ -21,6 +21,15 @@ zielgruppen:
   - "Law firms"
   - "Medical practices"
   - "Coworking spaces"
+bilder:
+  - src: "/work/einsatz/buero-flur-wischen.jpg"
+    alt: "Office corridor being mopped"
+  - src: "/work/einsatz/teekueche-reinigen.jpg"
+    alt: "Cleaning the office kitchenette"
+  - src: "/work/einsatz/staubwischen-regal.jpg"
+    alt: "Dusting shelves and workspace"
+  - src: "/work/einsatz/glasgelaender-buero.jpg"
+    alt: "Cleaning glass balustrade and stairs"
 ---
 
 A well-kept office is part of how you present yourself – to clients, business partners and your own team. We take care of the regular cleaning of your office space so you can rely on it without having to worry about it.

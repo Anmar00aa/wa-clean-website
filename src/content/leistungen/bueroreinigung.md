@@ -21,6 +21,15 @@ zielgruppen:
   - "Kanzleien"
   - "Praxen"
   - "Coworking-Spaces"
+bilder:
+  - src: "/work/einsatz/buero-flur-wischen.jpg"
+    alt: "Büroflur wird gewischt"
+  - src: "/work/einsatz/teekueche-reinigen.jpg"
+    alt: "Reinigung der Teeküche im Büro"
+  - src: "/work/einsatz/staubwischen-regal.jpg"
+    alt: "Staubwischen an Regal und Arbeitsplatz"
+  - src: "/work/einsatz/glasgelaender-buero.jpg"
+    alt: "Reinigung von Glasgeländer und Treppe"
 ---
 
 Ein gepflegtes Büro ist Teil Ihres Auftritts – gegenüber Kundschaft, Geschäftspartnern und dem eigenen Team. Wir übernehmen die regelmäßige Reinigung Ihrer Büroräume so, dass Sie sich darauf verlassen können, ohne sich darum kümmern zu müssen.

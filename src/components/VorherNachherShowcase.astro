@@ -14,10 +14,12 @@ const { lang = "de" } = Astro.props;
 const paareDe = [
   { titel: "Fensterreinigung", before: "/work/fenster-spinnweben-vorher.jpg", after: "/work/fenster-spinnweben-nachher.jpg", alt: "Fensterreinigung – Spinnweben entfernt" },
   { titel: "Sanitärreinigung", before: "/work/waschbecken-einzeln-vorher.jpg", after: "/work/waschbecken-einzeln-nachher.jpg", alt: "Sanitärreinigung – Waschbecken" },
+  { titel: "Grundreinigung", before: "/work/einsatz/abstellraum-vorher.jpg", after: "/work/einsatz/abstellraum-nachher.jpg", alt: "Grundreinigung – verschmutzter Raum" },
 ];
 const paareEn = [
   { titel: "Window cleaning", before: "/work/fenster-spinnweben-vorher.jpg", after: "/work/fenster-spinnweben-nachher.jpg", alt: "Window cleaning – cobwebs removed" },
   { titel: "Bathroom cleaning", before: "/work/waschbecken-einzeln-vorher.jpg", after: "/work/waschbecken-einzeln-nachher.jpg", alt: "Bathroom cleaning – washbasin" },
+  { titel: "Deep cleaning", before: "/work/einsatz/abstellraum-vorher.jpg", after: "/work/einsatz/abstellraum-nachher.jpg", alt: "Deep cleaning – soiled room" },
 ];
 const paare = lang === "en" ? paareEn : paareDe;
 
@@ -48,7 +50,7 @@ const t = lang === "en"
       </p>
     </div>
 
-    <div class="reveal-group mt-12 grid gap-6 sm:grid-cols-2">
+    <div class="reveal-group mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {paare.map((p) => (
         <div class="reveal-item">
           <BeforeAfterSlider before={p.before} after={p.after} alt={p.alt} class="aspect-[4/3] w-full" />

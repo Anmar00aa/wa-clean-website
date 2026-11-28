@@ -22,6 +22,15 @@ zielgruppen:
   - "Dental practices"
   - "Physiotherapy and therapy practices"
   - "Medical care centres"
+bilder:
+  - src: "/work/einsatz/waschbecken-reihe.jpg"
+    alt: "Cleaned row of washbasins"
+  - src: "/work/einsatz/wc-reinigung.jpg"
+    alt: "Thorough toilet cleaning"
+  - src: "/work/einsatz/duschtasse-sauber.jpg"
+    alt: "Clean shower"
+  - src: "/work/einsatz/wc-sauber.jpg"
+    alt: "Hygienically clean toilet"
 ---
 
 In a medical practice, cleanliness shapes how patients feel. Waiting rooms, reception and washrooms are used heavily every day – and should still look well-kept at all times.

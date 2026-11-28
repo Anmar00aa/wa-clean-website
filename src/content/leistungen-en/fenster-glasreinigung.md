@@ -20,6 +20,19 @@ zielgruppen:
   - "Property management companies"
   - "Gastronomy businesses"
   - "Private households"
+bilder:
+  - src: "/work/einsatz/fenster-wintergarten-stange.jpg"
+    alt: "Conservatory window cleaning with a telescopic pole"
+  - src: "/work/einsatz/glasfront-abzieher.jpg"
+    alt: "Glass front cleaned with a squeegee"
+  - src: "/work/einsatz/restaurant-glasfront-innen.jpg"
+    alt: "Window cleaning in a restaurant on the Rhine"
+  - src: "/work/einsatz/glasdach-reinigung.jpg"
+    alt: "Cleaning a glass roof"
+  - src: "/work/einsatz/glasdach-von-unten.jpg"
+    alt: "Glass roof from below during cleaning"
+  - src: "/work/einsatz/fenster-innen-wohnung.jpg"
+    alt: "Window cleaning in an apartment"
 ---
 
 Clear panes make a visible difference – both for the impression from outside and for the light entering your rooms. With the right technique and suitable cleaning agents, we achieve streak-free results, even on larger glass surfaces.

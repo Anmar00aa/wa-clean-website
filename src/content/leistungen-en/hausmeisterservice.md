@@ -19,6 +19,17 @@ zielgruppen:
   - "Property management companies"
   - "Homeowners' associations"
   - "Businesses with their own building"
+bilder:
+  - src: "/work/einsatz/dach-hochdruck.jpg"
+    alt: "Canopy cleaned with a pressure washer"
+  - src: "/work/einsatz/fenster-leiter-fassade.jpg"
+    alt: "Facade work from a ladder"
+  - src: "/work/einsatz/heizkoerper-pflege.jpg"
+    alt: "Radiator care"
+  - src: "/work/einsatz/aussenanlage-pflege.jpg"
+    alt: "Maintaining outdoor grounds"
+  - src: "/work/einsatz/firmenwagen-einsatz.jpg"
+    alt: "Our company vans on site"
 ---
 
 Beyond cleaning, buildings often need additional attention: inspection rounds, small repairs, or the upkeep of outdoor areas. With our caretaker service, we bundle these tasks with a single, consistent point of contact.

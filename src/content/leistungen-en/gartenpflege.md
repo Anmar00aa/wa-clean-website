@@ -19,6 +19,17 @@ zielgruppen:
   - "Residential complexes and property managers"
   - "Businesses with outdoor areas"
   - "Private households"
+bilder:
+  - src: "/work/einsatz/hecke-schneiden.jpg"
+    alt: "Trimming hedges and shrubs"
+  - src: "/work/einsatz/garten-rueckschnitt.jpg"
+    alt: "Cleared path after garden maintenance"
+  - src: "/work/einsatz/gruenschnitt-abtransport.jpg"
+    alt: "Green waste being collected"
+  - src: "/work/einsatz/laub-sammeln.jpg"
+    alt: "Collecting leaves"
+  - src: "/work/einsatz/laubblaeser-gelaende.jpg"
+    alt: "Leaf clearing on a large site"
 ---
 
 A well-kept outdoor area rounds off a building's overall appearance. We take care of the regular maintenance of lawns, hedges, flower beds and pathways – tailored to the season and actual need.

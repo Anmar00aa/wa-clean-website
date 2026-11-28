@@ -19,6 +19,19 @@ zielgruppen:
   - "Hotels"
   - "Guesthouses and pensions"
   - "Holiday apartment providers"
+bilder:
+  - src: "/work/einsatz/gaestezimmer-betten.jpg"
+    alt: "Guest room with freshly made beds"
+  - src: "/work/einsatz/apartment-kueche.jpg"
+    alt: "Clean apartment with kitchen"
+  - src: "/work/einsatz/apartment-flur.jpg"
+    alt: "Cleaned apartment hallway"
+  - src: "/work/einsatz/waschbecken-sauber.jpg"
+    alt: "Clean washbasin"
+  - src: "/work/einsatz/bad-waschbecken-reinigen.jpg"
+    alt: "Cleaning bathroom and washbasin"
+  - src: "/work/einsatz/bad-dachfenster.jpg"
+    alt: "Bathroom cleaning including skylight"
 ---
 
 In hospitality, cleanliness is a direct part of the guest experience. We support hotels and guesthouses with the cleaning of rooms, lobby, hallways and event rooms – reliably and with the discretion needed during ongoing operations.

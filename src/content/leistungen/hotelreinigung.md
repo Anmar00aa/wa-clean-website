@@ -19,6 +19,19 @@ zielgruppen:
   - "Hotels"
   - "Pensionen und Gästehäuser"
   - "Ferienwohnungsanbieter"
+bilder:
+  - src: "/work/einsatz/gaestezimmer-betten.jpg"
+    alt: "Gästezimmer mit frisch bezogenen Betten"
+  - src: "/work/einsatz/apartment-kueche.jpg"
+    alt: "Sauberes Apartment mit Küche"
+  - src: "/work/einsatz/apartment-flur.jpg"
+    alt: "Gereinigter Apartmentflur"
+  - src: "/work/einsatz/waschbecken-sauber.jpg"
+    alt: "Sauberes Waschbecken"
+  - src: "/work/einsatz/bad-waschbecken-reinigen.jpg"
+    alt: "Reinigung von Bad und Waschbecken"
+  - src: "/work/einsatz/bad-dachfenster.jpg"
+    alt: "Badreinigung inklusive Dachfenster"
 ---
 
 Im Gastgewerbe ist Sauberkeit ein direkter Teil des Gästeerlebnisses. Wir unterstützen Hotels und Pensionen bei der Reinigung von Zimmern, Lobby, Fluren und Veranstaltungsräumen – zuverlässig und mit dem nötigen Feingefühl für den laufenden Betrieb.

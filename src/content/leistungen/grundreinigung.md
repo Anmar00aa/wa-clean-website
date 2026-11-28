@@ -20,6 +20,19 @@ zielgruppen:
   - "Wohnungen bei Mieterwechsel"
   - "Praxen und Kanzleien"
   - "Privathaushalte"
+bilder:
+  - src: "/work/einsatz/kueche-herde-nachher.jpg"
+    alt: "Gemeinschaftsküche nach der Grundreinigung"
+  - src: "/work/einsatz/kochfeld-sauber.jpg"
+    alt: "Gereinigtes Kochfeld"
+  - src: "/work/einsatz/parkett-sauber.jpg"
+    alt: "Parkettboden nach der Grundreinigung"
+  - src: "/work/einsatz/bad-dampfreinigung.jpg"
+    alt: "Dampfreinigung im Badezimmer"
+  - src: "/work/einsatz/heizkoerper-reinigen.jpg"
+    alt: "Heizkörper werden gründlich gereinigt"
+  - src: "/work/einsatz/kirche-grundreinigung.jpg"
+    alt: "Grundreinigung in einer Kirche"
 ---
 
 Die Grundreinigung geht über die laufende Pflege hinaus. Sie kommt zum Einsatz, wenn Räume über längere Zeit nicht professionell gereinigt wurden, vor dem Start einer regelmäßigen Unterhaltsreinigung oder bei einem Mieterwechsel.

@@ -19,6 +19,15 @@ zielgruppen:
   - "Restaurants and cafés"
   - "Bars"
   - "Staff canteens"
+bilder:
+  - src: "/work/einsatz/restaurant-gastraum.jpg"
+    alt: "Well-kept restaurant dining room"
+  - src: "/work/einsatz/restaurant-fenster-leiter.jpg"
+    alt: "Window cleaning in a restaurant"
+  - src: "/work/einsatz/grossküche-herde.jpg"
+    alt: "Kitchen with cleaned cookers"
+  - src: "/work/einsatz/kueche-arbeitsflaeche.jpg"
+    alt: "Clean worktop"
 ---
 
 Restaurants, cafés and canteens place particular demands on cleanliness and hygiene – both in the dining room and in adjacent kitchen areas. We clean reliably outside your opening hours, so business can continue undisturbed.

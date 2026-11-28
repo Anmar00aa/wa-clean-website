@@ -20,6 +20,19 @@ zielgruppen:
   - "Hausverwaltungen"
   - "Gastronomie"
   - "Privathaushalte"
+bilder:
+  - src: "/work/einsatz/fenster-wintergarten-stange.jpg"
+    alt: "Fensterreinigung mit Teleskopstange am Wintergarten"
+  - src: "/work/einsatz/glasfront-abzieher.jpg"
+    alt: "Glasfront wird mit dem Abzieher gereinigt"
+  - src: "/work/einsatz/restaurant-glasfront-innen.jpg"
+    alt: "Fensterreinigung in einem Restaurant am Rhein"
+  - src: "/work/einsatz/glasdach-reinigung.jpg"
+    alt: "Reinigung eines Glasdachs"
+  - src: "/work/einsatz/glasdach-von-unten.jpg"
+    alt: "Glasdach während der Reinigung von unten"
+  - src: "/work/einsatz/fenster-innen-wohnung.jpg"
+    alt: "Fensterreinigung in einer Wohnung"
 ---
 
 Blanke Scheiben machen einen sichtbaren Unterschied – sowohl für den Eindruck von außen als auch für das Licht, das in Ihre Räume fällt. Mit der richtigen Technik und geeigneten Reinigungsmitteln erzielen wir ein streifenfreies Ergebnis, auch bei größeren Glasflächen.
