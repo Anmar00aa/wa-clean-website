@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T15:33:53.191Z",
+  "fetchedAt": "2026-12-07T15:29:48.653Z",
   "places": [
     {
       "key": "wiesbaden",
@@ -55,8 +55,8 @@
       "key": "rheingau",
       "label": "Rheingau",
       "name": "WA-Clean Gebäudeservice UG",
-      "rating": 5,
-      "count": 12,
+      "rating": 4.7,
+      "count": 13,
       "url": "https://maps.google.com/?cid=10394136703334880514&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
       "reviews": [
         {
@@ -74,6 +74,14 @@
           "text": "Sehr gut",
           "time": "2026-06-04T16:55:03.433384411Z",
           "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21SdFVqQllNak5XUkZwU2NDMWhXVjgzTkUxVWRWRRAB!2m1!1s0x622d5e2fb433d419:0x903f6442dd201502"
+        },
+        {
+          "author": "Manfredo",
+          "authorUrl": "https://www.google.com/maps/contrib/107860343065708145338/reviews",
+          "rating": 1,
+          "text": "Trotz eindeutigem Hinweis auf ein Werbeverbot am Briefkasten werden Flyer eingeworfen… Und das nicht nur bei mir, sondern auch in der Nachbarschaft. Nur aus diesem Grund erfolgt dieser Beitrag.",
+          "time": "2026-11-30T05:09:11.462350608Z",
+          "url": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25oRFZGOTJTSFEwWVZGS1oxUjVZMjlTTWtOUlVYYxAB!2m1!1s0x622d5e2fb433d419:0x903f6442dd201502"
         },
         {
           "author": "Ali Methaq",
